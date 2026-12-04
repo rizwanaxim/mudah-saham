@@ -349,7 +349,7 @@ footer .wrap{display:grid;gap:14px}
   const draw = () => {
     const W = fig.clientWidth, H = fig.clientHeight, padR = 98, padT = 14, padB = 14;
     const y = v => padT + (hi - v) / (hi - lo) * (H - padT - padB);
-    const n = W < 420 ? 14 : bars.length, set = bars.slice(-n);
+    const n = bars.length, set = bars.slice(-n);
     const step = (W - padR - 12) / n, bw = Math.max(3, step*0.56);
     const lvl = (v,col,t) => `<line x1="0" x2="${W-padR}" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-dasharray="4 4" stroke-width="1.5"/><text x="${W-padR+8}" y="${y(v)+4}" font-size="12" font-weight="600" fill="${col}">${t}</text>`;
     const candles = set.map((b,i)=>{
