@@ -145,6 +145,12 @@ footer{font-size:12px;color:var(--mute);line-height:1.6;padding-block:28px 40px;
 footer .wrap{display:grid;gap:14px}
 .fl{display:flex;flex-wrap:wrap;gap:6px 20px}
 .fl a{color:var(--ink)}
+/* language switch */
+.right{display:flex;align-items:center;gap:14px}
+.lang{display:inline-flex;background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;color:var(--mute);font:600 13px/1 Inter,system-ui,sans-serif;min-height:30px;padding:0 12px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.lang button:focus-visible{outline:2px solid var(--teal-btn);outline-offset:2px}
 @media(max-width:820px){
 .hero .wrap,.feature,.start{grid-template-columns:minmax(0,1fr)}
 .founder{grid-template-columns:minmax(0,1fr)}
@@ -161,7 +167,7 @@ footer .wrap{display:grid;gap:14px}
 
 <div class="gut"><header class="top">
   <a class="logo" href="#"><img src="bagoose-logo.png" alt="Logo BAGOOSE">Mudah Saham</a>
-  <a href="#log-masuk" id="log-masuk">Log Masuk</a>
+  <div class="right"><div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-l="ms" aria-pressed="true">BM</button><button type="button" data-l="en" aria-pressed="false">EN</button></div><a href="#log-masuk" id="log-masuk">Log Masuk</a></div>
 </header></div>
 
 <section class="hero gut"><div class="wrap">
@@ -327,6 +333,7 @@ footer .wrap{display:grid;gap:14px}
 
 <script>
 {
+  let LANG = 'ms';
   /* shelves: prev/next buttons and arrow keys */
   document.querySelectorAll('.shelfbox').forEach(box => {
     const shelf = box.querySelector('.shelf');
@@ -357,10 +364,55 @@ footer .wrap{display:grid;gap:14px}
       const top = y(Math.max(b.o,b.c)), bh = Math.max(1.5, Math.abs(y(b.o)-y(b.c)));
       return `<line x1="${x}" x2="${x}" y1="${y(b.h)}" y2="${y(b.l)}" stroke="${col}" stroke-width="1.5"/><rect x="${x-bw/2}" y="${top}" width="${bw}" height="${bh}" rx="1.5" fill="${col}"/>`;
     }).join('');
-    fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Carta harian dengan sokongan 175 dan rintangan 190">${lvl(190,'var(--down)','Rintangan 190')}${lvl(175,'var(--up)','Sokongan 175')}${candles}</svg>`;
+    const en = LANG === 'en';
+    fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${en ? 'Daily chart with support at 175 and resistance at 190' : 'Carta harian dengan sokongan 175 dan rintangan 190'}">${lvl(190,'var(--down)',(en ? 'Resistance' : 'Rintangan') + ' 190')}${lvl(175,'var(--up)',(en ? 'Support' : 'Sokongan') + ' 175')}${candles}</svg>`;
   };
   const ro = new ResizeObserver(draw);
   ro.observe(fig);
+
+  /* language switch: Bahasa Malaysia by default, English on request */
+  const EN = {"Log Masuk": "Sign In", "Pelaburan sistematik": "Systematic investing", "kini mudah bersama BAGOOSE.": "made easy with BAGOOSE.", "Mula Percuma": "Start Free", "Lihat BAGOOSE beraksi": "See BAGOOSE in action", "Tiang 3M": "3M Pillars", "Kursus Percuma": "Free Course", "Komuniti": "Community", "Janji Kami": "Our Promise", "Soalan Lazim": "FAQ", "Jawapan dalam saat, bukan berjam-jam.": "Answers in seconds, not hours.", "PEMBANTU KAJIAN AI": "AI RESEARCH ASSISTANT", "Tanya. Faham. Putuskan dengan tenang.": "Ask. Understand. Decide calmly.", "Tanya tentang mana-mana saham dan lihat paras, risiko serta konteks yang anda perlukan, dengan jelas. Luangkan waktu petang bersama keluarga, bukan bersama carta.": "Ask about any stock and see the levels, risks and context you need, clearly. Spend your evenings with family, not with charts.", "Cuba BAGOOSE Percuma": "Try BAGOOSE Free", "Lihat ciri-ciri": "See features", "Huraikan paras utama dan risiko NVDA": "Break down NVDA key levels and main risks", "NVDA meningkat bulan ini apabila tempahan pusat data terus diterima.": "NVDA is up this month as data-centre orders keep arriving.", "Harga kini antara sokongan sekitar 175 dan rintangan sekitar 190.": "The price sits between support near 175 and resistance near 190.", "NVIDIA · paras untuk dipantau": "NVIDIA · levels to watch", "Harian": "Daily", "Kaji lebih mendalam": "Go deeper on this", "Ikuti tesis ini": "Follow this thesis", "Contoh paparan. Nilai sebagai ilustrasi sahaja.": "Sample view. Values for illustration only.", "Kenapa Mudah Saham.": "Why Mudah Saham.", "Jelas, yakin dan bersama.": "Clear, confident and together.", "Kejelasan.": "Clarity.", "Tahu dengan tepat bila membeli, bila menyimpan dan bila berundur.": "Know exactly when to buy, when to hold and when to step aside.", "Keyakinan.": "Confidence.", "Buat setiap keputusan dengan tenang, berpandukan pelan yang anda percayai.": "Make every decision calmly, guided by a plan you trust.", "Kebersamaan.": "Company.", "Berkembang bersama pelabur yang meraikan kemajuan anda dan memastikan anda kekal tenang.": "Grow alongside investors who celebrate your progress and keep you steady.", "Kurang meneka. Kurang tekanan. Lebih masa untuk kehidupan yang ingin anda bina.": "Less guesswork. Less stress. More time for the life you are building.", "Tiang 3M.": "The 3M Pillars.", "Teguh dalam apa jua pasaran.": "Steady in any market.", "Tenang dalam setiap keputusan.": "Calm in every decision.", "Seperti yang ditunjukkan dalam": "As", ", pelabur yang bertahan ialah mereka yang berfikir dalam kebarangkalian dan membiarkan sistem membuat keputusan.": " shows, the investors who last are those who think in probabilities and let a system make the decisions.", "Anda akan menerima risiko tanpa rasa takut, melepaskan keperluan untuk sentiasa betul, dan berhenti meragui diri sendiri. Kebebasan inilah sebabnya kami melabur secara sistematik.": "You will accept risk without fear, let go of needing to be right, and stop second-guessing yourself. That freedom is why we invest systematically.", "Tidur lena sementara wang anda bekerja.": "Sleep well while your money works.", "Ketahui risiko sebelum masuk. Modal terlindung, portfolio seimbang, pertumbuhan stabil.": "Know your risk before you enter. Capital protected, portfolio balanced, growth steady.", "Hasil yang boleh diulang.": "Results you can repeat.", "Rutin ringkas yang sesuai dengan kehidupan sibuk. Setiap hasil menjadi pengajaran, dan keyakinan anda berganda seiring portfolio.": "A simple routine that fits a busy life. Every outcome becomes a lesson, and your confidence compounds with your portfolio.", "Dengan sistem, anda tidak perlu membuat keputusan seorang diri atau dalam keadaan panik.": "With a system, you never have to decide alone or in a panic.", "Bina sistem anda, percuma": "Build your system, free", "Percuma untuk bermula.": "Free to start.", "Pelaburan pertama yang yakin bermula di sini.": "Your first confident investment starts here.", "Dalam beberapa minggu, anda akan membaca pasaran dengan tenang, menentukan saiz setiap posisi dengan yakin, dan tahu langkah seterusnya sebelum anda mengambilnya.": "In a few weeks, you will read the market calmly, size every position with confidence, and know your next step before you take it.", "Fahami setiap keputusan yang anda buat.": "Understand every decision you make.", "Melabur dengan pelan, bukan firasat.": "Invest with a plan, not a hunch.", "Rasa diterima dalam komuniti sejak hari pertama.": "Feel at home in the community from day one.", "modul": "modules", "untuk bermula": "to start", "ikut rentak anda": "at your own pace", "Mula Percuma Hari Ini": "Start Free Today", "Tiada bayaran, tiada tekanan. Mulakan bila-bila anda bersedia.": "No payment, no pressure. Begin whenever you are ready.", "Dengan BAGOOSE.": "With BAGOOSE.", "Semua yang anda perlukan, sekilas pandang.": "Everything you need, at a glance.", "TESIS": "THESES", "Tesis yang jelas.": "Clear theses.", "Tahu sebab di sebalik setiap idea, sebelum anda melabur.": "Know the reason behind every idea before you invest.", "OPSYEN": "OPTIONS", "Opsyen lebih bijak.": "Smarter options.", "Rancang masuk dan keluar dengan yakin, dengan senario yang jelas.": "Plan entries and exits with confidence, with clear scenarios.", "CARTA": "CHARTS", "Paras sekilas pandang.": "Levels at a glance.", "Sokongan dan rintangan ditanda terus pada carta.": "Support and resistance marked right on the chart.", "AMARAN": "ALERTS", "Amaran tepat masa.": "Timely alerts.", "Dimaklumkan apabila ia benar-benar penting, bukan setiap minit.": "Notified when it truly matters, not every minute.", "Setiap keputusan kekal di tangan anda.": "Every decision stays in your hands.", "Komuniti.": "Community.", "Anda tidak akan melabur seorang diri lagi.": "You will never invest alone again.", "PERCUMA": "FREE", "Asas.": "Foundation.", "Permulaan yang yakin, tanpa kos.": "A confident start, at no cost.", "KUMPULAN KECIL": "SMALL GROUP", "Persahabatan dan akauntabiliti dalam kumpulan sehingga 8 orang.": "Friendship and accountability in a group of up to 8.", "Sertai Circle": "Join a Circle", "MINGGUAN": "WEEKLY", "Meja Pasaran.": "Market Desk.", "Masuki setiap minggu dengan mengetahui apa yang penting.": "Walk into every week knowing what matters.", "Tempah Tempat": "Reserve a Seat", "SATU-SAMA-SATU": "ONE-TO-ONE", "Mentor.": "Mentorship.", "Pelan yang dibentuk mengikut matlamat dan kehidupan anda.": "A plan shaped around your goals and your life.", "Mohon Sekarang": "Apply Now", "Datang kerana kejelasan. Kekal kerana kebersamaan.": "Come for the clarity. Stay for the people.", "Janji kami.": "Our promise.", "Kepercayaan anda lebih bernilai daripada sebarang jualan.": "Your trust matters more than any sale.", "Bimbingan yang jujur.": "Honest guidance.", "Nasihat yang berpihak kepada anda, tanpa agenda tersembunyi.": "Guidance that serves you, with no hidden agenda.", "Alasan yang jelas.": "Reasons you can see.", "Setiap idea disertakan bukti, supaya anda membuat keputusan dengan pemahaman penuh.": "Every idea comes with its evidence, so you decide with full understanding.", "Sistem, bukan jalan pintas.": "A system, not shortcuts.", "Kemajuan yang kekal, bukan kemenangan segera yang pudar.": "Progress that lasts, not quick wins that fade.", "Tanpa gembar-gembur.": "No hype, ever.", "Pertumbuhan sebenar, pada rentak yang sesuai dengan kehidupan anda.": "Real growth, at a pace that fits your life.", "Matlamat kami ialah kebebasan anda: keyakinan untuk melabur dengan baik, mengikut cara anda sendiri.": "Our goal is your independence: the confidence to invest well, on your own terms.", "Di sebalik Mudah Saham.": "Behind Mudah Saham.", "Dibimbing oleh insan yang pernah melalui jalan ini.": "Guided by someone who has walked the path.", "Foto": "Photo", "[Nama] telah menghabiskan [X] tahun dalam pasaran dan teknologi, dan membina Mudah Saham supaya anda boleh mengelak pengajaran yang mahal dan bermula dengan sistem yang berkesan.": "[Name] has spent [X] years in markets and technology, and built Mudah Saham so you can skip the costly lessons and begin with a system that works.", "“Saya mahu setiap ahli melabur dengan ketenangan yang saya harapkan ketika saya mula dahulu.”": "“I want every member to invest with the calm I wished I had when I started.”", "Soalan lazim.": "Common questions.", "Dijawab dengan mudah.": "Answered simply.", "Untuk siapa Mudah Saham?": "Who is Mudah Saham for?", "Sesiapa sahaja yang ingin mengembangkan kekayaan dengan tenang, berpandukan pelan yang jelas, walaupun dengan jadual yang sibuk.": "Anyone who wants to grow their wealth calmly, with a clear plan, even on a busy schedule.", "Saya baru bermula. Bolehkah saya sertai?": "I'm just starting out. Can I join?", "Boleh. Anda akan berasa yakin sejak pelajaran pertama, dan anda boleh bermula secara percuma.": "Yes. You will feel confident from your first lesson, and you can start free.", "Bagaimana BAGOOSE membantu saya?": "How does BAGOOSE help me?", "Ia menjimatkan berjam-jam masa membuat kajian. Tanya soalan, dapatkan jawapan yang jelas, dan buat keputusan dengan cepat serta tenang.": "It gives you back hours of research. Ask a question, get a clear answer, and decide quickly and calmly.", "Adakah BAGOOSE memberitahu saham apa yang perlu dibeli?": "Does BAGOOSE tell me which stocks to buy?", "Tidak. Anda mendapat kejelasan dan konteks; keputusan, dan hasilnya, kekal milik anda.": "No. You get clarity and context; the decision, and its reward, remain yours.", "Bolehkah saya menggunakan BAGOOSE sahaja?": "Can I use BAGOOSE on its own?", "Boleh. Anda mendapat manfaat sejak hari pertama, sama ada anda menyertai komuniti atau tidak.": "Yes. You benefit from day one, whether or not you join the community.", "Adakah percuma untuk bermula?": "Is it free to start?", "Ya. Mulakan secara percuma tanpa kad kredit, dan pilih program hanya apabila anda bersedia.": "Yes. Begin free with no credit card, and choose a programme only when you are ready.", "Bayangkan melabur tanpa kerisauan.": "Imagine investing without the worry.", "Melabur dengan tenang.": "Invest calmly.", "Berkembang dengan mantap.": "Grow steadily.", "Hidup sepenuhnya.": "Live fully.", "Cuba BAGOOSE": "Try BAGOOSE", "Hubungi Kami": "Contact Us", "Mudah Saham menyediakan pendidikan dan kajian pasaran umum. Tiada kandungan di laman ini merupakan nasihat pelaburan peribadi, cadangan atau perkhidmatan isyarat. Pelaburan mengandungi risiko dan anda mungkin kehilangan wang. Prestasi lalu tidak menjamin hasil masa hadapan.": "Mudah Saham provides education and general market research. Nothing on this site is personal investment advice, a recommendation or a signal service. Investing carries risk and you may lose money. Past performance does not guarantee future results.", "Tentang Kami": "About Us", "Hubungi": "Contact", "Dasar Privasi": "Privacy Policy", "Terma Perkhidmatan": "Terms of Service", "Pendedahan Risiko": "Risk Disclosure", "© 2026 Mudah Saham · [Nama syarikat dan nombor pendaftaran]. Hak cipta terpelihara.": "© 2026 Mudah Saham · [Company name and registration number]. All rights reserved.", "Terokai": "Explore", "Contoh jawapan BAGOOSE": "Sample BAGOOSE answer", "Manfaat": "Benefits", "Sebelumnya": "Previous", "Seterusnya": "Next", "Ciri BAGOOSE": "BAGOOSE features", "Program komuniti": "Community programmes", "Janji kami": "Our promise", "Pautan kaki laman": "Footer links", "Logo BAGOOSE": "BAGOOSE logo"};
+  const norm = s => s.replace(/\s+/g, ' ').trim();
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: n => n.parentElement && n.parentElement.closest('script,style,svg') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+  });
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    const k = norm(n.nodeValue);
+    if (EN[k] !== undefined) texts.push([n, n.nodeValue, k]);
+  }
+  const attrs = [];
+  document.querySelectorAll('[aria-label],[alt]').forEach(el => ['aria-label', 'alt'].forEach(a => {
+    const v = el.getAttribute(a);
+    if (v && EN[v] !== undefined) attrs.push([el, a, v]);
+  }));
+  const meta = document.querySelector('meta[name="description"]');
+  const metaMs = meta ? meta.content : '';
+  const langBtns = document.querySelectorAll('.lang button');
+  const setLang = l => {
+    LANG = l === 'en' ? 'en' : 'ms';
+    const en = LANG === 'en';
+    texts.forEach(([n, orig, k]) => {
+      n.nodeValue = en ? orig.match(/^\s*/)[0] + EN[k] + orig.match(/\s*$/)[0] : orig;
+    });
+    attrs.forEach(([el, a, orig]) => el.setAttribute(a, en ? EN[orig] : orig));
+    if (meta) meta.content = en ? 'Systematic investing made easy with BAGOOSE.' : metaMs;
+    document.documentElement.lang = en ? 'en' : 'ms';
+    langBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === LANG)));
+    draw();
+  };
+  langBtns.forEach(b => b.addEventListener('click', () => {
+    setLang(b.dataset.l);
+    try { localStorage.setItem('ms-lang', LANG); } catch (e) {}
+    try {
+      const u = new URL(location.href);
+      if (LANG === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang');
+      history.replaceState(null, '', u);
+    } catch (e) {}
+  }));
+  let startLang = new URLSearchParams(location.search).get('lang');
+  if (!startLang) { try { startLang = localStorage.getItem('ms-lang'); } catch (e) {} }
+  if (startLang === 'en') setLang('en');
 }
 </script>
 
