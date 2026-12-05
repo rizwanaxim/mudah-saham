@@ -10,11 +10,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE Apple Store calm: grey page, white cards, quiet confidence
-   IDEA a store page: two-tone section headings, sideways shelves of rounded cards
-   PICTURE the BAGOOSE window with a live candlestick chart in a large feature tile
+   IDEA a store page whose map (icon row) and path (six steps) tell you where everything is before you dig
+   PICTURE the six-step path beside the journey video in a phone frame; the BAGOOSE answer window below
    COLOUR #f5f5f7 page, white cards, near-black ink, dark teal for the second voice and buttons
    TYPE Inter 600/700 tight + Inter
-   LAYOUT left-aligned headings, cards in scroll-snap shelves; feature tiles stack on phones */
+   LAYOUT hero, map, path; then layers that open on demand. Phone: one column, sticky start bar */
 :root{color-scheme:light dark;
 --bg:light-dark(#f5f5f7,#000000);
 --card:light-dark(#ffffff,#1c1c1e);
@@ -30,56 +30,101 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:var(--teal);text-decoration:none}
 a:hover{text-decoration:underline}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{letter-spacing:-.025em;line-height:1.1}
+section[id]{scroll-margin-top:12px}
 .gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1180px;margin:0 auto}
 section{padding-block:clamp(40px,5vw,64px)}
 .head{font-size:clamp(24px,2.6vw,32px);font-weight:700;max-width:30ch;margin-bottom:24px}
 .head span{color:var(--teal)}
-.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--teal-btn);color:var(--on-btn);font-weight:600;font-size:16px;white-space:nowrap}
+.sub{color:var(--mute);font-size:18px;margin:-12px 0 24px;max-width:60ch}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--teal-btn);color:var(--on-btn);font-weight:600;font-size:16px;white-space:nowrap}
 .pill:hover{text-decoration:none;filter:brightness(1.1)}
 .more{font-weight:500}
 .more::after{content:" \203A"}
-.pill:focus-visible,.more:focus-visible,.shelf:focus-visible{outline:3px solid var(--teal-btn);outline-offset:3px}
-.card{background:var(--card);border-radius:18px;box-shadow:2px 4px 12px rgba(0,0,0,.08);transition:transform .3s,box-shadow .3s}
-.card:hover{transform:scale(1.01);box-shadow:2px 4px 16px rgba(0,0,0,.16)}
+.pill:focus-visible,.more:focus-visible,.shelf:focus-visible,summary:focus-visible{outline:3px solid var(--teal-btn);outline-offset:3px}
+.card{background:var(--card);border-radius:18px;box-shadow:2px 4px 12px rgba(0,0,0,.08)}
 .tag{font-size:12px;font-weight:700;color:var(--teal);letter-spacing:.02em}
 /* top */
 .top{display:flex;justify-content:space-between;align-items:center;height:48px;font-size:14px;max-width:1180px;margin:0 auto}
 .top a{color:var(--ink)}
 .logo{display:flex;align-items:center;gap:8px;font-weight:600}
 .logo img{width:26px}
+.right{display:flex;align-items:center;gap:14px}
+.lang{display:inline-flex;background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;color:var(--mute);font:600 13px/1 Inter,system-ui,sans-serif;min-height:30px;padding:0 12px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.lang button:focus-visible{outline:2px solid var(--teal-btn);outline-offset:2px}
 /* hero */
 .hero{padding-block:clamp(32px,5vw,72px) 8px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero .hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
 .hero h1{font-size:clamp(52px,8vw,96px);font-weight:700;letter-spacing:-.045em;line-height:1}
 .tagl{font-size:clamp(22px,2.6vw,32px);font-weight:600;letter-spacing:-.02em;line-height:1.2;color:var(--teal)}
 .tagl b{color:var(--ink);font-weight:600}
-.hero .act{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:20px}
+.lede{color:var(--mute);font-size:18px;margin-top:12px;max-width:44ch}
+.act{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:20px}
+.trust{font-size:14px;color:var(--mute);margin-top:14px}
 .jump{display:flex;gap:clamp(16px,3vw,40px);overflow-x:auto;scrollbar-width:none;padding-block:36px 8px;margin-top:8px}
 .jump::-webkit-scrollbar{display:none}
-.jump a{display:grid;justify-items:center;gap:8px;color:var(--ink);font-size:14px;font-weight:500;flex:none;width:92px;text-align:center}
+.jump a{display:grid;justify-items:center;gap:8px;color:var(--ink);font-size:14px;font-weight:500;flex:none;width:88px;text-align:center}
 .jump a:hover{text-decoration:none;color:var(--teal)}
 .jump i{width:64px;height:64px;border-radius:16px;background:var(--card);display:grid;place-items:center;box-shadow:2px 4px 12px rgba(0,0,0,.06)}
 .jump svg{width:30px;height:30px}
+/* disclosure */
+details>summary{cursor:pointer;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+.tog{position:relative;padding-right:32px}
+.tog::after{content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:24px;font-weight:300;color:var(--teal);transition:transform .2s}
+details[open]>.tog::after{transform:translateY(-50%) rotate(45deg)}
+/* path */
+.path{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(20px,3vw,40px);align-items:start}
+.steps{padding:6px clamp(16px,2.4vw,28px)}
+.steps details+details{border-top:1px solid var(--line)}
+.steps summary{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:18px 36px 18px 0}
+.sn{grid-row:span 2;width:36px;height:36px;border-radius:50%;background:var(--tint);color:var(--teal);display:grid;place-items:center;font-weight:700;font-size:15px}
+.steps summary b{font-size:18px;letter-spacing:-.01em}
+.steps summary em{font-style:normal;font-size:12px;font-weight:700;color:var(--teal);background:var(--tint);border-radius:999px;padding:4px 10px;white-space:nowrap;justify-self:end}
+.steps summary small{grid-column:2/4;color:var(--mute);font-size:15px}
+.steps details p{color:var(--mute);padding:0 0 18px 50px;max-width:56ch}
+.steps details p a{display:inline-block;margin-top:6px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.vid{position:sticky;top:16px;display:grid;justify-items:center;gap:12px}
+.phone{position:relative;width:min(100%,300px);aspect-ratio:9/16;border-radius:34px;background:#061412;border:6px solid #1d1d1f;overflow:hidden;color:#eafaf6;box-shadow:0 20px 40px -18px rgba(0,0,0,.45)}
+.phone .bars{position:absolute;top:18px;left:18px;right:18px;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.phone .bars i{height:3px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}
+.phone .bars i b{display:block;height:100%;background:#2fd3bf;transform-origin:left;transform:scaleX(0)}
+.phone .pbrand{position:absolute;top:38px;left:18px;right:18px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.phone .pbrand img{width:20px}
+.phone .pbrand span{color:#8fb9b1;font-weight:500}
+.phone .ptitle{position:absolute;top:76px;left:18px;right:18px;font-size:13px;color:#8fb9b1}
+.phone ol{position:absolute;left:18px;right:18px;bottom:22px;list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s}
+.phone li{counter-increment:s;display:flex;gap:10px;align-items:center;font-size:15px;font-weight:600;color:rgba(234,250,246,.38);transition:color .4s}
+.phone li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:12px}
+.phone li.on{color:#eafaf6}
+.phone li.on::before{background:#2fd3bf;border-color:#2fd3bf;color:#06221f}
+.phone .big{position:absolute;top:110px;left:18px;right:18px;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.05;color:#5fe6d1}
+.play{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.play svg{width:26px;height:26px;margin-left:4px}
+.play:focus-visible{outline:3px solid #2fd3bf;outline-offset:3px}
+.vframe video,.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;object-fit:cover}
+.vcap{font-size:14px;color:var(--mute);text-align:center}
 /* feature tile */
 .feature{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;padding:clamp(24px,3.4vw,44px);align-items:center}
-.feature:hover{transform:none}
 .feature h3{font-size:clamp(28px,3.4vw,40px);font-weight:700}
 .feature p{color:var(--mute);margin-top:14px;font-size:18px}
-.feature .act{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:24px}
-.win{background:var(--bg);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-.bar{display:flex;gap:7px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
-.bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.win{position:relative;background:var(--bg);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.wbar{display:flex;gap:7px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.wbar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.wbar i:nth-child(2){background:#febc2e}.wbar i:nth-child(3){background:#28c840}
 .chat{padding:18px;display:grid;gap:14px}
 .ask{justify-self:end;background:var(--card);border-radius:16px;padding:9px 16px;font-size:15px}
 .ans{display:flex;gap:10px}
 .ans img{width:26px;height:auto;flex:none;align-self:flex-start;margin-top:2px}
-.ans p{font-size:15px;line-height:1.55}
+.ans p{font-size:15px;line-height:1.55;margin:0}
 .cite{display:inline-grid;place-items:center;width:19px;height:19px;border:1px solid var(--line);border-radius:50%;font-size:11px;color:var(--mute);vertical-align:2px;margin-left:3px}
 .chart{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .hd{display:flex;justify-content:space-between;gap:12px;padding:12px 14px}
@@ -90,48 +135,72 @@ section{padding-block:clamp(40px,5vw,64px)}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:500}
-.note{font-size:12px;color:var(--mute);margin-top:10px}
+.sample{font-size:12px;color:var(--mute);margin-top:10px}
+/* answer tiles */
+.h3row{font-size:clamp(20px,2vw,24px);font-weight:700;letter-spacing:-.02em;margin:40px 0 16px}
+.h3row span{color:var(--teal)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{padding:24px;display:grid;gap:8px;align-content:start}
+.tile h3{font-size:20px}
+.tile p{color:var(--mute);font-size:16px}
+.tile svg{width:32px;height:32px}
+.qa{margin-top:16px;padding:4px clamp(16px,2.4vw,28px)}
+.qa details+details{border-top:1px solid var(--line)}
+.qa summary{padding:18px 0;font-weight:600;font-size:17px}
+.qa details p{color:var(--mute);padding:0 0 18px;max-width:64ch}
+/* 3M */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.mcard{padding:30px;display:flex;flex-direction:column;gap:12px}
+.mcard h3{font-size:clamp(22px,2.2vw,26px)}
+.mcard>p{color:var(--mute)}
+.mcard details{border-top:1px solid var(--line);margin-top:auto}
+.mcard summary{padding:14px 0 0;font-weight:600;font-size:15px;color:var(--teal)}
+.mcard summary.tog::after{top:calc(50% + 7px)}
+.mcard details p{color:var(--mute);font-size:15px;padding-top:10px}
+.mcard i.bk{color:var(--ink)}
+.gm{font-size:88px;font-weight:800;letter-spacing:-.06em;line-height:.85;background:linear-gradient(135deg,#3fe0c8,#0e6b63 60%,#0b3f4a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.band{margin-top:20px;background:var(--teal-btn);color:var(--on-btn);border-radius:18px;padding:clamp(24px,3vw,36px);font-size:clamp(22px,2.4vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.25}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.plan{padding:30px;display:flex;flex-direction:column;gap:14px}
+.plan>.pill,.plan>.more{margin-top:auto}
+.plan.main{outline:2px solid var(--teal-btn)}
+.price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.price b{font-size:clamp(36px,4vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.price small{color:var(--mute);font-size:15px}
+.plan>p{color:var(--mute)}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:16px}
+.plan li::before{content:"\2713";color:var(--teal);font-weight:800;margin-right:10px}
+.plan .pill{width:100%}
+.levels{border-top:1px solid var(--line)}
+.levels summary{padding:14px 0;font-weight:600;font-size:15px;color:var(--teal)}
+.lvl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.lvl b{font-weight:700}
+.lvl span{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lvl small{grid-column:1/3;color:var(--mute);font-size:14px}
 /* shelves */
 .shelfbox{position:relative}
 .shelf{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px max(5vw,16px) 28px;margin:0 calc(-1*max(5vw,16px));scroll-padding-left:max(5vw,16px)}
 .shelf::-webkit-scrollbar{display:none}
-.shelf>.card{flex:none;scroll-snap-align:start;width:clamp(280px,30vw,360px);padding:30px;display:grid;gap:12px;align-content:start;min-height:280px}
-.shelf>.card.w{width:clamp(300px,44vw,520px)}
-.card h3{font-size:clamp(24px,2.4vw,28px);font-weight:700}
-.card p{color:var(--mute)}
-.card .end{margin-top:auto;align-self:end}
-.ico{width:44px;height:44px}
-.gm{font-size:96px;font-weight:800;letter-spacing:-.06em;line-height:.85;background:linear-gradient(135deg,#3fe0c8,#0e6b63 60%,#0b3f4a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.card i.bk{font-style:italic;color:var(--ink)}
+.shelf>.card{flex:none;scroll-snap-align:start;width:clamp(280px,30vw,360px);padding:30px;display:grid;gap:12px;align-content:start;min-height:250px}
+.shelf h3{font-size:clamp(24px,2.4vw,28px);font-weight:700}
+.shelf p{color:var(--mute)}
+.shelf .end{margin-top:auto;align-self:end}
 .quote{background:var(--teal-btn)!important;color:var(--on-btn)}
-.quote p{color:inherit;font-size:clamp(24px,2.4vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.quote p{color:inherit!important;font-size:clamp(24px,2.4vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.25}
 .nav{display:flex;justify-content:flex-end;gap:12px;margin-top:-4px}
 .nav button{width:40px;height:40px;border-radius:50%;border:0;background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink);font-size:20px;cursor:pointer}
 .nav button:hover{background:color-mix(in srgb,var(--ink) 18%,transparent)}
 .nav button:disabled{opacity:.35;cursor:default}
-/* start tile */
-.start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding:clamp(28px,3.4vw,48px);align-items:center}
-.start:hover{transform:none}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.stat{background:var(--bg);border-radius:14px;padding:22px 12px;text-align:center}
-.stat b{display:block;font-size:clamp(34px,4vw,48px);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--teal)}
-.stat span{color:var(--mute);font-size:14px;display:block;margin-top:6px}
-.ticks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
-.ticks li::before{content:"\2713";color:var(--teal);font-weight:800;margin-right:10px}
 /* founder */
 .founder{display:grid;grid-template-columns:160px minmax(0,1fr);gap:32px;padding:clamp(28px,3.4vw,48px);align-items:center}
-.founder:hover{transform:none}
 .face{width:160px;height:160px;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--mute);font-size:13px}
 .fq{font-size:clamp(20px,2.2vw,26px);font-weight:600;letter-spacing:-.015em;line-height:1.35;margin-top:16px;color:var(--teal)}
 /* faq */
 .faq{padding:8px clamp(20px,3vw,40px)}
-.faq:hover{transform:none}
-details+details{border-top:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;padding:22px 44px 22px 0;font-size:19px;font-weight:600;letter-spacing:-.015em;position:relative}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:16px;font-size:28px;font-weight:300;color:var(--teal);transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 0 22px;color:var(--mute);max-width:64ch}
+.faq details+details{border-top:1px solid var(--line)}
+.faq summary{padding:22px 0;font-size:19px;font-weight:600;letter-spacing:-.015em}
+.faq details p{padding:0 0 22px;color:var(--mute);max-width:64ch}
 /* closing */
 .big3{font-size:clamp(34px,5vw,60px);font-weight:700;letter-spacing:-.04em;line-height:1.08}
 .big3 span{display:block}
@@ -145,21 +214,26 @@ footer{font-size:12px;color:var(--mute);line-height:1.6;padding-block:28px 40px;
 footer .wrap{display:grid;gap:14px}
 .fl{display:flex;flex-wrap:wrap;gap:6px 20px}
 .fl a{color:var(--ink)}
-/* language switch */
-.right{display:flex;align-items:center;gap:14px}
-.lang{display:inline-flex;background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:999px;padding:3px}
-.lang button{border:0;background:transparent;color:var(--mute);font:600 13px/1 Inter,system-ui,sans-serif;min-height:30px;padding:0 12px;border-radius:999px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
-.lang button:focus-visible{outline:2px solid var(--teal-btn);outline-offset:2px}
+/* sticky start bar (phones) */
+.sbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
+.sbar.show{transform:none}
+.sbar small{color:var(--mute);font-size:13px}
+@media(max-width:900px){
+.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.plans{grid-template-columns:minmax(0,1fr);max-width:560px}}
 @media(max-width:820px){
-.hero .wrap,.feature,.start{grid-template-columns:minmax(0,1fr)}
+.hero .hg,.feature,.path,.grid3{grid-template-columns:minmax(0,1fr)}
+.vid{position:static}
 .founder{grid-template-columns:minmax(0,1fr)}
 .face{width:120px;height:120px}}
+@media(max-width:700px){
+.sbar{display:flex}
+footer{padding-bottom:96px}}
 @media(max-width:480px){
-.shelf>.card,.shelf>.card.w{width:84vw;padding:24px;min-height:300px}
-.stats{gap:8px}
-.stat{padding:16px 6px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.shelf>.card{width:84vw;padding:24px}
+.grid4{grid-template-columns:minmax(0,1fr)}
+.steps details p{padding-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -167,37 +241,72 @@ footer .wrap{display:grid;gap:14px}
 
 <div class="gut"><header class="top">
   <a class="logo" href="#"><img src="bagoose-logo.png" alt="BAGOOSE logo">Mudah Saham</a>
-  <div class="right"><div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-l="ms" aria-pressed="false">BM</button><button type="button" data-l="en" aria-pressed="true">EN</button></div><a href="#log-masuk" id="log-masuk">Sign In</a></div>
+  <div class="right"><div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-l="ms" aria-pressed="false">BM</button><button type="button" data-l="en" aria-pressed="true">EN</button></div><a href="#sign-in" id="sign-in">Sign in</a></div>
 </header></div>
 
-<section class="hero gut"><div class="wrap">
+<section class="hero gut"><div class="wrap hg">
   <h1>Mudah Saham.</h1>
   <div>
     <p class="tagl"><b>Systematic investing</b> made easy with BAGOOSE.</p>
-    <div class="act"><a class="pill" href="#mula">Start Free</a><a class="more" href="#bagoose">See BAGOOSE in action</a></div>
+    <p class="lede">Learn the method free. Research every idea with BAGOOSE. Invest with a plan you understand.</p>
+    <div class="act"><a class="pill" href="#pricing">Start the free Foundation</a><a class="more" href="#bagoose">See BAGOOSE in action</a></div>
+    <p class="trust">Free to start · No credit card · Education, not signals</p>
   </div>
 </div>
-<div class="wrap"><div class="jump" aria-label="Explore">
+<div class="wrap"><nav class="jump" aria-label="Explore">
   <a href="#bagoose"><i><img src="bagoose-logo.png" alt="" style="width:34px"></i>BAGOOSE</a>
-  <a href="#3m"><i><svg viewBox="0 0 30 30" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linejoin="round"><path d="M4 11L15 4l11 7z"/><path d="M7 12v11M15 12v11M23 12v11M3 26h24"/></svg></i>3M Pillars</a>
-  <a href="#mula"><i><svg viewBox="0 0 30 30" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linejoin="round"><path d="M4 7c4-2 8-2 11 1 3-3 7-3 11-1v17c-4-2-8-2-11 1-3-3-7-3-11-1z"/><path d="M15 8v17"/></svg></i>Free Course</a>
-  <a href="#komuniti"><i><svg viewBox="0 0 30 30" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><circle cx="10" cy="10" r="4.5"/><circle cx="21" cy="11" r="3.5"/><path d="M2 26c1-5 4-8 8-8s7 3 8 8M19 18c4 0 8 2 9 7"/></svg></i>Community</a>
-  <a href="#janji"><i><svg viewBox="0 0 30 30" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M15 3l10 4v8c0 7-5 11-10 13C10 26 5 22 5 15V7z"/><path d="M10 15l4 4 6-7"/></svg></i>Our Promise</a>
-  <a href="#soalan"><i><svg viewBox="0 0 30 30" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><circle cx="15" cy="15" r="11"/><path d="M11.5 12a3.5 3.5 0 117 0c0 2.5-3.5 3-3.5 5.5"/><circle cx="15" cy="21.5" r=".6" fill="var(--teal)"/></svg></i>FAQ</a>
-</div></div></section>
+  <a href="#path"><i><svg viewBox="0 0 30 30" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 25h6v-6h6v-6h6V7h6"/></svg></i>Your path</a>
+  <a href="#method"><i><svg viewBox="0 0 30 30" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linejoin="round"><path d="M4 11L15 4l11 7z"/><path d="M7 12v11M15 12v11M23 12v11M3 26h24"/></svg></i>3M Pillars</a>
+  <a href="#pricing"><i><svg viewBox="0 0 30 30" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linejoin="round"><path d="M4 15V5h10l12 12-10 10z"/><circle cx="9.5" cy="10.5" r="1.8"/></svg></i>Pricing</a>
+  <a href="#community"><i><svg viewBox="0 0 30 30" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><circle cx="10" cy="10" r="4.5"/><circle cx="21" cy="11" r="3.5"/><path d="M2 26c1-5 4-8 8-8s7 3 8 8M19 18c4 0 8 2 9 7"/></svg></i>Community</a>
+  <a href="#faq"><i><svg viewBox="0 0 30 30" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><circle cx="15" cy="15" r="11"/><path d="M11.5 12a3.5 3.5 0 117 0c0 2.5-3.5 3-3.5 5.5"/><circle cx="15" cy="21.5" r=".6" fill="var(--teal)"/></svg></i>FAQ</a>
+</nav></div></section>
+
+<section class="gut" id="path"><div class="wrap">
+  <h2 class="head">Your path. <span>From first lesson to first stock, in six steps.</span></h2>
+  <div class="path">
+    <div>
+      <div class="card steps">
+        <details><summary class="tog"><span class="sn">1</span><b>Join Mudah Saham</b><em>Free</em><small>Start the Foundation and meet the community.</small></summary>
+          <p>Create your free account and begin the self-paced Foundation, alongside people on the same path.<br><a class="more" href="#pricing">See what is free</a></p></details>
+        <details><summary class="tog"><span class="sn">2</span><b>Meet BAGOOSE</b><em>AI research</em><small>Your research assistant for every idea.</small></summary>
+          <p>See how BAGOOSE turns a question into a thesis, a risk level and a plan.<br><a class="more" href="#bagoose">See BAGOOSE</a></p></details>
+        <details><summary class="tog"><span class="sn">3</span><b>Learn the 3M</b><em>Free</em><small>Mindset, Management and Method.</small></summary>
+          <p>Build the habits that keep investors steady: think in probabilities, size every position, follow a routine.<br><a class="more" href="#method">Explore the 3M</a></p></details>
+        <details><summary class="tog"><span class="sn">4</span><b>Design a paper portfolio</b><em>Free</em><small>Practise with no money at risk.</small></summary>
+          <p>Build a portfolio on paper, test your plan and review the results before any real money is involved.</p></details>
+        <details><summary class="tog"><span class="sn">5</span><b>Open a real account</b><em>Your money</em><small>Start small: around $2,000 and one stock.</small></summary>
+          <p>When you are ready, open a brokerage account and buy your first stock with a thesis, a risk level and an exit plan.</p></details>
+        <details><summary class="tog"><span class="sn">6</span><b>Keep the loop going</b><em>Ongoing</em><small>Review, adjust, repeat.</small></summary>
+          <p>BAGOOSE watches your theses and alerts you when something changes. Your Circle helps you review honestly.<br><a class="more" href="#community">Meet the community</a></p></details>
+      </div>
+      <p class="note">The Foundation is free and covers investing. Trading courses are optional.</p>
+    </div>
+    <div class="vid">
+      <div class="phone vframe" id="journey" aria-label="Journey video">
+        <div class="bars"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+        <div class="pbrand"><img src="bagoose-logo.png" alt="">Mudah Saham <span>× BAGOOSE</span></div>
+        <p class="ptitle">Your path in 75 seconds</p>
+        <p class="big" id="pbig">Join Mudah Saham</p>
+        <ol id="psteps"><li>Join Mudah Saham</li><li>Meet BAGOOSE</li><li>Learn the 3M</li><li>Paper portfolio</li><li>Real account</li><li>Keep the loop</li></ol>
+      </div>
+      <p class="vcap" id="journeycap">Your path, step by step.</p>
+    </div>
+  </div>
+</div></section>
 
 <section class="gut" id="bagoose"><div class="wrap">
-  <h2 class="head">BAGOOSE. <span>Answers in seconds, not hours.</span></h2>
+  <h2 class="head">BAGOOSE. <span>Research that ends in a plan, not a tip.</span></h2>
   <div class="card feature">
     <div>
       <p class="tag">AI RESEARCH ASSISTANT</p>
       <h3 style="margin-top:8px">Ask. Understand. Decide calmly.</h3>
-      <p>Ask about any stock and see the levels, risks and context you need, clearly. Spend your evenings with family, not with charts.</p>
-      <div class="act"><a class="pill" href="#cuba">Try BAGOOSE Free</a><a class="more" href="#ciri">See features</a></div>
+      <p>Ask about any stock. BAGOOSE searches financial-market sources only and answers with a thesis you can follow, test and act on.</p>
+      <div class="act"><a class="pill" href="#pricing">Try BAGOOSE · $18/month</a><a class="more" href="#answers">See what every answer includes</a></div>
     </div>
     <div>
-      <div class="win" aria-label="Sample BAGOOSE answer">
-        <div class="bar"><i></i><i></i><i></i></div>
+      <div class="win vframe" id="demo" aria-label="Sample BAGOOSE answer">
+        <div class="wbar"><i></i><i></i><i></i></div>
         <div class="chat">
           <div class="ask">Break down NVDA key levels and main risks</div>
           <div class="ans"><img src="bagoose-logo.png" alt=""><p>NVDA is up this month as data-centre orders keep arriving.<span class="cite">1</span> The price sits between support near 175 and resistance near 190.<span class="cite">2</span></p></div>
@@ -208,81 +317,83 @@ footer .wrap{display:grid;gap:14px}
           <div class="chips"><span>Go deeper on this</span><span>Follow this thesis</span></div>
         </div>
       </div>
-      <p class="note">Sample view. Values for illustration only.</p>
+      <p class="sample">Sample view. Values for illustration only.</p>
     </div>
+  </div>
+
+  <h3 class="h3row" id="answers">Every answer includes. <span>Four things you can act on.</span></h3>
+  <div class="grid4">
+    <div class="card tile"><svg viewBox="0 0 32 32" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linejoin="round"><path d="M7 4h13l6 6v18H7z"/><path d="M12 15h9M12 20h9M12 25h5"/></svg><h3>A thesis</h3><p>Why the idea could work, and whether it is still intact.</p></div>
+    <div class="card tile"><svg viewBox="0 0 32 32" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><path d="M3 22h26" stroke-dasharray="3 3"/><path d="M4 8l7 6 5-3 12 12"/></svg><h3>An invalidation level</h3><p>The price that tells you the idea is wrong.</p></div>
+    <div class="card tile"><svg viewBox="0 0 32 32" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="5"/><path d="M16 2v6M16 24v6M2 16h6M24 16h6"/></svg><h3>An entry indicator</h3><p>Timing help for your entry, shown on the chart.</p></div>
+    <div class="card tile"><svg viewBox="0 0 32 32" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 28V4M6 5h18l-4 5 4 5H6"/></svg><h3>An exit target</h3><p>The options oracle estimates where to take profit.</p></div>
+  </div>
+  <div class="card qa">
+    <details><summary class="tog">Is BAGOOSE a buy or sell signal?</summary><p>No. BAGOOSE gives research and context. Every decision, and its reward, stays yours.</p></details>
+    <details><summary class="tog">How is it different from ChatGPT?</summary><p>General chatbots search the whole web, including blogs and forums. BAGOOSE searches only financial-market sources, so answers stay focused and easy to check.</p></details>
   </div>
 </div></section>
 
-<section class="gut"><div class="wrap">
-  <h2 class="head">Why Mudah Saham. <span>Clear, confident and together.</span></h2>
-  <div class="shelfbox">
-    <div class="shelf" tabindex="0" aria-label="Benefits">
-      <article class="card"><svg class="ico" viewBox="0 0 44 44" fill="none" stroke="var(--teal)" stroke-width="2.6" stroke-linecap="round"><circle cx="19" cy="19" r="11"/><path d="M28 28l10 10"/></svg><h3>Clarity.</h3><p>Know exactly when to buy, when to hold and when to step aside.</p></article>
-      <article class="card"><svg class="ico" viewBox="0 0 44 44" fill="none" stroke="var(--teal)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M22 5l14 5v11c0 10-7 15-14 18C15 36 8 31 8 21V10z"/><path d="M15 22l5 5 9-9"/></svg><h3>Confidence.</h3><p>Make every decision calmly, guided by a plan you trust.</p></article>
-      <article class="card"><svg class="ico" viewBox="0 0 44 44" fill="none" stroke="var(--teal)" stroke-width="2.6" stroke-linecap="round"><circle cx="15" cy="15" r="7"/><circle cx="31" cy="17" r="5.5"/><path d="M3 38c1-8 6-12 12-12s11 4 12 12M27 28c6 0 12 2 14 10"/></svg><h3>Company.</h3><p>Grow alongside investors who celebrate your progress and keep you steady.</p></article>
-      <article class="card quote"><p>Less guesswork. Less stress. More time for the life you are building.</p></article>
-    </div>
-    <div class="nav"><button type="button" aria-label="Previous">&#8249;</button><button type="button" aria-label="Next">&#8250;</button></div>
-  </div>
-</div></section>
-
-<section class="gut" id="3m"><div class="wrap">
+<section class="gut" id="method"><div class="wrap">
   <h2 class="head">The 3M Pillars. <span>Steady in any market.</span></h2>
-  <div class="shelfbox">
-    <div class="shelf" tabindex="0" aria-label="3M Pillars">
-      <article class="card"><div class="gm">M</div><p class="tag">MINDSET</p><h3>Calm in every decision.</h3><p>Think in probabilities, as in <i class="bk">Trading in the Zone</i>. Accept risk without fear, and let the system decide.</p></article>
-      <article class="card"><div class="gm">M</div><p class="tag">MANAGEMENT</p><h3>Sleep well while your money works.</h3><p>Know your risk before you enter. Capital protected, portfolio balanced, growth steady.</p></article>
-      <article class="card"><div class="gm">M</div><p class="tag">METHOD</p><h3>Results you can repeat.</h3><p>A simple routine that fits a busy life. Every outcome becomes a lesson, and your confidence compounds with your portfolio.</p></article>
-      <article class="card quote"><p>With a system, you never have to decide alone or in a panic.</p><a class="end more" href="#mula" style="color:inherit">Build your system, free</a></article>
-    </div>
-    <div class="nav"><button type="button" aria-label="Previous">&#8249;</button><button type="button" aria-label="Next">&#8250;</button></div>
+  <div class="grid3">
+    <article class="card mcard"><div class="gm">M</div><p class="tag">MINDSET</p><h3>Calm in every decision.</h3><p>Think in probabilities. Accept risk before you enter, and let the system decide.</p>
+      <details><summary class="tog">How we teach it</summary><p>Inspired by <i class="bk">Trading in the Zone</i>, we practise accepting risk upfront, letting go of needing to be right, and judging results across many decisions, not one.</p></details></article>
+    <article class="card mcard"><div class="gm">M</div><p class="tag">MANAGEMENT</p><h3>Sleep well while your money works.</h3><p>Know your risk before you enter. Capital protected, portfolio balanced.</p>
+      <details><summary class="tog">How we teach it</summary><p>Every position is sized by rule, every trade has a risk limit, and no single idea can do lasting harm.</p></details></article>
+    <article class="card mcard"><div class="gm">M</div><p class="tag">METHOD</p><h3>Results you can repeat.</h3><p>A simple routine that fits a busy life.</p>
+      <details><summary class="tog">How we teach it</summary><p>Thesis, evidence, entry and exit plan, then an honest review. You practise it on paper first, then with real money.</p></details></article>
   </div>
+  <p class="band">With a system, you never have to decide alone or in a panic.</p>
 </div></section>
 
-<section class="gut" id="mula"><div class="wrap">
-  <h2 class="head">Free to start. <span>Your first confident investment starts here.</span></h2>
-  <div class="card start">
-    <div>
-      <p style="font-size:19px">In a few weeks, you will read the market calmly, size every position with confidence, and know your next step before you take it.</p>
-      <ul class="ticks"><li>Understand every decision you make.</li><li>Invest with a plan, not a hunch.</li><li>Feel at home in the community from day one.</li></ul>
+<section class="gut" id="pricing"><div class="wrap">
+  <h2 class="head">Pricing. <span>Start free. Go further when you are ready.</span></h2>
+  <div class="plans">
+    <div class="card plan">
+      <p class="tag">FOUNDATION</p>
+      <div class="price"><b>Free</b></div>
+      <p>Learn to invest with the 3M Pillars.</p>
+      <ul><li>Self-paced investing lessons</li><li>Paper portfolio practice</li><li>Your step-by-step path</li></ul>
+      <a class="pill" href="#start-free" id="start-free">Start the free Foundation</a>
     </div>
-    <div style="display:grid;gap:20px">
-      <div class="stats"><div class="stat"><b>9</b><span>modules</span></div><div class="stat"><b>RM0</b><span>to start</span></div><div class="stat"><b>24/7</b><span>at your own pace</span></div></div>
-      <a class="pill" href="#daftar" style="justify-content:center">Start Free Today</a>
-      <p style="text-align:center;color:var(--mute);font-size:14px">No payment, no pressure. Begin whenever you are ready.</p>
+    <div class="card plan main">
+      <p class="tag">BAGOOSE STARTER</p>
+      <div class="price"><b>$18</b><small>/month</small></div>
+      <p>Research every idea and join the community.</p>
+      <ul><li>AI research assistant</li><li>Theses, levels and alerts</li><li>Community access: Circles and Market Desk</li></ul>
+      <a class="pill" href="#try-bagoose" id="try-bagoose">Try BAGOOSE</a>
+    </div>
+    <div class="card plan">
+      <p class="tag">TRADING COURSES · OPTIONAL</p>
+      <div class="price"><b>From $500</b><small>one-time</small></div>
+      <p>Do it your way, do it better.</p>
+      <details class="levels"><summary class="tog">See the three levels</summary>
+        <div class="lvl"><b>Starter</b><span>$500</span><small>After the Foundation.</small></div>
+        <div class="lvl"><b>Intermediate</b><span>$1,000</span><small>After Starter, with trading experience.</small></div>
+        <div class="lvl"><b>Advanced</b><span>$2,000</span><small>After Intermediate, with a proven track record.</small></div>
+      </details>
+      <a class="more" href="#courses" id="courses">Ask about the courses</a>
     </div>
   </div>
+  <p class="note">The Foundation covers investing. Trading courses cover trading and advanced strategy, paid once. Community access comes with a BAGOOSE subscription.</p>
 </div></section>
 
-<section class="gut" id="ciri"><div class="wrap">
-  <h2 class="head">With BAGOOSE. <span>Everything you need, at a glance.</span></h2>
-  <div class="shelfbox">
-    <div class="shelf" tabindex="0" aria-label="BAGOOSE features">
-      <article class="card"><p class="tag">THESES</p><h3>Clear theses.</h3><p>Know the reason behind every idea before you invest.</p></article>
-      <article class="card"><p class="tag">OPTIONS</p><h3>Smarter options.</h3><p>Plan entries and exits with confidence, with clear scenarios.</p></article>
-      <article class="card"><p class="tag">CHARTS</p><h3>Levels at a glance.</h3><p>Support and resistance marked right on the chart.</p></article>
-      <article class="card"><p class="tag">ALERTS</p><h3>Timely alerts.</h3><p>Notified when it truly matters, not every minute.</p></article>
-    </div>
-    <div class="nav"><button type="button" aria-label="Previous">&#8249;</button><button type="button" aria-label="Next">&#8250;</button></div>
-  </div>
-  <p style="color:var(--mute);font-size:15px">Every decision stays in your hands.</p>
-</div></section>
-
-<section class="gut" id="komuniti"><div class="wrap">
+<section class="gut" id="community"><div class="wrap">
   <h2 class="head">Community. <span>You will never invest alone again.</span></h2>
+  <p class="sub">Included with your BAGOOSE subscription.</p>
   <div class="shelfbox">
     <div class="shelf" tabindex="0" aria-label="Community programmes">
-      <article class="card"><p class="tag">FREE</p><h3>Foundation.</h3><p>A confident start, at no cost.</p><a class="more end" href="#mula">Start Free</a></article>
-      <article class="card"><p class="tag">SMALL GROUP</p><h3>Circle.</h3><p>Friendship and accountability in a group of up to 8.</p><a class="more end" href="#circle">Join a Circle</a></article>
-      <article class="card"><p class="tag">WEEKLY</p><h3>Market Desk.</h3><p>Walk into every week knowing what matters.</p><a class="more end" href="#meja">Reserve a Seat</a></article>
-      <article class="card"><p class="tag">ONE-TO-ONE</p><h3>Mentorship.</h3><p>A plan shaped around your goals and your life.</p><a class="more end" href="#mentor">Apply Now</a></article>
+      <article class="card"><p class="tag">SMALL GROUP</p><h3>Circles.</h3><p>Friendship and accountability in a group of up to 8.</p></article>
+      <article class="card"><p class="tag">WEEKLY</p><h3>Market Desk.</h3><p>Walk into every week knowing what matters.</p></article>
+      <article class="card"><p class="tag">ONE-TO-ONE</p><h3>Mentorship.</h3><p>A plan shaped around your goals and your life.</p><a class="more end" href="#mentor" id="mentor">By application</a></article>
       <article class="card quote"><p>Come for the clarity. Stay for the people.</p></article>
     </div>
     <div class="nav"><button type="button" aria-label="Previous">&#8249;</button><button type="button" aria-label="Next">&#8250;</button></div>
   </div>
 </div></section>
 
-<section class="gut" id="janji"><div class="wrap">
+<section class="gut" id="promise"><div class="wrap">
   <h2 class="head">Our promise. <span>Your trust matters more than any sale.</span></h2>
   <div class="shelfbox">
     <div class="shelf" tabindex="0" aria-label="Our promise">
@@ -307,33 +418,39 @@ footer .wrap{display:grid;gap:14px}
   </div>
 </div></section>
 
-<section class="gut" id="soalan"><div class="wrap">
-  <h2 class="head">Common questions. <span>Answered simply.</span></h2>
+<section class="gut" id="faq"><div class="wrap">
+  <h2 class="head">FAQ. <span>Answered simply.</span></h2>
   <div class="card faq">
-    <details><summary>Who is Mudah Saham for?</summary><p>Anyone who wants to grow their wealth calmly, with a clear plan, even on a busy schedule.</p></details>
-    <details><summary>I'm just starting out. Can I join?</summary><p>Yes. You will feel confident from your first lesson, and you can start free.</p></details>
-    <details><summary>How does BAGOOSE help me?</summary><p>It gives you back hours of research. Ask a question, get a clear answer, and decide quickly and calmly.</p></details>
-    <details><summary>Does BAGOOSE tell me which stocks to buy?</summary><p>No. You get clarity and context; the decision, and its reward, remain yours.</p></details>
-    <details><summary>Can I use BAGOOSE on its own?</summary><p>Yes. You benefit from day one, whether or not you join the community.</p></details>
-    <details><summary>Is it free to start?</summary><p>Yes. Begin free with no credit card, and choose a programme only when you are ready.</p></details>
+    <details><summary class="tog">Who is Mudah Saham for?</summary><p>Anyone who wants to grow their wealth calmly, with a clear plan, even on a busy schedule.</p></details>
+    <details><summary class="tog">What does it cost?</summary><p>The Foundation is free. BAGOOSE Starter is $18 a month and includes community access. Trading courses are optional, one-time payments from $500.</p></details>
+    <details><summary class="tog">How much do I need to start investing?</summary><p>Nothing to learn and practise: the Foundation and paper portfolio are free. When you are ready for real money, our path suggests starting small, around $2,000, with one stock.</p></details>
+    <details><summary class="tog">Does BAGOOSE tell me which stocks to buy?</summary><p>No. You get clarity and context; the decision, and its reward, remain yours.</p></details>
+    <details><summary class="tog">Do I need a trading course?</summary><p>No. The Foundation covers investing. Trading courses are for members who also want to trade, and each level has entry requirements.</p></details>
+    <details><summary class="tog">I'm just starting out. Can I join?</summary><p>Yes. You will feel confident from your first lesson, and you can start free.</p></details>
   </div>
 </div></section>
 
 <section class="gut" style="padding-block:clamp(56px,7vw,96px)"><div class="wrap">
   <p class="head" style="margin-bottom:16px">Imagine investing without the worry.</p>
   <div class="big3"><span>Invest calmly.</span><span>Grow steadily.</span><span>Live fully.</span></div>
-  <div class="quick"><a class="pill" href="#mula">Start Free</a><a href="#bagoose">Try BAGOOSE</a><a href="#komuniti">Join a Circle</a><a href="#log-masuk">Sign In</a><a href="#">Contact Us</a></div>
+  <div class="quick"><a class="pill" href="#pricing">Start the free Foundation</a><a href="#bagoose">Try BAGOOSE</a><a href="#pricing">See pricing</a><a href="#sign-in">Sign in</a><a href="#contact">Contact Us</a></div>
 </div></section>
 
 <footer class="gut"><div class="wrap">
   <p>Mudah Saham provides education and general market research. Nothing on this site is personal investment advice, a recommendation or a signal service. Investing carries risk and you may lose money. Past performance does not guarantee future results.</p>
-  <nav class="fl" aria-label="Footer links"><a href="#">About Us</a><a href="#">Contact</a><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Risk Disclosure</a><a href="#">YouTube</a><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Telegram</a></nav>
+  <nav class="fl" aria-label="Footer links"><a href="#about">About Us</a><a href="#contact" id="contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Service</a><a href="#risk">Risk Disclosure</a><a href="#youtube">YouTube</a><a href="#instagram">Instagram</a><a href="#tiktok">TikTok</a><a href="#telegram">Telegram</a></nav>
   <p>© 2026 Mudah Saham · [Company name and registration number]. All rights reserved.</p>
 </div></footer>
+
+<div class="sbar" id="sbar"><small>Free · No credit card</small><a class="pill" href="#pricing">Start the free Foundation</a></div>
 
 <script>
 {
   let LANG = 'en';
+
+  /* videos: put a file path (videos/journey.mp4) or a YouTube link here and a play button appears */
+  const VIDEOS = { journey: '', demo: '' };
+
   /* shelves: prev/next buttons and arrow keys */
   document.querySelectorAll('.shelfbox').forEach(box => {
     const shelf = box.querySelector('.shelf');
@@ -347,6 +464,55 @@ footer .wrap{display:grid;gap:14px}
     const ros = new ResizeObserver(sync); ros.observe(shelf);
   });
 
+  /* journey preview: steps light up in turn, like the video's chapters */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pli = [...document.querySelectorAll('#psteps li')];
+  const pbars = [...document.querySelectorAll('#journey .bars b')];
+  const pbig = document.getElementById('pbig');
+  let pstep = 0, ptimer = null;
+  const showStep = k => {
+    pstep = k;
+    pli.forEach((li, j) => li.classList.toggle('on', j === k));
+    pbars.forEach((b, j) => { b.style.transition = 'none'; b.style.transform = `scaleX(${j < k ? 1 : 0})`; });
+    const cur = pbars[k];
+    if (cur) { void cur.offsetWidth; cur.style.transition = reduce ? 'none' : 'transform 2.4s linear'; cur.style.transform = 'scaleX(1)'; }
+    pbig.textContent = pli[k].textContent;
+  };
+  showStep(0);
+  if (!reduce) ptimer = setInterval(() => showStep((pstep + 1) % pli.length), 2500);
+
+  /* video slots */
+  const ytId = u => { const m = String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); return m ? m[1] : ''; };
+  const mountVideo = (slot, src) => {
+    if (ptimer && slot.id === 'journey') { clearInterval(ptimer); ptimer = null; }
+    const id = ytId(src);
+    const el = document.createElement(id ? 'iframe' : 'video');
+    if (id) { el.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`; el.allow = 'autoplay; encrypted-media; picture-in-picture'; el.allowFullscreen = true; el.title = slot.getAttribute('aria-label') || 'Video'; }
+    else { el.src = src; el.controls = true; el.autoplay = true; el.playsInline = true; }
+    slot.appendChild(el);
+    slot.querySelector('.play')?.remove();
+  };
+  Object.entries(VIDEOS).forEach(([key, src]) => {
+    const slot = document.getElementById(key);
+    if (!src || !slot) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'play'; b.setAttribute('aria-label', 'Play video');
+    b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#0e6b63"/></svg>';
+    b.addEventListener('click', () => mountVideo(slot, src));
+    slot.appendChild(b);
+    if (key === 'journey') { const cap = document.getElementById('journeycap'); cap.textContent = 'Watch the 75-second journey'; }
+  });
+
+  /* sticky start bar on phones: shows after the hero, hides at pricing and the end */
+  const sbar = document.getElementById('sbar');
+  const vis = new Map();
+  const watch = [document.querySelector('.hero'), document.getElementById('pricing'), document.querySelector('footer')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => vis.set(e.target, e.isIntersecting));
+    sbar.classList.toggle('show', !watch.some(t => vis.get(t)));
+  });
+  watch.forEach(t => io.observe(t));
+
   /* candlestick chart */
   const fig = document.getElementById('fig');
   const closes=[176.8,177.9,177.2,179.4,181.0,180.2,182.6,184.1,183.0,185.2,186.9,185.4,187.6,188.9,187.1,185.8,184.6,186.2,187.8,186.5,185.0,184.2,186.4];
@@ -355,23 +521,24 @@ footer .wrap{display:grid;gap:14px}
   const lo=171, hi=193;
   const draw = () => {
     const W = fig.clientWidth, H = fig.clientHeight, padR = 98, padT = 14, padB = 14;
+    if (!W || !H) return;
     const y = v => padT + (hi - v) / (hi - lo) * (H - padT - padB);
-    const n = bars.length, set = bars.slice(-n);
+    const n = bars.length;
     const step = (W - padR - 12) / n, bw = Math.max(3, step*0.56);
     const lvl = (v,col,t) => `<line x1="0" x2="${W-padR}" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-dasharray="4 4" stroke-width="1.5"/><text x="${W-padR+8}" y="${y(v)+4}" font-size="12" font-weight="600" fill="${col}">${t}</text>`;
-    const candles = set.map((b,i)=>{
+    const candles = bars.map((b,i)=>{
       const x = 12 + i*step + step/2, col = b.c>=b.o ? 'var(--up)' : 'var(--down)';
       const top = y(Math.max(b.o,b.c)), bh = Math.max(1.5, Math.abs(y(b.o)-y(b.c)));
       return `<line x1="${x}" x2="${x}" y1="${y(b.h)}" y2="${y(b.l)}" stroke="${col}" stroke-width="1.5"/><rect x="${x-bw/2}" y="${top}" width="${bw}" height="${bh}" rx="1.5" fill="${col}"/>`;
     }).join('');
-    const en = LANG === 'en';
-    fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${en ? 'Daily chart with support at 175 and resistance at 190' : 'Carta harian dengan sokongan 175 dan rintangan 190'}">${lvl(190,'var(--down)',(en ? 'Resistance' : 'Rintangan') + ' 190')}${lvl(175,'var(--up)',(en ? 'Support' : 'Sokongan') + ' 175')}${candles}</svg>`;
+    const ms = LANG === 'ms';
+    fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${ms ? 'Carta harian dengan sokongan 175 dan rintangan 190' : 'Daily chart with support at 175 and resistance at 190'}">${lvl(190,'var(--down)',(ms ? 'Rintangan' : 'Resistance') + ' 190')}${lvl(175,'var(--up)',(ms ? 'Sokongan' : 'Support') + ' 175')}${candles}</svg>`;
   };
   const ro = new ResizeObserver(draw);
   ro.observe(fig);
 
   /* language switch: English by default, Bahasa Malaysia on request */
-  const MS = {"Sign In": "Log Masuk", "Systematic investing": "Pelaburan sistematik", "made easy with BAGOOSE.": "kini mudah bersama BAGOOSE.", "Start Free": "Mula Percuma", "See BAGOOSE in action": "Lihat BAGOOSE beraksi", "3M Pillars": "Tiang 3M", "Free Course": "Kursus Percuma", "Community": "Komuniti", "Our Promise": "Janji Kami", "FAQ": "Soalan Lazim", "Answers in seconds, not hours.": "Jawapan dalam saat, bukan berjam-jam.", "AI RESEARCH ASSISTANT": "PEMBANTU KAJIAN AI", "Ask. Understand. Decide calmly.": "Tanya. Faham. Putuskan dengan tenang.", "Ask about any stock and see the levels, risks and context you need, clearly. Spend your evenings with family, not with charts.": "Tanya tentang mana-mana saham dan lihat paras, risiko serta konteks yang anda perlukan, dengan jelas. Luangkan waktu petang bersama keluarga, bukan bersama carta.", "Try BAGOOSE Free": "Cuba BAGOOSE Percuma", "See features": "Lihat ciri-ciri", "Break down NVDA key levels and main risks": "Huraikan paras utama dan risiko NVDA", "NVDA is up this month as data-centre orders keep arriving.": "NVDA meningkat bulan ini apabila tempahan pusat data terus diterima.", "The price sits between support near 175 and resistance near 190.": "Harga kini antara sokongan sekitar 175 dan rintangan sekitar 190.", "NVIDIA · levels to watch": "NVIDIA · paras untuk dipantau", "Daily": "Harian", "Go deeper on this": "Kaji lebih mendalam", "Follow this thesis": "Ikuti tesis ini", "Sample view. Values for illustration only.": "Contoh paparan. Nilai sebagai ilustrasi sahaja.", "Why Mudah Saham.": "Kenapa Mudah Saham.", "Clear, confident and together.": "Jelas, yakin dan bersama.", "Clarity.": "Kejelasan.", "Know exactly when to buy, when to hold and when to step aside.": "Tahu dengan tepat bila membeli, bila menyimpan dan bila berundur.", "Confidence.": "Keyakinan.", "Make every decision calmly, guided by a plan you trust.": "Buat setiap keputusan dengan tenang, berpandukan pelan yang anda percayai.", "Company.": "Kebersamaan.", "Grow alongside investors who celebrate your progress and keep you steady.": "Berkembang bersama pelabur yang meraikan kemajuan anda dan memastikan anda kekal tenang.", "Less guesswork. Less stress. More time for the life you are building.": "Kurang meneka. Kurang tekanan. Lebih masa untuk kehidupan yang ingin anda bina.", "The 3M Pillars.": "Tiang 3M.", "Steady in any market.": "Teguh dalam apa jua pasaran.", "Calm in every decision.": "Tenang dalam setiap keputusan.", "Sleep well while your money works.": "Tidur lena sementara wang anda bekerja.", "Know your risk before you enter. Capital protected, portfolio balanced, growth steady.": "Ketahui risiko sebelum masuk. Modal terlindung, portfolio seimbang, pertumbuhan stabil.", "Results you can repeat.": "Hasil yang boleh diulang.", "A simple routine that fits a busy life. Every outcome becomes a lesson, and your confidence compounds with your portfolio.": "Rutin ringkas yang sesuai dengan kehidupan sibuk. Setiap hasil menjadi pengajaran, dan keyakinan anda berganda seiring portfolio.", "With a system, you never have to decide alone or in a panic.": "Dengan sistem, anda tidak perlu membuat keputusan seorang diri atau dalam keadaan panik.", "Build your system, free": "Bina sistem anda, percuma", "Free to start.": "Percuma untuk bermula.", "Your first confident investment starts here.": "Pelaburan pertama yang yakin bermula di sini.", "In a few weeks, you will read the market calmly, size every position with confidence, and know your next step before you take it.": "Dalam beberapa minggu, anda akan membaca pasaran dengan tenang, menentukan saiz setiap posisi dengan yakin, dan tahu langkah seterusnya sebelum anda mengambilnya.", "Understand every decision you make.": "Fahami setiap keputusan yang anda buat.", "Invest with a plan, not a hunch.": "Melabur dengan pelan, bukan firasat.", "Feel at home in the community from day one.": "Rasa diterima dalam komuniti sejak hari pertama.", "modules": "modul", "to start": "untuk bermula", "at your own pace": "ikut rentak anda", "Start Free Today": "Mula Percuma Hari Ini", "No payment, no pressure. Begin whenever you are ready.": "Tiada bayaran, tiada tekanan. Mulakan bila-bila anda bersedia.", "With BAGOOSE.": "Dengan BAGOOSE.", "Everything you need, at a glance.": "Semua yang anda perlukan, sekilas pandang.", "THESES": "TESIS", "Clear theses.": "Tesis yang jelas.", "Know the reason behind every idea before you invest.": "Tahu sebab di sebalik setiap idea, sebelum anda melabur.", "OPTIONS": "OPSYEN", "Smarter options.": "Opsyen lebih bijak.", "Plan entries and exits with confidence, with clear scenarios.": "Rancang masuk dan keluar dengan yakin, dengan senario yang jelas.", "CHARTS": "CARTA", "Levels at a glance.": "Paras sekilas pandang.", "Support and resistance marked right on the chart.": "Sokongan dan rintangan ditanda terus pada carta.", "ALERTS": "AMARAN", "Timely alerts.": "Amaran tepat masa.", "Notified when it truly matters, not every minute.": "Dimaklumkan apabila ia benar-benar penting, bukan setiap minit.", "Every decision stays in your hands.": "Setiap keputusan kekal di tangan anda.", "Community.": "Komuniti.", "You will never invest alone again.": "Anda tidak akan melabur seorang diri lagi.", "FREE": "PERCUMA", "Foundation.": "Asas.", "A confident start, at no cost.": "Permulaan yang yakin, tanpa kos.", "SMALL GROUP": "KUMPULAN KECIL", "Friendship and accountability in a group of up to 8.": "Persahabatan dan akauntabiliti dalam kumpulan sehingga 8 orang.", "Join a Circle": "Sertai Circle", "WEEKLY": "MINGGUAN", "Market Desk.": "Meja Pasaran.", "Walk into every week knowing what matters.": "Masuki setiap minggu dengan mengetahui apa yang penting.", "Reserve a Seat": "Tempah Tempat", "ONE-TO-ONE": "SATU-SAMA-SATU", "Mentorship.": "Mentor.", "A plan shaped around your goals and your life.": "Pelan yang dibentuk mengikut matlamat dan kehidupan anda.", "Apply Now": "Mohon Sekarang", "Come for the clarity. Stay for the people.": "Datang kerana kejelasan. Kekal kerana kebersamaan.", "Our promise.": "Janji kami.", "Your trust matters more than any sale.": "Kepercayaan anda lebih bernilai daripada sebarang jualan.", "Honest guidance.": "Bimbingan yang jujur.", "Guidance that serves you, with no hidden agenda.": "Nasihat yang berpihak kepada anda, tanpa agenda tersembunyi.", "Reasons you can see.": "Alasan yang jelas.", "Every idea comes with its evidence, so you decide with full understanding.": "Setiap idea disertakan bukti, supaya anda membuat keputusan dengan pemahaman penuh.", "A system, not shortcuts.": "Sistem, bukan jalan pintas.", "Progress that lasts, not quick wins that fade.": "Kemajuan yang kekal, bukan kemenangan segera yang pudar.", "No hype, ever.": "Tanpa gembar-gembur.", "Real growth, at a pace that fits your life.": "Pertumbuhan sebenar, pada rentak yang sesuai dengan kehidupan anda.", "Our goal is your independence: the confidence to invest well, on your own terms.": "Matlamat kami ialah kebebasan anda: keyakinan untuk melabur dengan baik, mengikut cara anda sendiri.", "Behind Mudah Saham.": "Di sebalik Mudah Saham.", "Guided by someone who has walked the path.": "Dibimbing oleh insan yang pernah melalui jalan ini.", "Photo": "Foto", "[Name] has spent [X] years in markets and technology, and built Mudah Saham so you can skip the costly lessons and begin with a system that works.": "[Nama] telah menghabiskan [X] tahun dalam pasaran dan teknologi, dan membina Mudah Saham supaya anda boleh mengelak pengajaran yang mahal dan bermula dengan sistem yang berkesan.", "“I want every member to invest with the calm I wished I had when I started.”": "“Saya mahu setiap ahli melabur dengan ketenangan yang saya harapkan ketika saya mula dahulu.”", "Common questions.": "Soalan lazim.", "Answered simply.": "Dijawab dengan mudah.", "Who is Mudah Saham for?": "Untuk siapa Mudah Saham?", "Anyone who wants to grow their wealth calmly, with a clear plan, even on a busy schedule.": "Sesiapa sahaja yang ingin mengembangkan kekayaan dengan tenang, berpandukan pelan yang jelas, walaupun dengan jadual yang sibuk.", "I'm just starting out. Can I join?": "Saya baru bermula. Bolehkah saya sertai?", "Yes. You will feel confident from your first lesson, and you can start free.": "Boleh. Anda akan berasa yakin sejak pelajaran pertama, dan anda boleh bermula secara percuma.", "How does BAGOOSE help me?": "Bagaimana BAGOOSE membantu saya?", "It gives you back hours of research. Ask a question, get a clear answer, and decide quickly and calmly.": "Ia menjimatkan berjam-jam masa membuat kajian. Tanya soalan, dapatkan jawapan yang jelas, dan buat keputusan dengan cepat serta tenang.", "Does BAGOOSE tell me which stocks to buy?": "Adakah BAGOOSE memberitahu saham apa yang perlu dibeli?", "No. You get clarity and context; the decision, and its reward, remain yours.": "Tidak. Anda mendapat kejelasan dan konteks; keputusan, dan hasilnya, kekal milik anda.", "Can I use BAGOOSE on its own?": "Bolehkah saya menggunakan BAGOOSE sahaja?", "Yes. You benefit from day one, whether or not you join the community.": "Boleh. Anda mendapat manfaat sejak hari pertama, sama ada anda menyertai komuniti atau tidak.", "Is it free to start?": "Adakah percuma untuk bermula?", "Yes. Begin free with no credit card, and choose a programme only when you are ready.": "Ya. Mulakan secara percuma tanpa kad kredit, dan pilih program hanya apabila anda bersedia.", "Imagine investing without the worry.": "Bayangkan melabur tanpa kerisauan.", "Invest calmly.": "Melabur dengan tenang.", "Grow steadily.": "Berkembang dengan mantap.", "Live fully.": "Hidup sepenuhnya.", "Try BAGOOSE": "Cuba BAGOOSE", "Contact Us": "Hubungi Kami", "Mudah Saham provides education and general market research. Nothing on this site is personal investment advice, a recommendation or a signal service. Investing carries risk and you may lose money. Past performance does not guarantee future results.": "Mudah Saham menyediakan pendidikan dan kajian pasaran umum. Tiada kandungan di laman ini merupakan nasihat pelaburan peribadi, cadangan atau perkhidmatan isyarat. Pelaburan mengandungi risiko dan anda mungkin kehilangan wang. Prestasi lalu tidak menjamin hasil masa hadapan.", "About Us": "Tentang Kami", "Contact": "Hubungi", "Privacy Policy": "Dasar Privasi", "Terms of Service": "Terma Perkhidmatan", "Risk Disclosure": "Pendedahan Risiko", "© 2026 Mudah Saham · [Company name and registration number]. All rights reserved.": "© 2026 Mudah Saham · [Nama syarikat dan nombor pendaftaran]. Hak cipta terpelihara.", "Explore": "Terokai", "Sample BAGOOSE answer": "Contoh jawapan BAGOOSE", "Benefits": "Manfaat", "Previous": "Sebelumnya", "Next": "Seterusnya", "BAGOOSE features": "Ciri BAGOOSE", "Community programmes": "Program komuniti", "Our promise": "Janji kami", "Footer links": "Pautan kaki laman", "BAGOOSE logo": "Logo BAGOOSE", "Think in probabilities, as in": "Fikir dalam kebarangkalian, seperti dalam", ". Accept risk without fear, and let the system decide.": ". Terima risiko tanpa takut, dan biar sistem yang memutuskan."};
+  const MS = {"Sign In": "Log Masuk", "Systematic investing": "Pelaburan sistematik", "made easy with BAGOOSE.": "kini mudah bersama BAGOOSE.", "Start Free": "Mula Percuma", "See BAGOOSE in action": "Lihat BAGOOSE beraksi", "3M Pillars": "Tiang 3M", "Free Course": "Kursus Percuma", "Community": "Komuniti", "Our Promise": "Janji Kami", "FAQ": "Soalan Lazim", "Answers in seconds, not hours.": "Jawapan dalam saat, bukan berjam-jam.", "AI RESEARCH ASSISTANT": "PEMBANTU KAJIAN AI", "Ask. Understand. Decide calmly.": "Tanya. Faham. Putuskan dengan tenang.", "Ask about any stock and see the levels, risks and context you need, clearly. Spend your evenings with family, not with charts.": "Tanya tentang mana-mana saham dan lihat paras, risiko serta konteks yang anda perlukan, dengan jelas. Luangkan waktu petang bersama keluarga, bukan bersama carta.", "Try BAGOOSE Free": "Cuba BAGOOSE Percuma", "See features": "Lihat ciri-ciri", "Break down NVDA key levels and main risks": "Huraikan paras utama dan risiko NVDA", "NVDA is up this month as data-centre orders keep arriving.": "NVDA meningkat bulan ini apabila tempahan pusat data terus diterima.", "The price sits between support near 175 and resistance near 190.": "Harga kini antara sokongan sekitar 175 dan rintangan sekitar 190.", "NVIDIA · levels to watch": "NVIDIA · paras untuk dipantau", "Daily": "Harian", "Go deeper on this": "Kaji lebih mendalam", "Follow this thesis": "Ikuti tesis ini", "Sample view. Values for illustration only.": "Contoh paparan. Nilai sebagai ilustrasi sahaja.", "Why Mudah Saham.": "Kenapa Mudah Saham.", "Clear, confident and together.": "Jelas, yakin dan bersama.", "Clarity.": "Kejelasan.", "Know exactly when to buy, when to hold and when to step aside.": "Tahu dengan tepat bila membeli, bila menyimpan dan bila berundur.", "Confidence.": "Keyakinan.", "Make every decision calmly, guided by a plan you trust.": "Buat setiap keputusan dengan tenang, berpandukan pelan yang anda percayai.", "Company.": "Kebersamaan.", "Grow alongside investors who celebrate your progress and keep you steady.": "Berkembang bersama pelabur yang meraikan kemajuan anda dan memastikan anda kekal tenang.", "Less guesswork. Less stress. More time for the life you are building.": "Kurang meneka. Kurang tekanan. Lebih masa untuk kehidupan yang ingin anda bina.", "The 3M Pillars.": "Tiang 3M.", "Steady in any market.": "Teguh dalam apa jua pasaran.", "Calm in every decision.": "Tenang dalam setiap keputusan.", "Sleep well while your money works.": "Tidur lena sementara wang anda bekerja.", "Know your risk before you enter. Capital protected, portfolio balanced, growth steady.": "Ketahui risiko sebelum masuk. Modal terlindung, portfolio seimbang, pertumbuhan stabil.", "Results you can repeat.": "Hasil yang boleh diulang.", "A simple routine that fits a busy life. Every outcome becomes a lesson, and your confidence compounds with your portfolio.": "Rutin ringkas yang sesuai dengan kehidupan sibuk. Setiap hasil menjadi pengajaran, dan keyakinan anda berganda seiring portfolio.", "With a system, you never have to decide alone or in a panic.": "Dengan sistem, anda tidak perlu membuat keputusan seorang diri atau dalam keadaan panik.", "Build your system, free": "Bina sistem anda, percuma", "Free to start.": "Percuma untuk bermula.", "Your first confident investment starts here.": "Pelaburan pertama yang yakin bermula di sini.", "In a few weeks, you will read the market calmly, size every position with confidence, and know your next step before you take it.": "Dalam beberapa minggu, anda akan membaca pasaran dengan tenang, menentukan saiz setiap posisi dengan yakin, dan tahu langkah seterusnya sebelum anda mengambilnya.", "Understand every decision you make.": "Fahami setiap keputusan yang anda buat.", "Invest with a plan, not a hunch.": "Melabur dengan pelan, bukan firasat.", "Feel at home in the community from day one.": "Rasa diterima dalam komuniti sejak hari pertama.", "modules": "modul", "to start": "untuk bermula", "at your own pace": "ikut rentak anda", "Start Free Today": "Mula Percuma Hari Ini", "No payment, no pressure. Begin whenever you are ready.": "Tiada bayaran, tiada tekanan. Mulakan bila-bila anda bersedia.", "With BAGOOSE.": "Dengan BAGOOSE.", "Everything you need, at a glance.": "Semua yang anda perlukan, sekilas pandang.", "THESES": "TESIS", "Clear theses.": "Tesis yang jelas.", "Know the reason behind every idea before you invest.": "Tahu sebab di sebalik setiap idea, sebelum anda melabur.", "OPTIONS": "OPSYEN", "Smarter options.": "Opsyen lebih bijak.", "Plan entries and exits with confidence, with clear scenarios.": "Rancang masuk dan keluar dengan yakin, dengan senario yang jelas.", "CHARTS": "CARTA", "Levels at a glance.": "Paras sekilas pandang.", "Support and resistance marked right on the chart.": "Sokongan dan rintangan ditanda terus pada carta.", "ALERTS": "AMARAN", "Timely alerts.": "Amaran tepat masa.", "Notified when it truly matters, not every minute.": "Dimaklumkan apabila ia benar-benar penting, bukan setiap minit.", "Every decision stays in your hands.": "Setiap keputusan kekal di tangan anda.", "Community.": "Komuniti.", "You will never invest alone again.": "Anda tidak akan melabur seorang diri lagi.", "FREE": "PERCUMA", "Foundation.": "Asas.", "A confident start, at no cost.": "Permulaan yang yakin, tanpa kos.", "SMALL GROUP": "KUMPULAN KECIL", "Friendship and accountability in a group of up to 8.": "Persahabatan dan akauntabiliti dalam kumpulan sehingga 8 orang.", "Join a Circle": "Sertai Circle", "WEEKLY": "MINGGUAN", "Market Desk.": "Meja Pasaran.", "Walk into every week knowing what matters.": "Masuki setiap minggu dengan mengetahui apa yang penting.", "Reserve a Seat": "Tempah Tempat", "ONE-TO-ONE": "SATU-SAMA-SATU", "Mentorship.": "Mentor.", "A plan shaped around your goals and your life.": "Pelan yang dibentuk mengikut matlamat dan kehidupan anda.", "Apply Now": "Mohon Sekarang", "Come for the clarity. Stay for the people.": "Datang kerana kejelasan. Kekal kerana kebersamaan.", "Our promise.": "Janji kami.", "Your trust matters more than any sale.": "Kepercayaan anda lebih bernilai daripada sebarang jualan.", "Honest guidance.": "Bimbingan yang jujur.", "Guidance that serves you, with no hidden agenda.": "Nasihat yang berpihak kepada anda, tanpa agenda tersembunyi.", "Reasons you can see.": "Alasan yang jelas.", "Every idea comes with its evidence, so you decide with full understanding.": "Setiap idea disertakan bukti, supaya anda membuat keputusan dengan pemahaman penuh.", "A system, not shortcuts.": "Sistem, bukan jalan pintas.", "Progress that lasts, not quick wins that fade.": "Kemajuan yang kekal, bukan kemenangan segera yang pudar.", "No hype, ever.": "Tanpa gembar-gembur.", "Real growth, at a pace that fits your life.": "Pertumbuhan sebenar, pada rentak yang sesuai dengan kehidupan anda.", "Our goal is your independence: the confidence to invest well, on your own terms.": "Matlamat kami ialah kebebasan anda: keyakinan untuk melabur dengan baik, mengikut cara anda sendiri.", "Behind Mudah Saham.": "Di sebalik Mudah Saham.", "Guided by someone who has walked the path.": "Dibimbing oleh insan yang pernah melalui jalan ini.", "Photo": "Foto", "[Name] has spent [X] years in markets and technology, and built Mudah Saham so you can skip the costly lessons and begin with a system that works.": "[Nama] telah menghabiskan [X] tahun dalam pasaran dan teknologi, dan membina Mudah Saham supaya anda boleh mengelak pengajaran yang mahal dan bermula dengan sistem yang berkesan.", "“I want every member to invest with the calm I wished I had when I started.”": "“Saya mahu setiap ahli melabur dengan ketenangan yang saya harapkan ketika saya mula dahulu.”", "Common questions.": "Soalan lazim.", "Answered simply.": "Dijawab dengan mudah.", "Who is Mudah Saham for?": "Untuk siapa Mudah Saham?", "Anyone who wants to grow their wealth calmly, with a clear plan, even on a busy schedule.": "Sesiapa sahaja yang ingin mengembangkan kekayaan dengan tenang, berpandukan pelan yang jelas, walaupun dengan jadual yang sibuk.", "I'm just starting out. Can I join?": "Saya baru bermula. Bolehkah saya sertai?", "Yes. You will feel confident from your first lesson, and you can start free.": "Boleh. Anda akan berasa yakin sejak pelajaran pertama, dan anda boleh bermula secara percuma.", "How does BAGOOSE help me?": "Bagaimana BAGOOSE membantu saya?", "It gives you back hours of research. Ask a question, get a clear answer, and decide quickly and calmly.": "Ia menjimatkan berjam-jam masa membuat kajian. Tanya soalan, dapatkan jawapan yang jelas, dan buat keputusan dengan cepat serta tenang.", "Does BAGOOSE tell me which stocks to buy?": "Adakah BAGOOSE memberitahu saham apa yang perlu dibeli?", "No. You get clarity and context; the decision, and its reward, remain yours.": "Tidak. Anda mendapat kejelasan dan konteks; keputusan, dan hasilnya, kekal milik anda.", "Can I use BAGOOSE on its own?": "Bolehkah saya menggunakan BAGOOSE sahaja?", "Yes. You benefit from day one, whether or not you join the community.": "Boleh. Anda mendapat manfaat sejak hari pertama, sama ada anda menyertai komuniti atau tidak.", "Is it free to start?": "Adakah percuma untuk bermula?", "Yes. Begin free with no credit card, and choose a programme only when you are ready.": "Ya. Mulakan secara percuma tanpa kad kredit, dan pilih program hanya apabila anda bersedia.", "Imagine investing without the worry.": "Bayangkan melabur tanpa kerisauan.", "Invest calmly.": "Melabur dengan tenang.", "Grow steadily.": "Berkembang dengan mantap.", "Live fully.": "Hidup sepenuhnya.", "Try BAGOOSE": "Cuba BAGOOSE", "Contact Us": "Hubungi Kami", "Mudah Saham provides education and general market research. Nothing on this site is personal investment advice, a recommendation or a signal service. Investing carries risk and you may lose money. Past performance does not guarantee future results.": "Mudah Saham menyediakan pendidikan dan kajian pasaran umum. Tiada kandungan di laman ini merupakan nasihat pelaburan peribadi, cadangan atau perkhidmatan isyarat. Pelaburan mengandungi risiko dan anda mungkin kehilangan wang. Prestasi lalu tidak menjamin hasil masa hadapan.", "About Us": "Tentang Kami", "Contact": "Hubungi", "Privacy Policy": "Dasar Privasi", "Terms of Service": "Terma Perkhidmatan", "Risk Disclosure": "Pendedahan Risiko", "© 2026 Mudah Saham · [Company name and registration number]. All rights reserved.": "© 2026 Mudah Saham · [Nama syarikat dan nombor pendaftaran]. Hak cipta terpelihara.", "Explore": "Terokai", "Sample BAGOOSE answer": "Contoh jawapan BAGOOSE", "Benefits": "Manfaat", "Previous": "Sebelumnya", "Next": "Seterusnya", "BAGOOSE features": "Ciri BAGOOSE", "Community programmes": "Program komuniti", "Our promise": "Janji kami", "Footer links": "Pautan kaki laman", "BAGOOSE logo": "Logo BAGOOSE", "Think in probabilities, as in": "Fikir dalam kebarangkalian, seperti dalam", ". Accept risk without fear, and let the system decide.": ". Terima risiko tanpa takut, dan biar sistem yang memutuskan.", "Sign in": "Log Masuk", "Learn the method free. Research every idea with BAGOOSE. Invest with a plan you understand.": "Belajar kaedahnya secara percuma. Kaji setiap idea bersama BAGOOSE. Melabur dengan pelan yang anda fahami.", "Start the free Foundation": "Mula Asas Percuma", "Free to start · No credit card · Education, not signals": "Percuma untuk bermula · Tanpa kad kredit · Pendidikan, bukan isyarat", "Your path": "Laluan anda", "Pricing": "Harga", "Your path.": "Laluan anda.", "From first lesson to first stock, in six steps.": "Dari pelajaran pertama ke saham pertama, dalam enam langkah.", "Join Mudah Saham": "Sertai Mudah Saham", "Free": "Percuma", "Start the Foundation and meet the community.": "Mulakan Asas dan kenali komuniti.", "Create your free account and begin the self-paced Foundation, alongside people on the same path.": "Cipta akaun percuma dan mulakan Asas mengikut rentak anda, bersama mereka yang melalui jalan yang sama.", "See what is free": "Lihat apa yang percuma", "Meet BAGOOSE": "Kenali BAGOOSE", "AI research": "Kajian AI", "Your research assistant for every idea.": "Pembantu kajian anda untuk setiap idea.", "See how BAGOOSE turns a question into a thesis, a risk level and a plan.": "Lihat bagaimana BAGOOSE menukar satu soalan kepada tesis, paras risiko dan pelan.", "See BAGOOSE": "Lihat BAGOOSE", "Learn the 3M": "Belajar 3M", "Mindset, Management and Method.": "Mindset, Management dan Method.", "Build the habits that keep investors steady: think in probabilities, size every position, follow a routine.": "Bina tabiat yang memastikan pelabur kekal teguh: berfikir dalam kebarangkalian, tentukan saiz setiap posisi, ikut satu rutin.", "Explore the 3M": "Terokai 3M", "Design a paper portfolio": "Reka portfolio kertas", "Practise with no money at risk.": "Berlatih tanpa wang dipertaruhkan.", "Build a portfolio on paper, test your plan and review the results before any real money is involved.": "Bina portfolio di atas kertas, uji pelan anda dan semak hasilnya sebelum melibatkan wang sebenar.", "Open a real account": "Buka akaun sebenar", "Your money": "Wang anda", "Start small: around $2,000 and one stock.": "Mula kecil: sekitar $2,000 dan satu saham.", "When you are ready, open a brokerage account and buy your first stock with a thesis, a risk level and an exit plan.": "Apabila bersedia, buka akaun broker dan beli saham pertama anda dengan tesis, paras risiko dan pelan keluar.", "Keep the loop going": "Teruskan kitaran", "Ongoing": "Berterusan", "Review, adjust, repeat.": "Semak, laras, ulang.", "BAGOOSE watches your theses and alerts you when something changes. Your Circle helps you review honestly.": "BAGOOSE memantau tesis anda dan memaklumkan apabila sesuatu berubah. Circle anda membantu anda menyemak dengan jujur.", "Meet the community": "Kenali komuniti", "The Foundation is free and covers investing. Trading courses are optional.": "Asas adalah percuma dan merangkumi pelaburan. Kursus trading adalah pilihan.", "Journey video": "Video perjalanan", "Your path in 75 seconds": "Laluan anda dalam 75 saat", "Paper portfolio": "Portfolio kertas", "Real account": "Akaun sebenar", "Keep the loop": "Teruskan kitaran", "Your path, step by step.": "Laluan anda, langkah demi langkah.", "Watch the 75-second journey": "Tonton perjalanan 75 saat", "Play video": "Main video", "Research that ends in a plan, not a tip.": "Kajian yang berakhir dengan pelan, bukan tip.", "Ask about any stock. BAGOOSE searches financial-market sources only and answers with a thesis you can follow, test and act on.": "Tanya tentang mana-mana saham. BAGOOSE hanya mencari dari sumber pasaran kewangan dan menjawab dengan tesis yang boleh anda ikuti, uji dan laksanakan.", "Try BAGOOSE · $18/month": "Cuba BAGOOSE · $18/bulan", "See what every answer includes": "Lihat isi setiap jawapan", "Every answer includes.": "Setiap jawapan merangkumi.", "Four things you can act on.": "Empat perkara yang boleh anda laksanakan.", "A thesis": "Tesis", "Why the idea could work, and whether it is still intact.": "Mengapa idea itu boleh berjaya, dan sama ada ia masih kukuh.", "An invalidation level": "Paras pembatalan", "The price that tells you the idea is wrong.": "Harga yang memberitahu idea itu salah.", "An entry indicator": "Penunjuk kemasukan", "Timing help for your entry, shown on the chart.": "Bantuan masa untuk kemasukan anda, ditunjukkan pada carta.", "An exit target": "Sasaran keluar", "The options oracle estimates where to take profit.": "Oracle opsyen menganggar di mana untuk mengambil untung.", "Is BAGOOSE a buy or sell signal?": "Adakah BAGOOSE isyarat beli atau jual?", "No. BAGOOSE gives research and context. Every decision, and its reward, stays yours.": "Tidak. BAGOOSE memberi kajian dan konteks. Setiap keputusan, dan hasilnya, kekal milik anda.", "How is it different from ChatGPT?": "Apa bezanya dengan ChatGPT?", "General chatbots search the whole web, including blogs and forums. BAGOOSE searches only financial-market sources, so answers stay focused and easy to check.": "Chatbot umum mencari di seluruh web, termasuk blog dan forum. BAGOOSE hanya mencari dari sumber pasaran kewangan, jadi jawapannya kekal fokus dan mudah disemak.", "Think in probabilities. Accept risk before you enter, and let the system decide.": "Fikir dalam kebarangkalian. Terima risiko sebelum masuk, dan biar sistem yang memutuskan.", "How we teach it": "Cara kami mengajarnya", "Inspired by": "Berinspirasikan", ", we practise accepting risk upfront, letting go of needing to be right, and judging results across many decisions, not one.": ", kami berlatih menerima risiko lebih awal, melepaskan keperluan untuk sentiasa betul, dan menilai hasil merentasi banyak keputusan, bukan satu.", "Know your risk before you enter. Capital protected, portfolio balanced.": "Ketahui risiko sebelum masuk. Modal terlindung, portfolio seimbang.", "Every position is sized by rule, every trade has a risk limit, and no single idea can do lasting harm.": "Setiap posisi ditentukan saiznya mengikut peraturan, setiap dagangan ada had risiko, dan tiada satu idea pun boleh membawa kerugian besar.", "A simple routine that fits a busy life.": "Rutin ringkas yang sesuai dengan kehidupan sibuk.", "Thesis, evidence, entry and exit plan, then an honest review. You practise it on paper first, then with real money.": "Tesis, bukti, pelan masuk dan keluar, kemudian semakan yang jujur. Anda berlatih di atas kertas dahulu, kemudian dengan wang sebenar.", "Pricing.": "Harga.", "Start free. Go further when you are ready.": "Mula percuma. Pergi lebih jauh apabila anda bersedia.", "FOUNDATION": "ASAS", "Learn to invest with the 3M Pillars.": "Belajar melabur dengan Tiang 3M.", "Self-paced investing lessons": "Pelajaran pelaburan mengikut rentak anda", "Paper portfolio practice": "Latihan portfolio kertas", "Your step-by-step path": "Laluan langkah demi langkah", "BAGOOSE STARTER": "BAGOOSE STARTER", "/month": "/bulan", "Research every idea and join the community.": "Kaji setiap idea dan sertai komuniti.", "AI research assistant": "Pembantu kajian AI", "Theses, levels and alerts": "Tesis, paras dan amaran", "Community access: Circles and Market Desk": "Akses komuniti: Circle dan Meja Pasaran", "TRADING COURSES · OPTIONAL": "KURSUS TRADING · PILIHAN", "From $500": "Dari $500", "one-time": "sekali bayar", "Do it your way, do it better.": "Buat cara anda, buat dengan lebih baik.", "See the three levels": "Lihat tiga tahap", "Starter": "Starter", "After the Foundation.": "Selepas Asas.", "Intermediate": "Pertengahan", "After Starter, with trading experience.": "Selepas Starter, dengan pengalaman trading.", "Advanced": "Lanjutan", "After Intermediate, with a proven track record.": "Selepas Pertengahan, dengan rekod prestasi yang terbukti.", "Ask about the courses": "Tanya tentang kursus", "The Foundation covers investing. Trading courses cover trading and advanced strategy, paid once. Community access comes with a BAGOOSE subscription.": "Asas merangkumi pelaburan. Kursus trading merangkumi trading dan strategi lanjutan, dibayar sekali. Akses komuniti datang bersama langganan BAGOOSE.", "Included with your BAGOOSE subscription.": "Termasuk dalam langganan BAGOOSE anda.", "Circles.": "Circle.", "By application": "Melalui permohonan", "FAQ.": "Soalan lazim.", "What does it cost?": "Berapakah kosnya?", "The Foundation is free. BAGOOSE Starter is $18 a month and includes community access. Trading courses are optional, one-time payments from $500.": "Asas adalah percuma. BAGOOSE Starter ialah $18 sebulan dan termasuk akses komuniti. Kursus trading adalah pilihan, dengan bayaran sekali dari $500.", "How much do I need to start investing?": "Berapa banyak yang saya perlukan untuk mula melabur?", "Nothing to learn and practise: the Foundation and paper portfolio are free. When you are ready for real money, our path suggests starting small, around $2,000, with one stock.": "Tiada apa untuk belajar dan berlatih: Asas dan portfolio kertas adalah percuma. Apabila bersedia dengan wang sebenar, laluan kami mencadangkan mula kecil, sekitar $2,000, dengan satu saham.", "Do I need a trading course?": "Adakah saya perlukan kursus trading?", "No. The Foundation covers investing. Trading courses are for members who also want to trade, and each level has entry requirements.": "Tidak. Asas merangkumi pelaburan. Kursus trading adalah untuk ahli yang juga mahu berdagang, dan setiap tahap ada syarat kemasukan.", "See pricing": "Lihat harga", "Free · No credit card": "Percuma · Tanpa kad kredit"};
   const norm = s => s.replace(/\s+/g, ' ').trim();
   const texts = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
@@ -399,6 +566,7 @@ footer .wrap{display:grid;gap:14px}
     if (meta) meta.content = ms ? 'Pelaburan sistematik kini mudah bersama BAGOOSE.' : metaEn;
     document.documentElement.lang = LANG;
     langBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === LANG)));
+    showStep(pstep);
     draw();
   };
   langBtns.forEach(b => b.addEventListener('click', () => {
