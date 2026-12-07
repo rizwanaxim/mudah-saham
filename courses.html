@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mudah Saham Courses</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Learn to trade, one level at a time: Starter, Intermediate and Advanced courses from Mudah Saham.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE same store calm as the home page, one layer deeper
+   IDEA a course catalogue: the ladder first, every module folded until wanted
+   PICTURE the four-step ladder of levels across the top
+   COLOUR #f5f5f7 page, white cards, near-black ink, dark teal
+   TYPE Inter 600/700 tight + Inter
+   LAYOUT ladder row, then one section per level: summary left, folded modules right; phone stacks */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f5f7,#000000);
+--card:light-dark(#ffffff,#1c1c1e);
+--ink:light-dark(#1d1d1f,#f5f5f7);
+--mute:light-dark(#6e6e73,#a1a1a6);
+--line:light-dark(#e3e3e8,#38383d);
+--teal:light-dark(#0e5f59,#5fd4c4);
+--teal-btn:light-dark(#0e6b63,#2fd3bf);
+--on-btn:light-dark(#ffffff,#00211d);
+--tint:light-dark(#e7f2f0,#0d2724)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.1}
+section[id]{scroll-margin-top:12px}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+section{padding-block:clamp(36px,4.5vw,60px)}
+.head{font-size:clamp(24px,2.6vw,32px);font-weight:700;max-width:30ch;margin-bottom:24px}
+.head span{color:var(--teal)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--teal-btn);color:var(--on-btn);font-weight:600;font-size:16px;white-space:nowrap}
+.pill:hover{text-decoration:none;filter:brightness(1.1)}
+.more{font-weight:500}
+.more::after{content:" \203A"}
+.pill:focus-visible,.more:focus-visible,summary:focus-visible{outline:3px solid var(--teal-btn);outline-offset:3px}
+.card{background:var(--card);border-radius:18px;box-shadow:2px 4px 12px rgba(0,0,0,.08)}
+.tag{font-size:12px;font-weight:700;color:var(--teal);letter-spacing:.02em}
+/* top */
+.top{display:flex;justify-content:space-between;align-items:center;height:48px;font-size:14px;max-width:1180px;margin:0 auto}
+.top a{color:var(--ink)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600}
+.logo img{width:26px}
+.right{display:flex;align-items:center;gap:14px}
+.lang{display:inline-flex;background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;color:var(--mute);font:600 13px/1 Inter,system-ui,sans-serif;min-height:30px;padding:0 12px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.lang button:focus-visible{outline:2px solid var(--teal-btn);outline-offset:2px}
+/* hero */
+.hero{padding-block:clamp(32px,5vw,64px) 8px}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(52px,8vw,96px);font-weight:700;letter-spacing:-.045em;line-height:1}
+.tagl{font-size:clamp(22px,2.6vw,32px);font-weight:600;letter-spacing:-.02em;line-height:1.2;color:var(--teal)}
+.tagl b{color:var(--ink);font-weight:600}
+.lede{color:var(--mute);font-size:18px;margin-top:12px;max-width:46ch}
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:end}
+.rung{padding:24px;display:flex;flex-direction:column;gap:10px}
+.rung:nth-child(1){min-height:250px}.rung:nth-child(2){min-height:280px}.rung:nth-child(3){min-height:310px}.rung:nth-child(4){min-height:340px}
+.rung .price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.rung .price b{font-size:clamp(30px,3vw,38px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.rung .price small{color:var(--mute);font-size:14px}
+.rung .req{font-size:14px;font-weight:600;color:var(--teal)}
+.rung p{color:var(--mute);font-size:16px}
+.rung .more{margin-top:auto}
+.rung.on{outline:2px solid var(--teal-btn)}
+/* level */
+.level{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3vw,40px);padding:clamp(24px,3.4vw,44px);align-items:start}
+.level h2{font-size:clamp(28px,3.2vw,40px);font-weight:700;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{background:var(--tint);color:var(--teal);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.out{margin-top:18px;font-size:18px}
+.out b{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:2px}
+.grad{margin-top:20px;background:var(--bg);border-radius:14px;padding:18px;font-size:15px;color:var(--mute)}
+.grad b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.level .act{margin-top:22px}
+.side{position:sticky;top:16px}
+h4{font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.02em;margin:22px 0 4px}
+h4:first-child{margin-top:0}
+.mods details{border-bottom:1px solid var(--line)}
+.mods details:first-of-type{border-top:1px solid var(--line)}
+details>summary{cursor:pointer;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+.mods summary{position:relative;padding:14px 32px 14px 0;font-weight:600;font-size:17px;letter-spacing:-.01em}
+.mods summary small{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:2px}
+.mods summary::after{content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:24px;font-weight:300;color:var(--teal);transition:transform .2s}
+.mods details[open]>summary::after{transform:translateY(-50%) rotate(45deg)}
+.mods details p{color:var(--mute);font-size:16px;padding:0 0 14px}
+.mods details p+p{margin-top:-6px}
+.mods details p b{color:var(--ink);font-weight:600}
+.mods .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--tint);color:var(--teal);font-size:12px;font-weight:700;margin-right:10px;vertical-align:1px}
+.mods ul{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:16px;display:grid;gap:8px}
+/* moving up */
+.up{padding:clamp(24px,3.4vw,40px);display:grid;gap:12px;max-width:820px}
+.up p{font-size:19px}
+.up p+p{color:var(--mute);font-size:16px}
+.act{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+footer{font-size:12px;color:var(--mute);line-height:1.6;padding-block:28px 40px;border-top:1px solid var(--line)}
+footer .wrap{display:grid;gap:14px}
+.fl{display:flex;flex-wrap:wrap;gap:6px 20px}
+.fl a{color:var(--ink)}
+@media(max-width:900px){
+.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rung:nth-child(n){min-height:0}}
+@media(max-width:820px){
+.hg,.level{grid-template-columns:minmax(0,1fr)}
+.side{position:static}}
+@media(max-width:520px){
+.ladder{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="gut"><header class="top">
+  <a class="logo" href="./"><img src="bagoose-logo.png" alt="BAGOOSE logo">Mudah Saham</a>
+  <div class="right"><div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-l="ms" aria-pressed="false">BM</button><button type="button" data-l="en" aria-pressed="true">EN</button></div><a href="#sign-in" id="sign-in">Sign in</a></div>
+</header></div>
+
+<section class="hero gut"><div class="wrap hg">
+  <h1>Courses.</h1>
+  <div>
+    <p class="tagl"><b>Learn to trade,</b> one level at a time.</p>
+    <p class="lede">Start free with the Foundation. Starter comes with BAGOOSE. Intermediate and Advanced open as your portfolio grows.</p>
+  </div>
+</div></section>
+
+<section class="gut" id="ladder"><div class="wrap">
+  <h2 class="head">The ladder. <span>Each level builds on the last.</span></h2>
+  <div class="ladder" aria-label="Course levels">
+    <div class="card rung"><p class="tag">FOUNDATION</p><div class="price"><b>Free</b></div><p class="req">For everyone</p><p>Invest with the 3M Pillars.</p><a class="more" href="./#pricing">See pricing</a></div>
+    <div class="card rung"><p class="tag">STARTER</p><div class="price"><b>Included</b><small>with BAGOOSE Starter, $98/month</small></div><p class="req">Portfolio above $5,000, or ready to start one</p><p>Trade one position with a plan.</p><a class="more" href="#starter">See modules</a></div>
+    <div class="card rung"><p class="tag">INTERMEDIATE</p><div class="price"><b>$1,000</b><small>one-time</small></div><p class="req">Portfolio above $10,000</p><p>Read the market and judge any strategy by its numbers.</p><a class="more" href="#intermediate">See modules</a></div>
+    <div class="card rung"><p class="tag">ADVANCED</p><div class="price"><b>$2,000</b><small>one-time</small></div><p class="req">Portfolio above $20,000</p><p>Shape risk and reward with options strategies.</p><a class="more" href="#advanced">See modules</a></div>
+  </div>
+</div></section>
+
+<section class="gut" id="starter"><div class="wrap">
+  <div class="card level">
+    <div class="side">
+      <p class="tag">STARTER</p>
+      <h2>One trade, done properly.</h2>
+      <div class="chips"><span>Included with BAGOOSE Starter · $98/month</span><span>Portfolio above $5,000, or ready to start one</span></div>
+      <p class="out"><b>You leave able to</b>enter, size, exit and journal a trade by rule.</p>
+      <div class="grad"><b>Graduation project</b>Plan, paper-trade and journal five trades with the full routine before trading real money.</div>
+      <div class="act"><a class="pill" href="./#pricing">Try BAGOOSE · $98/month</a></div>
+    </div>
+    <div class="mods">
+      <h4>Modules</h4>
+      <details><summary><span class="n">1</span>Investing vs trading</summary><p>Holding periods, goals and when each fits; trading as an add-on, never a replacement.</p><p><b>With BAGOOSE:</b> compare a long-term thesis with a short-term setup on the same stock.</p></details>
+      <details><summary><span class="n">2</span>How orders work</summary><p>Market, limit and stop orders, gaps, spreads and fees.</p><p>Walkthrough of your brokerage's order screen.</p></details>
+      <details><summary><span class="n">3</span>Reading a chart</summary><p>Trend, support and resistance, volume, higher highs and lows.</p><p><b>With BAGOOSE:</b> the levels-to-watch chart on any ticker.</p></details>
+      <details><summary><span class="n">4</span>The thesis and its invalidation</summary><p>Why the trade could work, and the price that proves it wrong.</p><p><b>With BAGOOSE:</b> the thesis and invalidation level in every answer.</p></details>
+      <details><summary><span class="n">5</span>Timing the entry</summary><p>Waiting for confirmation instead of chasing.</p><p><b>With BAGOOSE:</b> the entry indicator.</p></details>
+      <details><summary><span class="n">6</span>Position sizing</summary><p>Risking a small fixed share of the account per trade, such as 1%, so no single loss hurts.</p><p><b>With BAGOOSE:</b> sizing from your entry and invalidation level.</p></details>
+      <details><summary><span class="n">7</span>Options basics</summary><p>Calls, puts, strike and expiry, and why options can target an exit.</p><p><b>With BAGOOSE:</b> reading the options oracle's exit target.</p></details>
+      <details><summary><span class="n">8</span>Exits and the trade journal</summary><p>Planned exits, honest reviews, and logging every trade.</p><p><b>With BAGOOSE:</b> follow the thesis and set alerts.</p></details>
+    </div>
+  </div>
+</div></section>
+
+<section class="gut" id="intermediate"><div class="wrap">
+  <div class="card level">
+    <div class="side">
+      <p class="tag">INTERMEDIATE</p>
+      <h2>The market and the numbers.</h2>
+      <div class="chips"><span>$1,000 one-time</span><span>Portfolio above $10,000</span></div>
+      <p class="out"><b>You leave able to</b>read the market regime and judge any strategy by its numbers.</p>
+      <div class="grad"><b>Graduation project</b>Read three strategy reports, rank them by risk-adjusted return, and size a small portfolio from the winner.</div>
+      <div class="act"><a class="pill" href="#ask-intermediate" id="ask-intermediate">Ask about Intermediate</a></div>
+    </div>
+    <div class="mods">
+      <h4>Part A · Broad market moves</h4>
+      <details><summary>Market regimes</summary><p>Risk-on and risk-off, and why the same setup works in one regime and fails in another.</p></details>
+      <details><summary>The big drivers</summary><p>Interest rates, the US dollar, inflation data and earnings season.</p></details>
+      <details><summary>Fear and breadth</summary><p>The VIX, market breadth, and how many stocks are joining a move.</p></details>
+      <details><summary>Sector rotation and money flow</summary><p>Where money is moving, and matching ideas to the strongest sectors.</p></details>
+      <h4>Part B · Reading a performance report</h4>
+      <details><summary>Annual return (CAGR)<small>How much did it grow each year?</small></summary><p><b>Rule of thumb:</b> Compare only over the same period.</p></details>
+      <details><summary>Maximum drawdown<small>What was the worst fall from a peak?</small></summary><p><b>Rule of thumb:</b> Ask whether you could have held through it.</p></details>
+      <details><summary>Win rate and expectancy<small>How often does it win, and what is the average result per trade?</small></summary><p><b>Rule of thumb:</b> A low win rate can still pay if winners are large.</p></details>
+      <details><summary>Profit factor<small>Gross profit divided by gross loss.</small></summary><p><b>Rule of thumb:</b> Above 1 means it made money overall.</p></details>
+      <details><summary>Sharpe ratio<small>Return for each unit of total volatility.</small></summary><p><b>Rule of thumb:</b> Higher is better; compare like with like.</p></details>
+      <details><summary>Sortino ratio<small>Return for each unit of downside volatility only.</small></summary><p><b>Rule of thumb:</b> More useful than Sharpe when upside swings are large.</p></details>
+      <details><summary>Calmar ratio<small>Annual return divided by maximum drawdown.</small></summary><p><b>Rule of thumb:</b> Shows the pain paid for the gain.</p></details>
+      <details><summary>Kelly criterion<small>The bet size that maximises long-run growth, from win rate and payoff.</small></summary><p><b>Rule of thumb:</b> Use a fraction, half Kelly or less, never full Kelly.</p></details>
+      <details><summary>Beta and correlation<small>How much it moves with the market and with your other holdings.</small></summary><p><b>Rule of thumb:</b> Low correlation is what makes diversification real.</p></details>
+      <h4>Part C · Building the portfolio</h4>
+      <ul>
+        <li>Position sizing across many holdings, with fractional Kelly and a risk limit per position.</li>
+        <li>Diversifying by correlation, not by count.</li>
+        <li>Rebalancing rules, and when to retire a strategy that has stopped working.</li>
+        <li>Traps to avoid: overfitting, small samples and survivorship bias.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="gut" id="advanced"><div class="wrap">
+  <div class="card level">
+    <div class="side">
+      <p class="tag">ADVANCED</p>
+      <h2>Shape risk and reward with options.</h2>
+      <div class="chips"><span>$2,000 one-time</span><span>Portfolio above $20,000</span></div>
+      <p class="out"><b>You leave able to</b>build, adjust and exit multi-leg options positions.</p>
+      <div class="grad"><b>Graduation project</b>Run one range trade, one directional spread and one LEAPS structure on paper, each with a written plan, an adjustment rule and a review.</div>
+      <div class="act"><a class="pill" href="#ask-advanced" id="ask-advanced">Ask about Advanced</a></div>
+    </div>
+    <div class="mods">
+      <h4>Part A · The engine underneath</h4>
+      <ul>
+        <li>The Greeks: delta, gamma, theta and vega, and what each does to a position day by day.</li>
+        <li>Volatility: implied versus realised, IV rank, term structure and skew.</li>
+        <li>Choosing a structure from three questions: which way, how far, and by when.</li>
+      </ul>
+      <h4>Part B · Strategy library</h4>
+      <details><summary>Vertical spreads<small>Bull call, bear put, credit spreads</small></summary><p><b>Use it when:</b> You have a direction and want defined risk.</p></details>
+      <details><summary>Range trades<small>Iron condor, iron fly, short strangle</small></summary><p><b>Use it when:</b> You expect the price to stay inside a range.</p></details>
+      <details><summary>Butterflies<small>Long butterfly, broken-wing butterfly</small></summary><p><b>Use it when:</b> You expect the price to settle near a target.</p></details>
+      <details><summary>Time spreads<small>Calendar, diagonal</small></summary><p><b>Use it when:</b> Near-term volatility is rich compared with later months.</p></details>
+      <details><summary>Volatility trades<small>Long straddle, long strangle</small></summary><p><b>Use it when:</b> You expect a big move but not its direction.</p></details>
+      <details><summary>Ratio spreads<small>Ratio spreads and backspreads</small></summary><p><b>Use it when:</b> You want to finance a position or lean on skew.</p></details>
+      <details><summary>Earnings plays<small>Iron fly and straddle around results</small></summary><p><b>Use it when:</b> Volatility is priced high before an announcement.</p></details>
+      <details><summary>LEAPS strategies<small>Long-dated calls paired with short spreads, butterflies or condors</small></summary><p><b>Use it when:</b> You are bullish over one to two years and want to lower your cost.</p></details>
+      <details><summary>Hedging<small>Protective puts, collars</small></summary><p><b>Use it when:</b> You want to protect gains in an existing portfolio.</p></details>
+      <h4>Part C · Managing the position</h4>
+      <ul>
+        <li>Entry rules, profit targets, and the exit set by the options oracle.</li>
+        <li>Adjusting and rolling: when to roll, widen, close one side, or simply exit.</li>
+        <li>Assignment, early exercise and margin requirements.</li>
+        <li>Sizing multi-leg positions with the Intermediate risk rules.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="gut" id="moving-up"><div class="wrap">
+  <h2 class="head">Moving up. <span>Knowledge and capital grow together.</span></h2>
+  <div class="card up">
+    <p>You move to the next level when you meet its portfolio requirement and have finished the previous level's graduation project.</p>
+    <p>Every lesson teaches a method. None of them tells you what to buy or sell.</p>
+    <div class="act" style="margin-top:8px"><a class="pill" href="./#pricing">Start the free Foundation</a><a class="more" href="./">Back to home</a></div>
+  </div>
+</div></section>
+
+<footer class="gut"><div class="wrap">
+  <p>Mudah Saham provides education and general market research. Nothing on this site is personal investment advice, a recommendation or a signal service. Investing carries risk and you may lose money. Past performance does not guarantee future results.</p>
+  <nav class="fl" aria-label="Footer links"><a href="./">Home</a><a href="./#pricing">Pricing</a><a href="#contact" id="contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Service</a><a href="#risk">Risk Disclosure</a></nav>
+  <p>© 2026 Mudah Saham · [Company name and registration number]. All rights reserved.</p>
+</div></footer>
+
+<script>
+{
+  /* opening a level from the ladder highlights it */
+  const rungs = [...document.querySelectorAll('.rung')];
+  const mark = () => rungs.forEach(r => { const a = r.querySelector('a'); r.classList.toggle('on', !!location.hash && a.getAttribute('href') === location.hash); });
+  addEventListener('hashchange', mark); mark();
+
+  /* language switch: English by default, Bahasa Malaysia on request */
+  const MS = {"Sign in": "Log Masuk", "BAGOOSE logo": "Logo BAGOOSE", "Courses.": "Kursus.", "Learn to trade,": "Belajar trading,", "one level at a time.": "satu tahap pada satu masa.", "Start free with the Foundation. Starter comes with BAGOOSE. Intermediate and Advanced open as your portfolio grows.": "Mula percuma dengan Asas. Starter datang bersama BAGOOSE. Pertengahan dan Lanjutan dibuka apabila portfolio anda berkembang.", "The ladder.": "Tangga kursus.", "Each level builds on the last.": "Setiap tahap dibina atas tahap sebelumnya.", "Course levels": "Tahap kursus", "FOUNDATION": "ASAS", "Free": "Percuma", "For everyone": "Untuk semua", "Invest with the 3M Pillars.": "Melabur dengan Tiang 3M.", "See pricing": "Lihat harga", "STARTER": "STARTER", "Included": "Termasuk", "with BAGOOSE Starter, $98/month": "dalam BAGOOSE Starter, $98/bulan", "Portfolio above $5,000, or ready to start one": "Portfolio melebihi $5,000, atau bersedia untuk memulakannya", "Trade one position with a plan.": "Dagangkan satu posisi dengan pelan.", "See modules": "Lihat modul", "INTERMEDIATE": "PERTENGAHAN", "one-time": "sekali bayar", "Portfolio above $10,000": "Portfolio melebihi $10,000", "Read the market and judge any strategy by its numbers.": "Baca pasaran dan nilai mana-mana strategi berdasarkan angkanya.", "ADVANCED": "LANJUTAN", "Portfolio above $20,000": "Portfolio melebihi $20,000", "Shape risk and reward with options strategies.": "Bentuk risiko dan pulangan dengan strategi opsyen.", "One trade, done properly.": "Satu dagangan, dibuat dengan betul.", "Included with BAGOOSE Starter · $98/month": "Termasuk dalam BAGOOSE Starter · $98/bulan", "You leave able to": "Anda akan mampu", "enter, size, exit and journal a trade by rule.": "masuk, menentukan saiz, keluar dan mencatat dagangan mengikut peraturan.", "Graduation project": "Projek tamat", "Plan, paper-trade and journal five trades with the full routine before trading real money.": "Rancang, dagang di atas kertas dan catat lima dagangan dengan rutin penuh sebelum berdagang dengan wang sebenar.", "Try BAGOOSE · $98/month": "Cuba BAGOOSE · $98/bulan", "Modules": "Modul", "Investing vs trading": "Pelaburan vs trading", "Holding periods, goals and when each fits; trading as an add-on, never a replacement.": "Tempoh pegangan, matlamat dan bila setiap satu sesuai; trading sebagai tambahan, bukan pengganti.", "With BAGOOSE:": "Dengan BAGOOSE:", "compare a long-term thesis with a short-term setup on the same stock.": "bandingkan tesis jangka panjang dengan persediaan jangka pendek pada saham yang sama.", "How orders work": "Cara pesanan berfungsi", "Market, limit and stop orders, gaps, spreads and fees.": "Pesanan pasaran, had dan henti, jurang harga, spread dan yuran.", "Walkthrough of your brokerage's order screen.": "Panduan skrin pesanan broker anda.", "Reading a chart": "Membaca carta", "Trend, support and resistance, volume, higher highs and lows.": "Arah aliran, sokongan dan rintangan, volum, puncak dan lembah yang lebih tinggi.", "the levels-to-watch chart on any ticker.": "carta paras untuk dipantau pada mana-mana ticker.", "The thesis and its invalidation": "Tesis dan pembatalannya", "Why the trade could work, and the price that proves it wrong.": "Mengapa dagangan itu boleh berjaya, dan harga yang membuktikan ia salah.", "the thesis and invalidation level in every answer.": "tesis dan paras pembatalan dalam setiap jawapan.", "Timing the entry": "Memilih masa masuk", "Waiting for confirmation instead of chasing.": "Menunggu pengesahan, bukan mengejar harga.", "the entry indicator.": "penunjuk kemasukan.", "Position sizing": "Saiz posisi", "Risking a small fixed share of the account per trade, such as 1%, so no single loss hurts.": "Mempertaruhkan bahagian kecil yang tetap daripada akaun bagi setiap dagangan, seperti 1%, supaya tiada satu kerugian pun menjejaskan anda.", "sizing from your entry and invalidation level.": "saiz dikira daripada harga masuk dan paras pembatalan anda.", "Options basics": "Asas opsyen", "Calls, puts, strike and expiry, and why options can target an exit.": "Call, put, harga mogok dan tarikh luput, dan mengapa opsyen boleh menyasarkan titik keluar.", "reading the options oracle's exit target.": "membaca sasaran keluar daripada oracle opsyen.", "Exits and the trade journal": "Keluar dan jurnal dagangan", "Planned exits, honest reviews, and logging every trade.": "Keluar mengikut pelan, semakan yang jujur, dan mencatat setiap dagangan.", "follow the thesis and set alerts.": "ikuti tesis dan tetapkan amaran.", "The market and the numbers.": "Pasaran dan angkanya.", "$1,000 one-time": "$1,000 sekali bayar", "read the market regime and judge any strategy by its numbers.": "membaca rejim pasaran dan menilai mana-mana strategi berdasarkan angkanya.", "Read three strategy reports, rank them by risk-adjusted return, and size a small portfolio from the winner.": "Baca tiga laporan strategi, susun mengikut pulangan terlaras risiko, dan tentukan saiz portfolio kecil daripada yang terbaik.", "Ask about Intermediate": "Tanya tentang Pertengahan", "Part A · Broad market moves": "Bahagian A · Pergerakan pasaran menyeluruh", "Market regimes": "Rejim pasaran", "Risk-on and risk-off, and why the same setup works in one regime and fails in another.": "Risk-on dan risk-off, dan mengapa persediaan yang sama berjaya dalam satu rejim tetapi gagal dalam rejim lain.", "The big drivers": "Pemacu utama", "Interest rates, the US dollar, inflation data and earnings season.": "Kadar faedah, dolar AS, data inflasi dan musim keputusan syarikat.", "Fear and breadth": "Ketakutan dan keluasan pasaran", "The VIX, market breadth, and how many stocks are joining a move.": "VIX, keluasan pasaran, dan berapa banyak saham yang menyertai sesuatu pergerakan.", "Sector rotation and money flow": "Putaran sektor dan aliran wang", "Where money is moving, and matching ideas to the strongest sectors.": "Ke mana wang bergerak, dan memadankan idea dengan sektor paling kukuh.", "Part B · Reading a performance report": "Bahagian B · Membaca laporan prestasi", "Annual return (CAGR)": "Pulangan tahunan (CAGR)", "How much did it grow each year?": "Berapa banyak ia berkembang setiap tahun?", "Rule of thumb:": "Panduan ringkas:", "Compare only over the same period.": "Bandingkan hanya dalam tempoh yang sama.", "Maximum drawdown": "Penurunan maksimum", "What was the worst fall from a peak?": "Apakah kejatuhan paling teruk dari puncak?", "Ask whether you could have held through it.": "Tanya diri sama ada anda mampu bertahan melaluinya.", "Win rate and expectancy": "Kadar menang dan jangkaan", "How often does it win, and what is the average result per trade?": "Berapa kerap ia menang, dan apakah purata hasil bagi setiap dagangan?", "A low win rate can still pay if winners are large.": "Kadar menang yang rendah masih boleh menguntungkan jika kemenangannya besar.", "Profit factor": "Faktor keuntungan", "Gross profit divided by gross loss.": "Jumlah untung dibahagi dengan jumlah rugi.", "Above 1 means it made money overall.": "Melebihi 1 bermakna ia menguntungkan secara keseluruhan.", "Sharpe ratio": "Nisbah Sharpe", "Return for each unit of total volatility.": "Pulangan bagi setiap unit volatiliti keseluruhan.", "Higher is better; compare like with like.": "Lebih tinggi lebih baik; bandingkan yang setara.", "Sortino ratio": "Nisbah Sortino", "Return for each unit of downside volatility only.": "Pulangan bagi setiap unit volatiliti menurun sahaja.", "More useful than Sharpe when upside swings are large.": "Lebih berguna daripada Sharpe apabila lonjakan naik adalah besar.", "Calmar ratio": "Nisbah Calmar", "Annual return divided by maximum drawdown.": "Pulangan tahunan dibahagi dengan penurunan maksimum.", "Shows the pain paid for the gain.": "Menunjukkan kesakitan yang dibayar untuk keuntungan.", "Kelly criterion": "Kriteria Kelly", "The bet size that maximises long-run growth, from win rate and payoff.": "Saiz pertaruhan yang memaksimumkan pertumbuhan jangka panjang, berdasarkan kadar menang dan bayaran.", "Use a fraction, half Kelly or less, never full Kelly.": "Gunakan sebahagian, separuh Kelly atau kurang, jangan Kelly penuh.", "Beta and correlation": "Beta dan korelasi", "How much it moves with the market and with your other holdings.": "Sejauh mana ia bergerak bersama pasaran dan pegangan anda yang lain.", "Low correlation is what makes diversification real.": "Korelasi rendah yang menjadikan kepelbagaian benar-benar berkesan.", "Part C · Building the portfolio": "Bahagian C · Membina portfolio", "Position sizing across many holdings, with fractional Kelly and a risk limit per position.": "Saiz posisi merentasi banyak pegangan, dengan Kelly pecahan dan had risiko bagi setiap posisi.", "Diversifying by correlation, not by count.": "Mempelbagaikan mengikut korelasi, bukan bilangan.", "Rebalancing rules, and when to retire a strategy that has stopped working.": "Peraturan pengimbangan semula, dan bila untuk menghentikan strategi yang tidak lagi berkesan.", "Traps to avoid: overfitting, small samples and survivorship bias.": "Perangkap untuk dielakkan: overfitting, sampel kecil dan bias survivorship.", "Shape risk and reward with options.": "Bentuk risiko dan pulangan dengan opsyen.", "$2,000 one-time": "$2,000 sekali bayar", "build, adjust and exit multi-leg options positions.": "membina, melaras dan keluar daripada posisi opsyen berbilang kaki.", "Run one range trade, one directional spread and one LEAPS structure on paper, each with a written plan, an adjustment rule and a review.": "Jalankan satu dagangan julat, satu spread berarah dan satu struktur LEAPS di atas kertas, setiap satu dengan pelan bertulis, peraturan pelarasan dan semakan.", "Ask about Advanced": "Tanya tentang Lanjutan", "Part A · The engine underneath": "Bahagian A · Enjin di sebaliknya", "The Greeks: delta, gamma, theta and vega, and what each does to a position day by day.": "Greeks: delta, gamma, theta dan vega, dan kesan setiap satu kepada posisi dari hari ke hari.", "Volatility: implied versus realised, IV rank, term structure and skew.": "Volatiliti: tersirat berbanding sebenar, IV rank, struktur tempoh dan skew.", "Choosing a structure from three questions: which way, how far, and by when.": "Memilih struktur daripada tiga soalan: ke arah mana, sejauh mana, dan bila.", "Part B · Strategy library": "Bahagian B · Perpustakaan strategi", "Vertical spreads": "Vertical spread", "Bull call, bear put, credit spreads": "Bull call, bear put, credit spread", "Use it when:": "Gunakan apabila:", "You have a direction and want defined risk.": "Anda ada arah dan mahu risiko yang ditetapkan.", "Range trades": "Dagangan julat", "Iron condor, iron fly, short strangle": "Iron condor, iron fly, short strangle", "You expect the price to stay inside a range.": "Anda menjangka harga kekal dalam julat.", "Butterflies": "Butterfly", "Long butterfly, broken-wing butterfly": "Long butterfly, broken-wing butterfly", "You expect the price to settle near a target.": "Anda menjangka harga berhenti berhampiran sasaran.", "Time spreads": "Spread masa", "Calendar, diagonal": "Calendar, diagonal", "Near-term volatility is rich compared with later months.": "Volatiliti jangka dekat lebih mahal berbanding bulan-bulan kemudian.", "Volatility trades": "Dagangan volatiliti", "Long straddle, long strangle": "Long straddle, long strangle", "You expect a big move but not its direction.": "Anda menjangka pergerakan besar tetapi tidak pasti arahnya.", "Ratio spreads": "Ratio spread", "Ratio spreads and backspreads": "Ratio spread dan backspread", "You want to finance a position or lean on skew.": "Anda mahu membiayai posisi atau memanfaatkan skew.", "Earnings plays": "Dagangan keputusan syarikat", "Iron fly and straddle around results": "Iron fly dan straddle sekitar keputusan", "Volatility is priced high before an announcement.": "Volatiliti dihargai tinggi sebelum pengumuman.", "LEAPS strategies": "Strategi LEAPS", "Long-dated calls paired with short spreads, butterflies or condors": "Call jangka panjang dipadankan dengan short spread, butterfly atau condor", "You are bullish over one to two years and want to lower your cost.": "Anda bullish untuk satu hingga dua tahun dan mahu mengurangkan kos.", "Hedging": "Lindung nilai", "Protective puts, collars": "Protective put, collar", "You want to protect gains in an existing portfolio.": "Anda mahu melindungi keuntungan dalam portfolio sedia ada.", "Part C · Managing the position": "Bahagian C · Mengurus posisi", "Entry rules, profit targets, and the exit set by the options oracle.": "Peraturan masuk, sasaran untung, dan titik keluar yang ditetapkan oleh oracle opsyen.", "Adjusting and rolling: when to roll, widen, close one side, or simply exit.": "Melaras dan roll: bila untuk roll, melebarkan, menutup satu sisi, atau terus keluar.", "Assignment, early exercise and margin requirements.": "Assignment, pelaksanaan awal dan keperluan margin.", "Sizing multi-leg positions with the Intermediate risk rules.": "Menentukan saiz posisi berbilang kaki dengan peraturan risiko Pertengahan.", "Moving up.": "Naik tahap.", "Knowledge and capital grow together.": "Ilmu dan modal berkembang bersama.", "You move to the next level when you meet its portfolio requirement and have finished the previous level's graduation project.": "Anda naik ke tahap seterusnya apabila memenuhi syarat portfolionya dan telah menyiapkan projek tamat tahap sebelumnya.", "Every lesson teaches a method. None of them tells you what to buy or sell.": "Setiap pelajaran mengajar kaedah. Tiada satu pun memberitahu anda apa yang perlu dibeli atau dijual.", "Start the free Foundation": "Mula Asas Percuma", "Back to home": "Kembali ke laman utama", "Mudah Saham provides education and general market research. Nothing on this site is personal investment advice, a recommendation or a signal service. Investing carries risk and you may lose money. Past performance does not guarantee future results.": "Mudah Saham menyediakan pendidikan dan kajian pasaran umum. Tiada kandungan di laman ini merupakan nasihat pelaburan peribadi, cadangan atau perkhidmatan isyarat. Pelaburan mengandungi risiko dan anda mungkin kehilangan wang. Prestasi lalu tidak menjamin hasil masa hadapan.", "Footer links": "Pautan kaki laman", "Home": "Laman Utama", "Pricing": "Harga", "Contact": "Hubungi", "Privacy Policy": "Dasar Privasi", "Terms of Service": "Terma Perkhidmatan", "Risk Disclosure": "Pendedahan Risiko", "© 2026 Mudah Saham · [Company name and registration number]. All rights reserved.": "© 2026 Mudah Saham · [Nama syarikat dan nombor pendaftaran]. Hak cipta terpelihara."};
+  const norm = s => s.replace(/\s+/g, ' ').trim();
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: n => n.parentElement && n.parentElement.closest('script,style,svg') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+  });
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    const k = norm(n.nodeValue);
+    if (MS[k] !== undefined) texts.push([n, n.nodeValue, k]);
+  }
+  const attrs = [];
+  document.querySelectorAll('[aria-label],[alt]').forEach(el => ['aria-label', 'alt'].forEach(a => {
+    const v = el.getAttribute(a);
+    if (v && MS[v] !== undefined) attrs.push([el, a, v]);
+  }));
+  const meta = document.querySelector('meta[name="description"]');
+  const metaEn = meta ? meta.content : '';
+  const titleEn = document.title;
+  const langBtns = document.querySelectorAll('.lang button');
+  const setLang = l => {
+    const ms = l === 'ms';
+    texts.forEach(([n, orig, k]) => {
+      n.nodeValue = ms ? orig.match(/^\s*/)[0] + MS[k] + orig.match(/\s*$/)[0] : orig;
+    });
+    attrs.forEach(([el, a, orig]) => el.setAttribute(a, ms ? MS[orig] : orig));
+    if (meta) meta.content = ms ? 'Belajar trading, satu tahap pada satu masa: kursus Starter, Pertengahan dan Lanjutan daripada Mudah Saham.' : metaEn;
+    document.title = ms ? 'Kursus Mudah Saham' : titleEn;
+    document.documentElement.lang = ms ? 'ms' : 'en';
+    langBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === (ms ? 'ms' : 'en'))));
+  };
+  langBtns.forEach(b => b.addEventListener('click', () => {
+    setLang(b.dataset.l);
+    try { localStorage.setItem('ms-lang', b.dataset.l); } catch (e) {}
+    try {
+      const u = new URL(location.href);
+      if (b.dataset.l === 'ms') u.searchParams.set('lang', 'ms'); else u.searchParams.delete('lang');
+      history.replaceState(null, '', u);
+    } catch (e) {}
+  }));
+  let startLang = new URLSearchParams(location.search).get('lang');
+  if (!startLang) { try { startLang = localStorage.getItem('ms-lang'); } catch (e) {} }
+  if (startLang === 'ms') setLang('ms');
+}
+</script>
+</body>
+</html>
