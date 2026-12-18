@@ -41,6 +41,12 @@ h2{font-size:20px;letter-spacing:-.015em;margin:28px 0 6px}
 .mute{color:var(--mute);font-size:14px}
 ul{padding-left:20px}
 li{margin:4px 0}
+.wa-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:21;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px 0 14px;border-radius:999px;background:#1fa855;color:#fff;font:600 15px/1 Inter,-apple-system,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.18);transition:bottom .3s,transform .2s}
+.wa-fab:hover{text-decoration:none;transform:translateY(-2px)}
+.wa-fab:focus-visible{outline:3px solid #1fa855;outline-offset:3px}
+.wa-fab svg{width:26px;height:26px;flex:none}
+@media(max-width:700px){.wa-fab{padding:0;width:56px;min-height:56px;justify-content:center}.wa-fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.sbar.show~.wa-fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+@media print{.wa-fab{display:none}}
 </style>
 </head>
 <body>
@@ -129,5 +135,6 @@ li{margin:4px 0}
 
   <p class="mute" style="margin-top:24px">© 2026 Mudah Saham · <a href="./">Back to home / Kembali ke laman utama</a></p>
 </div>
+<a class="wa-fab" href="https://www.wasap.my/60176668758/mudahsaham" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp / Hubungi kami melalui WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5A12.5 12.5 0 0 0 5.2 22.3L3.5 28.5l6.4-1.7A12.5 12.5 0 1 0 16 3.5z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.6 9.8c.4 0 .8 0 1 .6l1.2 2.8c.1.3 0 .6-.2.9l-.9 1c-.2.2-.2.5 0 .8a9.6 9.6 0 0 0 4.6 4c.3.1.6.1.8-.1l1.1-1.3c.3-.3.6-.3.9-.2l2.7 1.3c.4.2.5.5.4.9-.2 1.3-1.6 2.6-3 2.6-4.4 0-9.6-4.9-9.6-9.2 0-1.6 1.1-3.1 1.9-3.1z" fill="#fff"/></svg><span>WhatsApp for help</span></a>
 </body>
 </html>
