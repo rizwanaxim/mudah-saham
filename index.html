@@ -631,7 +631,7 @@ dialog.join::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(4px)}
   ro.observe(fig);
 
   /* waitlist: the form posts to a Google Apps Script web app that writes to the Google Sheet */
-  const ENDPOINT = '';
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxSfgYg4vDpF3Vq_hpAcOV8iHLWAVq-L036AfA2UHkcAPeFfYbVzF-wm_5pvs4io3FbLw/exec';
   const JT = {
     en: { name: 'Please enter your name.', email: 'Please enter a valid email address.', consent: 'Please tick the box so we can send you the class link.', busy: 'Many people are joining right now. Please try again in a moment.', net: 'We could not reach the waitlist. Please check your connection and try again.', sending: 'Saving your seat…', send: 'Join the waitlist' },
     ms: { name: 'Sila masukkan nama anda.', email: 'Sila masukkan alamat e-mel yang sah.', consent: 'Sila tandakan kotak ini supaya kami boleh menghantar pautan kelas.', busy: 'Ramai yang sedang mendaftar. Sila cuba sebentar lagi.', net: 'Kami tidak dapat menghubungi senarai menunggu. Sila semak sambungan anda dan cuba lagi.', sending: 'Menyimpan tempat anda…', send: 'Sertai senarai menunggu' }
