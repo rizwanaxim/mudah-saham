@@ -530,6 +530,12 @@ dialog.join::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(4px)}
     <p class="tag">FREE FOUNDATION</p>
     <h2 id="jt">Save your seat in the free Foundation.</h2>
     <p class="jsub">The first class opens soon. Join the waitlist and we will send you the class link and start date as soon as they are set.</p>
+    <div class="jstep" id="road-start" aria-live="polite">
+      <h3>Road to 500</h3>
+      <p class="road-total" style="font-size:1.15rem;font-weight:700;margin:.5rem 0"></p>
+      <progress max="500" value="0" aria-label="Road to 500" style="width:100%;height:12px;accent-color:#0e5f59" hidden></progress>
+      <p class="road-left" style="margin:.5rem 0 0"></p>
+    </div>
     <form id="jform" novalidate>
       <label for="j-name">Name</label>
       <input id="j-name" name="name" autocomplete="name" maxlength="80" required>
@@ -555,10 +561,11 @@ dialog.join::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(4px)}
       <p>Share your personal link. Friends who join with it are counted under your name.</p>
       <div class="inv"><input id="jlink" readonly aria-label="Your invite link"><button class="pill" type="button" id="jcopy"><span id="jc1">Copy</span><span id="jc2" hidden>Copied</span></button></div>
     </div>
-    <div class="jstep">
-      <h3>Meet the community early</h3>
-      <p>Market notes and class news are posted on our Telegram channel.</p>
-      <a class="tg" href="https://t.me/aipasarglobal" target="_blank" rel="noopener">Join the Telegram channel</a>
+    <div class="jstep" id="road500" aria-live="polite">
+      <h3>Road to 500</h3>
+      <p class="road-total" style="font-size:1.15rem;font-weight:700;margin:.5rem 0"></p>
+      <progress max="500" value="0" aria-label="Road to 500" style="width:100%;height:12px;accent-color:#0e5f59" hidden></progress>
+      <p class="road-left" style="margin:.5rem 0 0"></p>
     </div>
     <details class="jstep jq">
       <summary>Help us prepare your class: 3 quick questions</summary>
@@ -571,6 +578,7 @@ dialog.join::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(4px)}
         <select id="j-heard" name="heard"><option value="">Choose one</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="youtube">YouTube</option><option value="telegram">Telegram</option><option value="friend">A friend</option><option value="other">Somewhere else</option></select>
         <button class="pill" type="submit" id="jdsend">Send answers</button>
         <p class="jok" id="jok" hidden>Thank you. Your answers are saved.</p>
+        <p class="jerr" id="jderr" role="alert" hidden></p>
       </form>
     </details>
     <p class="jdemo" id="jdemo" hidden>Preview only: nothing was saved.</p>
@@ -802,9 +810,39 @@ dialog.join::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(4px)}
     return t;
   })();
 
+  let roadCount = null, roadLoading = false, roadRequest = 0;
+  const roadRender = () => {
+    const malay = LANG === 'ms';
+    ['road-start', 'road500'].forEach(id => {
+      const panel = document.getElementById(id);
+      const title = panel.querySelector('h3'), total = panel.querySelector('.road-total'), left = panel.querySelector('.road-left'), bar = panel.querySelector('progress');
+      title.textContent = malay ? 'Menuju 500' : 'Road to 500';
+      bar.setAttribute('aria-label', title.textContent);
+      if (roadCount === null) {
+        total.textContent = roadLoading ? (malay ? 'Menyemak jumlah semasa…' : 'Checking current total…') : (malay ? 'Jumlah semasa belum tersedia.' : 'Current count unavailable.');
+        left.textContent = ''; bar.hidden = true; return;
+      }
+      const remaining = Math.max(0, 500 - roadCount);
+      total.textContent = malay ? `${roadCount} daripada 500 ahli senarai menunggu` : `${roadCount} of 500 founding waitlist members`;
+      left.textContent = remaining === 0 ? (malay ? 'Sasaran tercapai!' : 'Goal reached!') : (malay ? `${remaining} lagi untuk mencapai sasaran.` : `${remaining} more to reach our goal.`);
+      bar.value = Math.min(500, roadCount); bar.hidden = false;
+    });
+  };
+  const roadLoad = async () => {
+    const request = ++roadRequest;
+    roadLoading = true; roadCount = null; roadRender();
+    try {
+      const r = await fetch(ENDPOINT, { cache: 'no-store', redirect: 'follow' });
+      const p = await r.json();
+      if (request === roadRequest && p && p.ok && Number.isInteger(p.total) && p.total >= 0) roadCount = p.total;
+    } catch (err) {}
+    if (request === roadRequest) { roadLoading = false; roadRender(); }
+  };
+
   const openJoin = () => {
     if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
     if (!joined) setTimeout(() => document.getElementById('j-name').focus(), 50);
+    if (ENDPOINT) roadLoad(); else roadRender();
   };
   const closeJoin = () => {
     if (dlg.open) dlg.close();
@@ -845,6 +883,9 @@ dialog.join::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(4px)}
     jsend.disabled = false; jsend.textContent = jt('send');
     if (!res || !res.ok) { jerr.textContent = jt(JT.en[res && res.error] ? res.error : 'net'); return; }
     joined = { email, code: res.code };
+    ++roadRequest; roadLoading = false;
+    roadCount = !res.demo && Number.isInteger(res.total) && res.total >= 0 ? res.total : null;
+    roadRender();
     document.getElementById('jnum').textContent = '#' + res.place;
     document.getElementById('jnew').hidden = !!res.dup;
     document.getElementById('jdup').hidden = !res.dup;
@@ -869,10 +910,14 @@ dialog.join::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(4px)}
     const f = new FormData(e.target);
     const btn = document.getElementById('jdsend');
     btn.disabled = true;
+    document.getElementById('jderr').hidden = true;
+    document.getElementById('jok').hidden = true;
     try {
-      if (ENDPOINT) await post({ action: 'details', email: joined.email, code: joined.code, portfolio: f.get('portfolio'), experience: f.get('experience'), heard: f.get('heard') });
+      if (!ENDPOINT) throw new Error('No endpoint');
+      const result = await post({ action: 'details', email: joined.email, code: joined.code, portfolio: f.get('portfolio'), experience: f.get('experience'), heard: f.get('heard') });
+      if (!result || !result.ok) throw new Error('Save failed');
       document.getElementById('jok').hidden = false;
-    } catch (err) { btn.disabled = false; }
+    } catch (err) { btn.disabled = false; const errEl = document.getElementById('jderr'); errEl.textContent = LANG === 'ms' ? 'Jawapan belum disimpan. Sila cuba lagi.' : 'Answers were not saved. Please try again.'; errEl.hidden = false; }
   });
 
   /* language switch: English by default, Bahasa Malaysia on request */
@@ -908,6 +953,9 @@ dialog.join::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(4px)}
     draw();
     jerr.textContent = '';
     if (!jsend.disabled) jsend.textContent = jt('send');
+    roadRender();
+    const detailsError = document.getElementById('jderr');
+    if (!detailsError.hidden) detailsError.textContent = ms ? 'Jawapan belum disimpan. Sila cuba lagi.' : 'Answers were not saved. Please try again.';
   };
   langBtns.forEach(b => b.addEventListener('click', () => {
     setLang(b.dataset.l);
