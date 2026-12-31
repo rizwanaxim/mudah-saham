@@ -265,6 +265,42 @@ footer{padding-bottom:96px}}
 .shelf>.card{width:84vw;padding:24px}
 .grid4{grid-template-columns:minmax(0,1fr)}
 .steps details p{padding-left:0}}
+/* Keep the homepage roadmap readable in either OS color scheme. */
+.join .ms-roadmap-panel .ms-rm-heading h3,
+.join .ms-roadmap .ms-rm-marker.is-next,
+.join .ms-roadmap .ms-rm-marker.is-reached,
+.join .ms-roadmap .ms-rm-row.is-next .ms-rm-row-title,
+.join .ms-roadmap .ms-rm-row-status,
+.join .ms-roadmap .ms-rm-kicker,
+.join .ms-roadmap .ms-rm-course-details>summary{color:var(--teal)}
+.join .ms-roadmap-panel .ms-rm-heading .road-total,
+.join .ms-roadmap,
+.join .ms-roadmap .ms-rm-details>summary,
+.join .ms-roadmap .ms-rm-course-details>summary,
+.join .ms-roadmap .ms-rm-row>summary,
+.join .ms-roadmap .ms-rm-row-count,
+.join .ms-roadmap .ms-rm-full-title{color:var(--ink)}
+.join .ms-roadmap .ms-rm-remaining,
+.join .ms-roadmap .ms-rm-next-sub,
+.join .ms-roadmap .ms-rm-marker:not(.is-next):not(.is-reached),
+.join .ms-roadmap .ms-rm-row-desc,
+.join .ms-roadmap .ms-rm-row-title,
+.join .ms-roadmap .ms-rm-row>summary::after,
+.join .ms-roadmap .ms-rm-full-date,
+.join .ms-roadmap .ms-rm-full-note{color:var(--mute)}
+.join .ms-roadmap .ms-rm-track{background:var(--line)}
+.join .ms-roadmap .ms-rm-fill{background:var(--teal-btn)}
+.join .ms-roadmap .ms-rm-next{background:var(--tint);border-color:var(--line)}
+.join .ms-roadmap .ms-rm-next-title{color:var(--ink)}
+.join .ms-roadmap .ms-rm-details,.join .ms-roadmap .ms-rm-row,.join .ms-roadmap .ms-rm-course-details,.join .ms-roadmap .ms-rm-full{border-color:var(--line)}
+.join .ms-roadmap .ms-rm-disclosure-icon,.join .ms-roadmap .ms-rm-row.is-next .ms-rm-row-dot,.join .ms-roadmap .ms-rm-row.is-reached .ms-rm-row-dot,.join .ms-roadmap .ms-rm-marker.is-reached .ms-rm-dot{background:var(--teal-btn);color:var(--on-btn)}
+.join .ms-roadmap .ms-rm-marker.is-next .ms-rm-dot{background:var(--card);border-color:var(--teal);box-shadow:0 0 0 5px var(--tint)}
+.join .ms-roadmap .ms-rm-marker:focus-visible{outline-color:var(--teal)}
+#demo .wbar{align-items:center}
+#demo-replay{margin-left:auto;min-height:32px;border:1px solid var(--line);background:var(--card);color:var(--teal);border-radius:999px;font:600 12px/1.2 Inter,system-ui,sans-serif;padding:7px 11px;cursor:pointer}
+#demo-replay:focus-visible{outline:2px solid var(--teal-btn);outline-offset:2px}
+#demo-replay[hidden]{display:none}
+@media(max-width:480px){#demo .chat{padding:14px;gap:12px}}
 /* waitlist dialog */
 dialog.join{width:min(520px,calc(100vw - 32px));max-height:calc(100svh - 32px);padding:0;border:0;border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.25);overflow:auto}
 dialog.join::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(4px)}
@@ -381,7 +417,7 @@ dialog.join::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(4px)}
     </div>
     <div>
       <div class="win vframe" id="demo" aria-label="Sample BAGOOSE answer">
-        <div class="wbar"><i></i><i></i><i></i></div>
+        <div class="wbar"><i></i><i></i><i></i><button id="demo-replay" type="button" hidden>Replay demo</button></div>
         <div class="chat">
           <div class="ask" id="dAsk">Break down NVDA key levels and main risks</div>
           <div class="ans"><img src="bagoose-logo.png" alt=""><div class="ansb"><p id="dSrc">NVDA is up this month as data-centre orders keep arriving.<span class="cite">1</span> The price sits between support near 175 and resistance near 190.<span class="cite">2</span> Main risks: a weaker earnings outlook or new limits on chip exports.<span class="cite">3</span></p><p id="dOut" aria-hidden="true"></p><span class="dots" id="dDots" aria-hidden="true"><i></i><i></i><i></i></span></div></div>
@@ -680,7 +716,7 @@ dialog.join::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(4px)}
   const dAsk = dq('dAsk'), dSrc = dq('dSrc'), dOut = dq('dOut'), dDots = dq('dDots'), dTx = dq('dTx'), dPh = dq('dPh'), dCaret = dq('dCaret');
   const dChips = dq('dChips'), dFollow = dq('dFollow'), dToast = dq('dToast'), dCur = dq('dCur'), pxv = dq('pxv'), pxc = dq('pxc');
   const chartCard = demo.querySelector('.chart'), chat = demo.querySelector('.chat'), ansImg = demo.querySelector('.ans img');
-  const T = 21.4, STILL = 15.8;
+  const T = 21.4, STILL = 15.6;
   const cl = v => Math.max(0, Math.min(1, v));
   const ease = v => { v = cl(v); return v < .5 ? 2*v*v : 1 - (-2*v + 2)**2 / 2; };
   const span = (t, a, b) => cl((t - a) / (b - a));
@@ -748,21 +784,44 @@ dialog.join::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(4px)}
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const recMode = new URLSearchParams(location.search).get('rec');
   window.__demoAt = t => { demo.classList.add('anim'); demoAt(t); };
-  if (!reduceMotion && !recMode) {
-    demo.classList.add('anim');
-    let t0 = 0, raf = 0, last = 0;
+  /* Present a complete, readable sample immediately. Animation is a replay,
+     never a blank window left behind when someone scrolls on a small screen. */
+  const demoReplay = dq('demo-replay');
+  let demoRaf = 0, demoTime = STILL;
+  const renderDemo = t => { demoTime = t; window.__demoAt(t); };
+  const resetDemo = () => {
+    if (demoRaf) cancelAnimationFrame(demoRaf);
+    demoRaf = 0;
+    renderDemo(STILL);
+    if (!reduceMotion && !recMode) demoReplay.hidden = false;
+  };
+  const playDemo = () => {
+    resetDemo();
+    demoReplay.hidden = true;
+    let start = null;
     const tick = now => {
-      if (!t0 || now - last > 1000) t0 = now;
-      last = now;
-      demoAt(((now - t0) / 1000) % T);
-      raf = requestAnimationFrame(tick);
+      if (start === null) start = now;
+      const elapsed = (now - start) / 1000;
+      if (elapsed >= 20.1) { resetDemo(); return; }
+      renderDemo(elapsed);
+      demoRaf = requestAnimationFrame(tick);
     };
-    demoAt(0.5);
-    const dio = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { if (!raf) { t0 = 0; raf = requestAnimationFrame(tick); } }
-      else if (raf) { cancelAnimationFrame(raf); raf = 0; }
-    }), {threshold: .35});
-    dio.observe(demo);
+    demoRaf = requestAnimationFrame(tick);
+  };
+  if (!recMode) {
+    resetDemo();
+    if (!reduceMotion) {
+      demoReplay.addEventListener('click', playDemo);
+      if ('IntersectionObserver' in window) {
+        const dio = new IntersectionObserver(es => {
+          if (es.some(e => !e.isIntersecting) && demoRaf) resetDemo();
+        }, {threshold:0});
+        dio.observe(demo);
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && demoRaf) resetDemo();
+      });
+    }
   }
   if (recMode) {
     /* recording layout: the window alone on a plain stage, sized for social video */
@@ -956,6 +1015,8 @@ dialog.join::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(4px)}
     langBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === LANG)));
     showStep(pstep);
     draw();
+    demoReplay.textContent = ms ? 'Ulang demo' : 'Replay demo';
+    if (!recMode) renderDemo(demoTime);
     jerr.textContent = '';
     if (!jsend.disabled) jsend.textContent = jt('send');
     roadRender();
