@@ -310,7 +310,7 @@ dialog.join::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(4px)}
 @media print{.wa-fab{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}html{scroll-behavior:auto}}
 </style>
-<style>.video-share [data-share-video],.video-share [data-copy-caption]{display:block;width:100%;margin:10px 0}.video-share [hidden]{display:none!important}.video-share [data-share-hint]{font-size:.85rem}</style><script src="/invite/share.js"></script></head>
+<style>.video-share [data-share-video],.video-share [data-copy-caption]{display:block;width:100%;margin:10px 0}.video-share [hidden]{display:none!important}.video-share [data-share-hint]{font-size:.85rem}</style><link rel="stylesheet" href="/invite/roadmap.css?v=1"><script src="/invite/share.js"></script><script src="/invite/roadmap.js?v=1"></script></head>
 <body>
 
 
@@ -530,12 +530,7 @@ dialog.join::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(4px)}
     <p class="tag">FREE FOUNDATION</p>
     <h2 id="jt">Save your seat in the free Foundation.</h2>
     <p class="jsub">The first class opens soon. Join the waitlist and we will send you the class link and start date as soon as they are set.</p>
-    <div class="jstep" id="road-start" aria-live="polite">
-      <h3>Road to 500</h3>
-      <p class="road-total" style="font-size:1.15rem;font-weight:700;margin:.5rem 0"></p>
-      <progress max="500" value="0" aria-label="Road to 500" style="width:100%;height:12px;accent-color:#0e5f59" hidden></progress>
-      <p class="road-left" style="margin:.5rem 0 0"></p>
-    </div>
+    <div class="jstep ms-roadmap-panel" id="road-start"><div class="ms-rm-heading"><h3>Road to 500 Members</h3><p class="road-total" aria-live="polite"></p></div><progress class="ms-roadmap-legacy" max="500" value="0" aria-label="Road to 500 Members" style="width:100%;height:12px;accent-color:#0e5f59" hidden></progress><p class="road-left ms-roadmap-legacy" style="margin:.5rem 0 0"></p><div class="ms-roadmap" data-ms-roadmap></div></div>
     <form id="jform" novalidate>
       <label for="j-name">Name</label>
       <input id="j-name" name="name" autocomplete="name" maxlength="80" required>
@@ -562,12 +557,7 @@ dialog.join::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(4px)}
       <div class="inv"><input id="jlink" readonly aria-label="Your invite link"><button class="pill" type="button" id="jcopy"><span id="jc1">Copy</span><span id="jc2" hidden>Copied</span></button></div>
       <div class="video-share" id="homevideo-share"><button class="pill" type="button" data-share-video hidden>Share video + personal link</button><button class="pill" type="button" data-copy-caption>Copy WhatsApp message</button><a class="tg" href="/invite-500.mp4" download="Mudah-Saham-Invitation.mp4" data-download-video>Download invitation video</a><p data-share-hint></p><p data-caption-status aria-live="polite"></p><textarea readonly hidden data-caption-manual aria-label="WhatsApp message" style="width:100%;font:inherit" rows="4"></textarea><a class="tg" id="jsharewa" data-share-text target="_blank" rel="noopener">Share link only on WhatsApp</a></div>
     </div>
-    <div class="jstep" id="road500" aria-live="polite">
-      <h3>Road to 500</h3>
-      <p class="road-total" style="font-size:1.15rem;font-weight:700;margin:.5rem 0"></p>
-      <progress max="500" value="0" aria-label="Road to 500" style="width:100%;height:12px;accent-color:#0e5f59" hidden></progress>
-      <p class="road-left" style="margin:.5rem 0 0"></p>
-    </div>
+    <div class="jstep ms-roadmap-panel" id="road500"><div class="ms-rm-heading"><h3>Road to 500 Members</h3><p class="road-total" aria-live="polite"></p></div><progress class="ms-roadmap-legacy" max="500" value="0" aria-label="Road to 500 Members" style="width:100%;height:12px;accent-color:#0e5f59" hidden></progress><p class="road-left ms-roadmap-legacy" style="margin:.5rem 0 0"></p><div class="ms-roadmap" data-ms-roadmap></div></div>
     <details class="jstep jq">
       <summary>Help us prepare your class: 3 quick questions</summary>
       <form id="jdet">
@@ -817,14 +807,15 @@ dialog.join::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(4px)}
     ['road-start', 'road500'].forEach(id => {
       const panel = document.getElementById(id);
       const title = panel.querySelector('h3'), total = panel.querySelector('.road-total'), left = panel.querySelector('.road-left'), bar = panel.querySelector('progress');
-      title.textContent = malay ? 'Menuju 500' : 'Road to 500';
+      title.textContent = malay ? 'Menuju 500 Ahli' : 'Road to 500 Members';
       bar.setAttribute('aria-label', title.textContent);
+      if(window.MSRoadmap)window.MSRoadmap(panel.querySelector('[data-ms-roadmap]'),roadCount,LANG,roadLoading);
       if (roadCount === null) {
-        total.textContent = roadLoading ? (malay ? 'Menyemak jumlah semasa…' : 'Checking current total…') : (malay ? 'Jumlah semasa belum tersedia.' : 'Current count unavailable.');
+        total.textContent = window.MSRoadmap ? '—' : (roadLoading ? (malay ? 'Menyemak jumlah semasa…' : 'Checking current total…') : (malay ? 'Jumlah semasa belum tersedia.' : 'Current count unavailable.'));
         left.textContent = ''; bar.hidden = true; return;
       }
       const remaining = Math.max(0, 500 - roadCount);
-      total.textContent = malay ? `${roadCount} daripada 500 ahli senarai menunggu` : `${roadCount} of 500 founding waitlist members`;
+      total.textContent = `${roadCount}/500`;
       left.textContent = remaining === 0 ? (malay ? 'Sasaran tercapai!' : 'Goal reached!') : (malay ? `${remaining} lagi untuk mencapai sasaran.` : `${remaining} more to reach our goal.`);
       bar.value = Math.min(500, roadCount); bar.hidden = false;
     });
