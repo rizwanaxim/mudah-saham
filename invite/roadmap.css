@@ -1,0 +1,59 @@
+/* Shared Road to 500 Members. Native disclosures; reduced-motion friendly. */
+.ms-roadmap-ready .ms-roadmap-legacy{display:none!important}
+.ms-roadmap-panel .ms-rm-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ms-roadmap-panel .ms-rm-heading h3,.ms-roadmap-panel .ms-rm-heading h2{margin:0;color:#0e5f59;font-size:clamp(14px,3.6vw,17px);font-weight:750;line-height:1.25}
+.ms-roadmap-panel .ms-rm-heading .road-total{margin:0!important;font-size:clamp(21px,5vw,28px)!important;font-weight:750;color:#1d1d1f;letter-spacing:-.04em;white-space:nowrap}
+.ms-roadmap{font:inherit;line-height:1.4;min-width:0;color:#1d1d1f}
+.ms-roadmap .ms-rm-track-wrap{position:relative;height:76px;margin:10px 12px 0 10px;overflow:visible}
+.ms-roadmap .ms-rm-track{position:absolute;left:0;right:0;top:34px;height:7px;border-radius:10px;background:#e2e6e5}
+.ms-roadmap .ms-rm-fill{height:100%;border-radius:10px;background:#0e5f59;transition:width .4s ease;min-width:0}
+.ms-roadmap .ms-rm-dots{position:absolute;inset:0}
+.ms-roadmap .ms-rm-marker{position:absolute;width:36px;padding:0;height:42px;left:var(--pos);transform:translateX(-50%);border:0;background:transparent;color:#64706e;cursor:pointer;font:inherit;outline-offset:1px;border-radius:10px;display:block;z-index:2}
+.ms-roadmap .ms-rm-marker:focus-visible{outline:2px solid #0e5f59;z-index:4}
+.ms-roadmap .ms-rm-top{top:0}.ms-roadmap .ms-rm-bottom{top:33px}
+.ms-roadmap .ms-rm-marker-num{position:absolute;left:50%;transform:translateX(-50%);font-size:11px;font-weight:650;line-height:1;font-variant-numeric:tabular-nums}
+.ms-roadmap .ms-rm-top .ms-rm-marker-num{top:9px}.ms-roadmap .ms-rm-bottom .ms-rm-marker-num{bottom:6px}
+.ms-roadmap .ms-rm-dot{position:absolute;left:50%;transform:translateX(-50%);width:10px;height:10px;border-radius:100%;background:#a6adaa;color:#fff;font-size:8px;font-weight:800;display:grid;place-items:center;isolation:isolate;line-height:1}
+.ms-roadmap .ms-rm-top .ms-rm-dot{bottom:0}.ms-roadmap .ms-rm-bottom .ms-rm-dot{top:0}
+.ms-roadmap .ms-rm-dot::after{content:"";position:absolute;inset:-3px;border:1px solid #a6adaa;border-radius:50%;animation:ms-rm-beep 3.6s ease-out infinite;animation-delay:var(--delay);z-index:-1;opacity:0}
+.ms-roadmap .ms-rm-marker.is-next{color:#0e5f59;z-index:3;font-weight:750}
+.ms-roadmap .ms-rm-marker.is-next .ms-rm-dot{background:#fff;border:2px solid #0e5f59;width:13px;height:13px;box-shadow:0 0 0 5px #dcefe9}
+.ms-roadmap .ms-rm-top.is-next .ms-rm-dot{bottom:-1.5px}.ms-roadmap .ms-rm-bottom.is-next .ms-rm-dot{top:-1.5px}
+.ms-roadmap .ms-rm-marker.is-next .ms-rm-dot::after{border:2px solid #2a9d86;inset:-5px;animation-duration:2.2s}
+.ms-roadmap .ms-rm-marker.is-reached{color:#0e5f59}
+.ms-roadmap .ms-rm-marker.is-reached .ms-rm-dot{background:#0e5f59;width:13px;height:13px}
+.ms-roadmap .ms-rm-top.is-reached .ms-rm-dot{bottom:-1.5px}.ms-roadmap .ms-rm-bottom.is-reached .ms-rm-dot{top:-1.5px}
+.ms-roadmap .ms-rm-marker.is-reached .ms-rm-dot::after{border-color:#a5d0c5}
+@keyframes ms-rm-beep{0%{transform:scale(.78);opacity:.36}55%,100%{transform:scale(1.72);opacity:0}}
+@media(prefers-reduced-motion:reduce){.ms-roadmap .ms-rm-dot::after{animation:none}.ms-roadmap .ms-rm-fill{transition:none}}
+.ms-roadmap .ms-rm-remaining{margin:0 0 14px!important;font-size:14px;color:#687371;line-height:1.4}
+.ms-roadmap .ms-rm-next{background:#edf7f3;border:1px solid #e0eee8;border-radius:16px;padding:14px 15px;margin:0 0 14px}
+.ms-roadmap .ms-rm-kicker{color:#0e5f59;font-size:10px;font-weight:800;letter-spacing:.08em;margin:0 0 6px!important}
+.ms-roadmap .ms-rm-next-title{font-size:clamp(16px,4vw,21px);line-height:1.25;letter-spacing:-.025em;display:block;font-weight:750}
+.ms-roadmap .ms-rm-next-sub{font-size:13px;color:#61716c;margin:6px 0 0!important}
+.ms-roadmap .ms-rm-details,.ms-roadmap .ms-rm-course-details{border:0;border-top:1px solid #e5e9e7;padding:10px 0 0!important;margin:0!important}
+.ms-roadmap .ms-rm-details>summary,.ms-roadmap .ms-rm-course-details>summary,.ms-roadmap .ms-rm-row>summary{list-style:none;cursor:pointer;padding:4px 0;display:flex;align-items:center;gap:9px;color:#1d1d1f;font-weight:700;font-size:14px;line-height:1.4}
+.ms-roadmap summary::-webkit-details-marker{display:none}
+.ms-roadmap .ms-rm-disclosure-icon{display:grid;place-items:center;background:#0e5f59;color:white;border-radius:50%;width:23px;height:23px;flex:none;font-size:17px;line-height:1}
+.ms-roadmap .ms-rm-disclosure-icon::before{content:"+"}
+.ms-roadmap .ms-rm-details[open]>.ms-rm-disclosure-head .ms-rm-disclosure-icon::before,.ms-roadmap .ms-rm-details[open]>summary .ms-rm-disclosure-icon::before{content:"−"}
+.ms-roadmap .ms-rm-rows{margin-top:6px}
+.ms-roadmap .ms-rm-row{border:0;border-bottom:1px solid #e8ecea;margin:0!important;padding:5px 0!important}
+.ms-roadmap .ms-rm-row>summary{padding:7px 0;gap:10px;font-weight:650}
+.ms-roadmap .ms-rm-row>summary::after{content:"›";color:#8d9994;margin-left:auto;font-weight:500;font-size:17px}
+.ms-roadmap .ms-rm-row[open]>summary::after{content:"⌄"}
+.ms-roadmap .ms-rm-row-dot{width:12px;height:12px;border-radius:50%;background:#a6adaa;flex:none;display:grid;place-items:center;color:white;font-size:9px;font-weight:750}
+.ms-roadmap .ms-rm-row.is-next .ms-rm-row-dot,.ms-roadmap .ms-rm-row.is-reached .ms-rm-row-dot{background:#0e5f59}
+.ms-roadmap .ms-rm-row-count{width:32px;flex:none;font-size:14px;font-variant-numeric:tabular-nums;color:#1d1d1f}
+.ms-roadmap .ms-rm-row-title{font-size:13px;color:#505a57}
+.ms-roadmap .ms-rm-row.is-next .ms-rm-row-title{color:#0e5f59}
+.ms-roadmap .ms-rm-row-desc,.ms-roadmap .ms-rm-row-status{margin:3px 0 8px 53px!important;padding:0!important;font-size:12px;line-height:1.5;color:#64706e}
+.ms-roadmap .ms-rm-row-status{font-weight:650;color:#0e5f59}
+.ms-roadmap .ms-rm-full{border-top:1px solid #e5e9e7;margin-top:10px;padding-top:12px}
+.ms-roadmap .ms-rm-full-title{font-size:13px;color:#465751;font-weight:750;margin:0 0 4px!important}
+.ms-roadmap .ms-rm-full-date{margin:0 0 2px!important;color:#64706e;font-size:12px;font-weight:650}
+.ms-roadmap .ms-rm-course-details{border:0;margin-top:5px!important;padding:0!important}
+.ms-roadmap .ms-rm-course-details>summary{font-size:12px;color:#0e5f59;font-weight:650;padding:2px 0}
+.ms-roadmap .ms-rm-course-details>summary::after{content:"+";margin-left:auto;font-weight:750}.ms-roadmap .ms-rm-course-details[open]>summary::after{content:"−"}
+.ms-roadmap .ms-rm-full-note{font-size:12px;line-height:1.5;color:#687371;padding:0!important;margin:8px 0 0!important}
+@media(max-width:420px){.ms-roadmap .ms-rm-marker{width:29px}.ms-roadmap .ms-rm-marker-num{font-size:10px}.ms-roadmap .ms-rm-track-wrap{margin-right:12px;margin-left:9px}.ms-roadmap .ms-rm-next{padding:12px}}
