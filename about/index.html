@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mudah Saham</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Systematic investing made easy with BAGOOSE.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0e6b63">
+<link rel="canonical" href="https://mudahsaham.com/about/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mudah Saham">
+<meta property="og:title" content="Mudah Saham × BAGOOSE: Systematic investing made easy">
+<meta property="og:description" content="Join the free Foundation waitlist. Learn the 3M Pillars and research every idea with BAGOOSE.">
+<meta property="og:url" content="https://mudahsaham.com/about/">
+<meta property="og:image" content="https://mudahsaham.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mudah Saham × BAGOOSE: Systematic investing made easy with BAGOOSE.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mudah Saham × BAGOOSE: Systematic investing made easy">
+<meta name="twitter:description" content="Join the free Foundation waitlist. Learn the 3M Pillars and research every idea with BAGOOSE.">
+<meta name="twitter:image" content="https://mudahsaham.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE Apple Store calm: grey page, white cards, quiet confidence
+   IDEA a store page whose map (icon row) and path (six steps) tell you where everything is before you dig
+   PICTURE the six-step path beside the journey video in a phone frame; the BAGOOSE answer window below
+   COLOUR #f5f5f7 page, white cards, near-black ink, dark teal for the second voice and buttons
+   TYPE Inter 600/700 tight + Inter
+   LAYOUT hero, map, path; then layers that open on demand. Phone: one column, sticky start bar */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f5f7,#000000);
+--card:light-dark(#ffffff,#1c1c1e);
+--ink:light-dark(#1d1d1f,#f5f5f7);
+--mute:light-dark(#6e6e73,#a1a1a6);
+--line:light-dark(#e3e3e8,#38383d);
+--teal:light-dark(#0e5f59,#5fd4c4);
+--teal-btn:light-dark(#0e6b63,#2fd3bf);
+--on-btn:light-dark(#ffffff,#00211d);
+--tint:light-dark(#e7f2f0,#0d2724);
+--up:light-dark(#0a8a5a,#35c98a);
+--down:light-dark(#d0263c,#ff6b7d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.1}
+section[id]{scroll-margin-top:12px}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+section{padding-block:clamp(40px,5vw,64px)}
+.head{font-size:clamp(24px,2.6vw,32px);font-weight:700;max-width:30ch;margin-bottom:24px}
+.head span{color:var(--teal)}
+.sub{color:var(--mute);font-size:18px;margin:-12px 0 24px;max-width:60ch}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--teal-btn);color:var(--on-btn);font-weight:600;font-size:16px;white-space:nowrap}
+.pill:hover{text-decoration:none;filter:brightness(1.1)}
+.more{font-weight:500}
+.more::after{content:" \203A"}
+.pill:focus-visible,.more:focus-visible,.shelf:focus-visible,summary:focus-visible{outline:3px solid var(--teal-btn);outline-offset:3px}
+.card{background:var(--card);border-radius:18px;box-shadow:2px 4px 12px rgba(0,0,0,.08)}
+.tag{font-size:12px;font-weight:700;color:var(--teal);letter-spacing:.02em}
+/* top */
+.top{display:flex;justify-content:space-between;align-items:center;height:48px;font-size:14px;max-width:1180px;margin:0 auto}
+.top a{color:var(--ink)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600}
+.logo img{width:26px}
+.right{display:flex;align-items:center;gap:14px}
+.lang{display:inline-flex;background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;color:var(--mute);font:600 13px/1 Inter,system-ui,sans-serif;min-height:30px;padding:0 12px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.lang button:focus-visible{outline:2px solid var(--teal-btn);outline-offset:2px}
+/* hero */
+.hero{padding-block:clamp(32px,5vw,72px) 8px}
+.hero .hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(52px,8vw,96px);font-weight:700;letter-spacing:-.045em;line-height:1}
+.tagl{font-size:clamp(22px,2.6vw,32px);font-weight:600;letter-spacing:-.02em;line-height:1.2;color:var(--teal)}
+.tagl b{color:var(--ink);font-weight:600}
+.lede{color:var(--mute);font-size:18px;margin-top:12px;max-width:44ch}
+.act{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:20px}
+.trust{font-size:14px;color:var(--mute);margin-top:14px}
+.jump{display:flex;gap:clamp(16px,3vw,40px);overflow-x:auto;scrollbar-width:none;padding-block:36px 8px;margin-top:8px}
+.jump::-webkit-scrollbar{display:none}
+.jump a{display:grid;justify-items:center;gap:8px;color:var(--ink);font-size:14px;font-weight:500;flex:none;width:88px;text-align:center}
+.jump a:hover{text-decoration:none;color:var(--teal)}
+.jump i{width:64px;height:64px;border-radius:16px;background:var(--card);display:grid;place-items:center;box-shadow:2px 4px 12px rgba(0,0,0,.06)}
+.jump svg{width:30px;height:30px}
+/* disclosure */
+details>summary{cursor:pointer;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+.tog{position:relative;padding-right:32px}
+.tog::after{content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:24px;font-weight:300;color:var(--teal);transition:transform .2s}
+details[open]>.tog::after{transform:translateY(-50%) rotate(45deg)}
+/* path */
+.path{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(20px,3vw,40px);align-items:start}
+.steps{padding:6px clamp(16px,2.4vw,28px)}
+.steps details+details{border-top:1px solid var(--line)}
+.steps summary{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:18px 36px 18px 0}
+.sn{grid-row:span 2;width:36px;height:36px;border-radius:50%;background:var(--tint);color:var(--teal);display:grid;place-items:center;font-weight:700;font-size:15px}
+.steps summary b{font-size:18px;letter-spacing:-.01em}
+.steps summary em{font-style:normal;font-size:12px;font-weight:700;color:var(--teal);background:var(--tint);border-radius:999px;padding:4px 10px;white-space:nowrap;justify-self:end}
+.steps summary small{grid-column:2/4;color:var(--mute);font-size:15px}
+.steps details p{color:var(--mute);padding:0 0 18px 50px;max-width:56ch}
+.steps details p a{display:inline-block;margin-top:6px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.vid{position:sticky;top:16px;display:grid;justify-items:center;gap:12px}
+.phone{position:relative;width:min(100%,300px);aspect-ratio:9/16;border-radius:34px;background:#061412;border:6px solid #1d1d1f;overflow:hidden;color:#eafaf6;box-shadow:0 20px 40px -18px rgba(0,0,0,.45)}
+.phone .bars{position:absolute;top:18px;left:18px;right:18px;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.phone .bars i{height:3px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}
+.phone .bars i b{display:block;height:100%;background:#2fd3bf;transform-origin:left;transform:scaleX(0)}
+.phone .pbrand{position:absolute;top:38px;left:18px;right:18px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.phone .pbrand img{width:20px}
+.phone .pbrand span{color:#8fb9b1;font-weight:500}
+.phone .ptitle{position:absolute;top:76px;left:18px;right:18px;font-size:13px;color:#8fb9b1}
+.phone ol{position:absolute;left:18px;right:18px;bottom:22px;list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s}
+.phone li{counter-increment:s;display:flex;gap:10px;align-items:center;font-size:15px;font-weight:600;color:rgba(234,250,246,.38);transition:color .4s}
+.phone li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:12px}
+.phone li.on{color:#eafaf6}
+.phone li.on::before{background:#2fd3bf;border-color:#2fd3bf;color:#06221f}
+.phone .big{position:absolute;top:110px;left:18px;right:18px;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.05;color:#5fe6d1}
+.play{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.play svg{width:26px;height:26px;margin-left:4px}
+.play:focus-visible{outline:3px solid #2fd3bf;outline-offset:3px}
+.vframe video,.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;object-fit:cover}
+.vcap{font-size:14px;color:var(--mute);text-align:center}
+/* feature tile */
+.feature{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;padding:clamp(24px,3.4vw,44px);align-items:center}
+.feature h3{font-size:clamp(28px,3.4vw,40px);font-weight:700}
+.feature p{color:var(--mute);margin-top:14px;font-size:18px}
+.win{position:relative;background:var(--bg);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.wbar{display:flex;gap:7px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.wbar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.wbar i:nth-child(2){background:#febc2e}.wbar i:nth-child(3){background:#28c840}
+.chat{padding:18px;display:grid;gap:14px}
+.ask{justify-self:end;background:var(--card);border-radius:16px;padding:9px 16px;font-size:15px}
+.ans{display:flex;gap:10px}
+.ans img{width:26px;height:auto;flex:none;align-self:flex-start;margin-top:2px}
+.ans p{font-size:15px;line-height:1.55;margin:0}
+.cite{display:inline-grid;place-items:center;width:19px;height:19px;border:1px solid var(--line);border-radius:50%;font-size:11px;color:var(--mute);vertical-align:2px;margin-left:3px}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.hd{display:flex;justify-content:space-between;gap:12px;padding:12px 14px}
+.hd b{font-size:14px}.hd small{display:block;color:var(--mute);font-size:13px}
+.px{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
+.px small{color:var(--up);display:block;font-weight:600}
+.fig{position:relative;height:190px;border-top:1px solid var(--line)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:500}
+.sample{font-size:12px;color:var(--mute);margin-top:10px}
+.ansb{position:relative;flex:1;min-width:0}
+#dOut{display:none;position:absolute;inset:0;font-size:15px;line-height:1.55;margin:0}
+.dots{position:absolute;left:0;top:8px;display:none;gap:5px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--teal-btn)}
+.anim #dSrc{visibility:hidden}.anim #dOut,.anim .dots{display:block}.anim .dots{display:flex}
+.din{display:flex;align-items:center;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 16px;font-size:14px;min-height:42px;white-space:nowrap;overflow:hidden}
+.din .ph{color:var(--mute);margin-right:4px}
+.caret{width:1.5px;height:17px;background:var(--teal);opacity:0;flex:none}
+.send{margin-left:auto;width:30px;height:30px;border-radius:50%;background:var(--teal-btn);color:var(--on-btn);display:grid;place-items:center;flex:none}
+.toast{position:absolute;left:50%;top:54px;display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;opacity:0;transform:translate(-50%,-10px);pointer-events:none;z-index:2;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.cur{position:absolute;left:0;top:0;width:24px;height:24px;opacity:0;pointer-events:none;z-index:3}
+.chips span.on{background:var(--teal-btn);color:var(--on-btn);border-color:transparent}
+/* answer tiles */
+.h3row{font-size:clamp(20px,2vw,24px);font-weight:700;letter-spacing:-.02em;margin:40px 0 16px}
+.h3row span{color:var(--teal)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{padding:24px;display:grid;gap:8px;align-content:start}
+.tile h3{font-size:20px}
+.tile p{color:var(--mute);font-size:16px}
+.tile svg{width:32px;height:32px}
+.qa{margin-top:16px;padding:4px clamp(16px,2.4vw,28px)}
+.qa details+details{border-top:1px solid var(--line)}
+.qa summary{padding:18px 0;font-weight:600;font-size:17px}
+.qa details p{color:var(--mute);padding:0 0 18px;max-width:64ch}
+/* 3M */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.mcard{padding:30px;display:flex;flex-direction:column;gap:12px}
+.mcard h3{font-size:clamp(22px,2.2vw,26px)}
+.mcard>p{color:var(--mute)}
+.mcard details{border-top:1px solid var(--line);margin-top:auto}
+.mcard summary{padding:14px 0 0;font-weight:600;font-size:15px;color:var(--teal)}
+.mcard summary.tog::after{top:calc(50% + 7px)}
+.mcard details p{color:var(--mute);font-size:15px;padding-top:10px}
+.mcard i.bk{color:var(--ink)}
+.gm{font-size:88px;font-weight:800;letter-spacing:-.06em;line-height:.85;background:linear-gradient(135deg,#3fe0c8,#0e6b63 60%,#0b3f4a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.band{margin-top:20px;background:var(--teal-btn);color:var(--on-btn);border-radius:18px;padding:clamp(24px,3vw,36px);font-size:clamp(22px,2.4vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.25}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.plan{padding:30px;display:flex;flex-direction:column;gap:14px}
+.plan>.pill,.plan>.more{margin-top:auto}
+.plan.main{outline:2px solid var(--teal-btn)}
+.price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.price b{font-size:clamp(36px,4vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.price small{color:var(--mute);font-size:15px}
+.plan>p{color:var(--mute)}
+.plan>p.fit{font-size:14px;color:var(--teal);font-weight:600}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:16px}
+.plan li::before{content:"\2713";color:var(--teal);font-weight:800;margin-right:10px}
+.plan .pill{width:100%}
+.levels{border-top:1px solid var(--line)}
+.levels summary{padding:14px 0;font-weight:600;font-size:15px;color:var(--teal)}
+.lvl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.lvl b{font-weight:700}
+.lvl span{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lvl small{grid-column:1/3;color:var(--mute);font-size:14px}
+/* shelves */
+.shelfbox{position:relative}
+.shelf{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px max(5vw,16px) 28px;margin:0 calc(-1*max(5vw,16px));scroll-padding-left:max(5vw,16px)}
+.shelf::-webkit-scrollbar{display:none}
+.shelf>.card{flex:none;scroll-snap-align:start;width:clamp(280px,30vw,360px);padding:30px;display:grid;gap:12px;align-content:start;min-height:250px}
+.shelf h3{font-size:clamp(24px,2.4vw,28px);font-weight:700}
+.shelf p{color:var(--mute)}
+.shelf .end{margin-top:auto;align-self:end}
+.quote{background:var(--teal-btn)!important;color:var(--on-btn)}
+.quote p{color:inherit!important;font-size:clamp(24px,2.4vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.nav{display:flex;justify-content:flex-end;gap:12px;margin-top:-4px}
+.nav button{width:40px;height:40px;border-radius:50%;border:0;background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink);font-size:20px;cursor:pointer}
+.nav button:hover{background:color-mix(in srgb,var(--ink) 18%,transparent)}
+.nav button:disabled{opacity:.35;cursor:default}
+/* founder */
+.founder{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding:clamp(28px,3.4vw,48px);align-items:center}
+.face{width:200px;height:250px;object-fit:cover;object-position:center 30%;border-radius:22px;background:var(--bg);display:block;max-width:100%}
+.fq{font-size:clamp(20px,2.2vw,26px);font-weight:600;letter-spacing:-.015em;line-height:1.35;margin-top:16px;color:var(--teal)}
+/* faq */
+.faq{padding:8px clamp(20px,3vw,40px)}
+.faq details+details{border-top:1px solid var(--line)}
+.faq summary{padding:22px 0;font-size:19px;font-weight:600;letter-spacing:-.015em}
+.faq details p{padding:0 0 22px;color:var(--mute);max-width:64ch}
+/* closing */
+.big3{font-size:clamp(34px,5vw,60px);font-weight:700;letter-spacing:-.04em;line-height:1.08}
+.big3 span{display:block}
+.big3 span:nth-child(2){color:var(--mute)}
+.big3 span:nth-child(3){color:var(--teal)}
+.quick{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.quick a{border:1px solid var(--mute);border-radius:999px;padding:10px 20px;color:var(--ink);font-size:15px}
+.quick a:hover{text-decoration:none;border-color:var(--teal);color:var(--teal)}
+.quick a.pill{border:0;color:var(--on-btn)}
+footer{font-size:12px;color:var(--mute);line-height:1.6;padding-block:28px 40px;border-top:1px solid var(--line)}
+footer .wrap{display:grid;gap:14px}
+.fl{display:flex;flex-wrap:wrap;gap:6px 20px}
+.fl a{color:var(--ink)}
+/* sticky start bar (phones) */
+.sbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
+.sbar.show{transform:none}
+.sbar small{color:var(--mute);font-size:13px}
+@media(max-width:900px){
+.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.plans{grid-template-columns:minmax(0,1fr);max-width:560px}}
+@media(max-width:820px){
+.hero .hg,.feature,.path,.grid3{grid-template-columns:minmax(0,1fr)}
+.vid{position:static}
+.founder{grid-template-columns:minmax(0,1fr)}
+.face{width:180px;height:225px}}
+@media(max-width:700px){
+.sbar{display:flex}
+footer{padding-bottom:96px}}
+@media(max-width:480px){
+.shelf>.card{width:84vw;padding:24px}
+.grid4{grid-template-columns:minmax(0,1fr)}
+.steps details p{padding-left:0}}
+/* Keep the homepage roadmap readable in either OS color scheme. */
+.join .ms-roadmap-panel .ms-rm-heading h3,
+.join .ms-roadmap .ms-rm-marker.is-next,
+.join .ms-roadmap .ms-rm-marker.is-reached,
+.join .ms-roadmap .ms-rm-row.is-next .ms-rm-row-title,
+.join .ms-roadmap .ms-rm-row-status,
+.join .ms-roadmap .ms-rm-kicker,
+.join .ms-roadmap .ms-rm-course-details>summary{color:var(--teal)}
+.join .ms-roadmap-panel .ms-rm-heading .road-total,
+.join .ms-roadmap,
+.join .ms-roadmap .ms-rm-details>summary,
+.join .ms-roadmap .ms-rm-course-details>summary,
+.join .ms-roadmap .ms-rm-row>summary,
+.join .ms-roadmap .ms-rm-row-count,
+.join .ms-roadmap .ms-rm-full-title{color:var(--ink)}
+.join .ms-roadmap .ms-rm-remaining,
+.join .ms-roadmap .ms-rm-next-sub,
+.join .ms-roadmap .ms-rm-marker:not(.is-next):not(.is-reached),
+.join .ms-roadmap .ms-rm-row-desc,
+.join .ms-roadmap .ms-rm-row-title,
+.join .ms-roadmap .ms-rm-row>summary::after,
+.join .ms-roadmap .ms-rm-full-date,
+.join .ms-roadmap .ms-rm-full-note{color:var(--mute)}
+.join .ms-roadmap .ms-rm-track{background:var(--line)}
+.join .ms-roadmap .ms-rm-fill{background:var(--teal-btn)}
+.join .ms-roadmap .ms-rm-next{background:var(--tint);border-color:var(--line)}
+.join .ms-roadmap .ms-rm-next-title{color:var(--ink)}
+.join .ms-roadmap .ms-rm-details,.join .ms-roadmap .ms-rm-row,.join .ms-roadmap .ms-rm-course-details,.join .ms-roadmap .ms-rm-full{border-color:var(--line)}
+.join .ms-roadmap .ms-rm-disclosure-icon,.join .ms-roadmap .ms-rm-row.is-next .ms-rm-row-dot,.join .ms-roadmap .ms-rm-row.is-reached .ms-rm-row-dot,.join .ms-roadmap .ms-rm-marker.is-reached .ms-rm-dot{background:var(--teal-btn);color:var(--on-btn)}
+.join .ms-roadmap .ms-rm-marker.is-next .ms-rm-dot{background:var(--card);border-color:var(--teal);box-shadow:0 0 0 5px var(--tint)}
+.join .ms-roadmap .ms-rm-marker:focus-visible{outline-color:var(--teal)}
+#demo .wbar{align-items:center}
+#demo-replay{margin-left:auto;min-height:32px;border:1px solid var(--line);background:var(--card);color:var(--teal);border-radius:999px;font:600 12px/1.2 Inter,system-ui,sans-serif;padding:7px 11px;cursor:pointer}
+#demo-replay:focus-visible{outline:2px solid var(--teal-btn);outline-offset:2px}
+#demo-replay[hidden]{display:none}
+@media(max-width:480px){#demo .chat{padding:14px;gap:12px}}
+/* waitlist dialog */
+dialog.join{width:min(520px,calc(100vw - 32px));max-height:calc(100svh - 32px);padding:0;border:0;border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.25);overflow:auto}
+dialog.join::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(4px)}
+.jbox{position:relative;padding:clamp(24px,4vw,36px)}
+.jx{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--bg);color:var(--ink);font:400 24px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.jbox h2{font-size:clamp(24px,3vw,30px);margin:8px 44px 10px 0}
+.jsub{color:var(--mute);font-size:16px}
+#jform{display:grid;gap:6px;margin-top:20px}
+#jform label{font-size:14px;font-weight:600;margin-top:8px}
+#jform label span{font-weight:400;color:var(--mute)}
+.join input:not([type=checkbox]),.join select{width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:16px Inter,system-ui,sans-serif}
+.join input:focus,.join select:focus{outline:2px solid var(--teal-btn);outline-offset:1px;border-color:transparent}
+.wa{display:flex;align-items:stretch}
+.wa span{display:grid;place-items:center;padding:0 12px;border:1px solid var(--line);border-right:0;border-radius:12px 0 0 12px;color:var(--mute);font-size:16px}
+.wa input{border-radius:0 12px 12px 0!important}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#jform .cb{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;line-height:1.45;margin-top:14px;cursor:pointer}
+.cb input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--teal-btn)}
+.jerr{color:var(--down);font-size:14px;min-height:20px;margin-top:4px}
+#jform .pill,#jdet .pill{border:0;cursor:pointer;font-family:inherit;width:100%;margin-top:4px}
+.pill[disabled]{opacity:.6;cursor:wait}
+.jfine{font-size:13px;color:var(--mute);text-align:center;margin-top:6px}
+.jbig{font-size:clamp(48px,8vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--teal);margin-top:12px}
+.jstep{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.jstep h3{font-size:18px;margin-bottom:6px}
+.jstep p{color:var(--mute);font-size:15px}
+.inv{display:flex;gap:8px;margin-top:12px}
+.inv input{flex:1;font-size:14px!important}
+.inv .pill{border:0;cursor:pointer;font-family:inherit;padding:0 18px}
+.tg{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:600}
+.jq summary{cursor:pointer;font-weight:600;color:var(--teal);font-size:15px;list-style:none;min-height:44px;display:flex;align-items:center}
+.jq summary::-webkit-details-marker{display:none}
+#jdet{display:grid;gap:6px}
+#jdet label{font-size:14px;font-weight:600;margin-top:8px}
+.jok{color:var(--up);font-size:14px;font-weight:600;margin-top:8px}
+.jdemo{font-size:12px;color:var(--mute);margin-top:14px}
+@media(max-width:480px){dialog.join{width:100vw;max-width:100vw;max-height:92svh;margin:auto 0 0;border-radius:22px 22px 0 0}.jbox{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}}
+.wa-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:21;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px 0 14px;border-radius:999px;background:#1fa855;color:#fff;font:600 15px/1 Inter,-apple-system,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.18);transition:bottom .3s,transform .2s}
+.wa-fab:hover{text-decoration:none;transform:translateY(-2px)}
+.wa-fab:focus-visible{outline:3px solid #1fa855;outline-offset:3px}
+.wa-fab svg{width:26px;height:26px;flex:none}
+@media(max-width:700px){.wa-fab{padding:0;width:56px;min-height:56px;justify-content:center}.wa-fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.sbar.show~.wa-fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+@media print{.wa-fab{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}html{scroll-behavior:auto}}
+</style>
+<style>.video-share [data-share-video],.video-share [data-copy-caption]{display:block;width:100%;margin:10px 0}.video-share [hidden]{display:none!important}.video-share [data-share-hint]{font-size:.85rem}</style><link rel="stylesheet" href="/invite/roadmap.css?v=1"><script src="/invite/share.js"></script><script src="/invite/roadmap.js?v=1"></script></head>
+<body>
+
+
+<div class="gut"><header class="top">
+  <a class="logo" href="/"><img src="/bagoose-logo.png" alt="BAGOOSE logo">Mudah Saham</a>
+  <div class="right"><div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-l="ms" aria-pressed="false">BM</button><button type="button" data-l="en" aria-pressed="true">EN</button></div><a href="#sign-in" id="sign-in">Sign in</a></div>
+</header></div>
+
+<section class="hero gut"><div class="wrap hg">
+  <h1>Mudah Saham.</h1>
+  <div>
+    <p class="tagl"><b>Systematic investing</b> made easy with BAGOOSE.</p>
+    <p class="lede">Learn the method free. Research every idea with BAGOOSE. Invest with a plan you understand.</p>
+    <div class="act"><a class="pill" href="#join">Join the free Foundation waitlist</a><a class="more" href="#bagoose">See BAGOOSE in action</a></div>
+    <p class="trust">Free to start · No credit card · Education, not signals</p>
+  </div>
+</div>
+<div class="wrap"><nav class="jump" aria-label="Explore">
+  <a href="#bagoose"><i><img src="/bagoose-logo.png" alt="" style="width:34px"></i>BAGOOSE</a>
+  <a href="#path"><i><svg viewBox="0 0 30 30" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 25h6v-6h6v-6h6V7h6"/></svg></i>Your path</a>
+  <a href="#method"><i><svg viewBox="0 0 30 30" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linejoin="round"><path d="M4 11L15 4l11 7z"/><path d="M7 12v11M15 12v11M23 12v11M3 26h24"/></svg></i>3M Pillars</a>
+  <a href="#pricing"><i><svg viewBox="0 0 30 30" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linejoin="round"><path d="M4 15V5h10l12 12-10 10z"/><circle cx="9.5" cy="10.5" r="1.8"/></svg></i>Pricing</a>
+  <a href="#community"><i><svg viewBox="0 0 30 30" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><circle cx="10" cy="10" r="4.5"/><circle cx="21" cy="11" r="3.5"/><path d="M2 26c1-5 4-8 8-8s7 3 8 8M19 18c4 0 8 2 9 7"/></svg></i>Community</a>
+  <a href="#faq"><i><svg viewBox="0 0 30 30" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><circle cx="15" cy="15" r="11"/><path d="M11.5 12a3.5 3.5 0 117 0c0 2.5-3.5 3-3.5 5.5"/><circle cx="15" cy="21.5" r=".6" fill="var(--teal)"/></svg></i>FAQ</a>
+</nav></div></section>
+
+<section class="gut" id="path"><div class="wrap">
+  <h2 class="head">Your path. <span>From first lesson to first stock, in six steps.</span></h2>
+  <div class="path">
+    <div>
+      <div class="card steps">
+        <details><summary class="tog"><span class="sn">1</span><b>Join Mudah Saham</b><em>Free</em><small>Start the Foundation and meet the community.</small></summary>
+          <p>Create your free account and begin the self-paced Foundation, alongside people on the same path.<br><a class="more" href="#pricing">See what is free</a></p></details>
+        <details><summary class="tog"><span class="sn">2</span><b>Meet BAGOOSE</b><em>AI research</em><small>Your research assistant for every idea.</small></summary>
+          <p>See how BAGOOSE turns a question into a thesis, a risk level and a plan.<br><a class="more" href="#bagoose">See BAGOOSE</a></p></details>
+        <details><summary class="tog"><span class="sn">3</span><b>Learn the 3M</b><em>Free</em><small>Mindset, Management and Method.</small></summary>
+          <p>Build the habits that keep investors steady: think in probabilities, size every position, follow a routine.<br><a class="more" href="#method">Explore the 3M</a></p></details>
+        <details><summary class="tog"><span class="sn">4</span><b>Design a paper portfolio</b><em>Free</em><small>Practise with no money at risk.</small></summary>
+          <p>Build a portfolio on paper, test your plan and review the results before any real money is involved.</p></details>
+        <details><summary class="tog"><span class="sn">5</span><b>Open a real account</b><em>Your money</em><small>Start small: around $2,000 and one stock.</small></summary>
+          <p>When you are ready, open a brokerage account and buy your first stock with a thesis, a risk level and an exit plan.</p></details>
+        <details><summary class="tog"><span class="sn">6</span><b>Keep the loop going</b><em>Ongoing</em><small>Review, adjust, repeat.</small></summary>
+          <p>BAGOOSE watches your theses and alerts you when something changes. Your Circle helps you review honestly.<br><a class="more" href="#community">Meet the community</a></p></details>
+      </div>
+      <p class="note">The Foundation is free and covers investing. BAGOOSE Starter adds trading and the community.</p>
+    </div>
+    <div class="vid">
+      <div class="phone vframe" id="journey" aria-label="Journey video">
+        <div class="bars"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+        <div class="pbrand"><img src="/bagoose-logo.png" alt="">Mudah Saham <span>× BAGOOSE</span></div>
+        <p class="ptitle">Your path in 75 seconds</p>
+        <p class="big" id="pbig">Join Mudah Saham</p>
+        <ol id="psteps"><li>Join Mudah Saham</li><li>Meet BAGOOSE</li><li>Learn the 3M</li><li>Paper portfolio</li><li>Real account</li><li>Keep the loop</li></ol>
+      </div>
+      <p class="vcap" id="journeycap">Your path, step by step.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="gut" id="bagoose"><div class="wrap">
+  <h2 class="head">BAGOOSE. <span>Research that ends in a plan, not a tip.</span></h2>
+  <div class="card feature">
+    <div>
+      <p class="tag">AI RESEARCH ASSISTANT</p>
+      <h3 style="margin-top:8px">Ask. Understand. Decide calmly.</h3>
+      <p>Ask about any stock. BAGOOSE searches financial-market sources only and answers with a thesis you can follow, test and act on.</p>
+      <div class="act"><a class="pill" href="#pricing">Try BAGOOSE · $98/month</a><a class="more" href="#answers">See what every answer includes</a></div>
+    </div>
+    <div>
+      <div class="win vframe" id="demo" aria-label="Sample BAGOOSE answer">
+        <div class="wbar"><i></i><i></i><i></i><button id="demo-replay" type="button" hidden>Replay demo</button></div>
+        <div class="chat">
+          <div class="ask" id="dAsk">Break down NVDA key levels and main risks</div>
+          <div class="ans"><img src="/bagoose-logo.png" alt=""><div class="ansb"><p id="dSrc">NVDA is up this month as data-centre orders keep arriving.<span class="cite">1</span> The price sits between support near 175 and resistance near 190.<span class="cite">2</span> Main risks: a weaker earnings outlook or new limits on chip exports.<span class="cite">3</span></p><p id="dOut" aria-hidden="true"></p><span class="dots" id="dDots" aria-hidden="true"><i></i><i></i><i></i></span></div></div>
+          <div class="chart">
+            <div class="hd"><div><b>NVIDIA · levels to watch</b><small>Daily</small></div><div class="px"><span id="pxv">186.40</span><small id="pxc">+1.2%</small></div></div>
+            <div class="fig" id="fig"></div>
+          </div>
+          <div class="chips" id="dChips"><span>Go deeper on this</span><span id="dFollow">Follow this thesis</span></div>
+          <div class="din" aria-hidden="true"><span class="ph" id="dPh">Ask BAGOOSE about any stock</span><span id="dTx"></span><b class="caret" id="dCaret"></b><i class="send"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
+        </div>
+        <div class="toast" id="dToast" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Alerts set at 175 and 190</span></div>
+        <svg class="cur" id="dCur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8.5-6.2 1.3L9.5 19z" fill="#1d1d1f" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </div>
+      <p class="sample">Sample view. Values for illustration only.</p>
+    </div>
+  </div>
+
+  <h3 class="h3row" id="answers">Every answer includes. <span>Four things you can act on.</span></h3>
+  <div class="grid4">
+    <div class="card tile"><svg viewBox="0 0 32 32" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linejoin="round"><path d="M7 4h13l6 6v18H7z"/><path d="M12 15h9M12 20h9M12 25h5"/></svg><h3>A thesis</h3><p>Why the idea could work, and whether it is still intact.</p></div>
+    <div class="card tile"><svg viewBox="0 0 32 32" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><path d="M3 22h26" stroke-dasharray="3 3"/><path d="M4 8l7 6 5-3 12 12"/></svg><h3>An invalidation level</h3><p>The price that tells you the idea is wrong.</p></div>
+    <div class="card tile"><svg viewBox="0 0 32 32" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="5"/><path d="M16 2v6M16 24v6M2 16h6M24 16h6"/></svg><h3>An entry indicator</h3><p>Timing help for your entry, shown on the chart.</p></div>
+    <div class="card tile"><svg viewBox="0 0 32 32" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 28V4M6 5h18l-4 5 4 5H6"/></svg><h3>An exit target</h3><p>The options oracle estimates where to take profit.</p></div>
+  </div>
+  <div class="card qa">
+    <details><summary class="tog">Is BAGOOSE a buy or sell signal?</summary><p>No. BAGOOSE gives research and context. Every decision, and its reward, stays yours.</p></details>
+    <details><summary class="tog">How is it different from ChatGPT?</summary><p>General chatbots search the whole web, including blogs and forums. BAGOOSE searches only financial-market sources, so answers stay focused and easy to check.</p></details>
+  </div>
+</div></section>
+
+<section class="gut" id="method"><div class="wrap">
+  <h2 class="head">The 3M Pillars. <span>Steady in any market.</span></h2>
+  <div class="grid3">
+    <article class="card mcard"><div class="gm">M</div><p class="tag">MINDSET</p><h3>Calm in every decision.</h3><p>Think in probabilities. Accept risk before you enter, and let the system decide.</p>
+      <details><summary class="tog">How we teach it</summary><p>Inspired by <i class="bk">Trading in the Zone</i>, we practise accepting risk upfront, letting go of needing to be right, and judging results across many decisions, not one.</p></details></article>
+    <article class="card mcard"><div class="gm">M</div><p class="tag">MANAGEMENT</p><h3>Sleep well while your money works.</h3><p>Know your risk before you enter. Capital protected, portfolio balanced.</p>
+      <details><summary class="tog">How we teach it</summary><p>Every position is sized by rule, every trade has a risk limit, and no single idea can do lasting harm.</p></details></article>
+    <article class="card mcard"><div class="gm">M</div><p class="tag">METHOD</p><h3>Results you can repeat.</h3><p>A simple routine that fits a busy life.</p>
+      <details><summary class="tog">How we teach it</summary><p>Thesis, evidence, entry and exit plan, then an honest review. You practise it on paper first, then with real money.</p></details></article>
+  </div>
+  <p class="band">With a system, you never have to decide alone or in a panic.</p>
+</div></section>
+
+<section class="gut" id="pricing"><div class="wrap">
+  <h2 class="head">Pricing. <span>Start free. Go further when you are ready.</span></h2>
+  <div class="plans">
+    <div class="card plan">
+      <p class="tag">FOUNDATION</p>
+      <div class="price"><b>Free</b></div>
+      <p>Learn to invest with the 3M Pillars.</p>
+      <ul><li>Self-paced investing lessons</li><li>Paper portfolio practice</li><li>Your step-by-step path</li></ul>
+      <a class="pill" href="#join">Join the waitlist</a>
+    </div>
+    <div class="card plan main">
+      <p class="tag">BAGOOSE STARTER</p>
+      <div class="price"><b>$98</b><small>/month</small></div>
+      <p>Research every idea, learn to trade and join the community.</p>
+      <ul><li>AI research assistant</li><li>Theses, levels and alerts</li><li>Starter trading course included</li><li>Community access: Circles and Market Desk</li></ul>
+      <p class="fit">For a portfolio above $5,000, or to start one.</p>
+      <a class="pill" href="#try-bagoose" id="try-bagoose">Try BAGOOSE</a>
+    </div>
+    <div class="card plan">
+      <p class="tag">ADVANCED COURSES · OPTIONAL</p>
+      <div class="price"><b>From $1,000</b><small>one-time</small></div>
+      <p>Do it your way, do it better.</p>
+      <details class="levels"><summary class="tog">See both levels</summary>
+        <div class="lvl"><b>Intermediate</b><span>$1,000</span><small>Portfolio above $10,000. Read the market and judge any strategy by its numbers.</small></div>
+        <div class="lvl"><b>Advanced</b><span>$2,000</span><small>Portfolio above $20,000. Shape risk and reward with options strategies.</small></div>
+      </details>
+      <a class="more" href="/courses.html">See the full curriculum</a>
+    </div>
+  </div>
+  <p class="note">The Foundation covers investing. BAGOOSE Starter adds the Starter trading course and the community. Intermediate and Advanced are optional, one-time courses.</p>
+</div></section>
+
+<section class="gut" id="community"><div class="wrap">
+  <h2 class="head">Community. <span>You will never invest alone again.</span></h2>
+  <p class="sub">Included with your BAGOOSE subscription.</p>
+  <div class="shelfbox">
+    <div class="shelf" tabindex="0" aria-label="Community programmes">
+      <article class="card"><p class="tag">SMALL GROUP</p><h3>Circles.</h3><p>Friendship and accountability in a group of up to 8.</p></article>
+      <article class="card"><p class="tag">WEEKLY</p><h3>Market Desk.</h3><p>Walk into every week knowing what matters.</p></article>
+      <article class="card"><p class="tag">ONE-TO-ONE</p><h3>Mentorship.</h3><p>A plan shaped around your goals and your life.</p><a class="more end" href="#mentor" id="mentor">By application</a></article>
+      <article class="card quote"><p>Come for the clarity. Stay for the people.</p></article>
+    </div>
+    <div class="nav"><button type="button" aria-label="Previous">&#8249;</button><button type="button" aria-label="Next">&#8250;</button></div>
+  </div>
+</div></section>
+
+<section class="gut" id="promise"><div class="wrap">
+  <h2 class="head">Our promise. <span>Your trust matters more than any sale.</span></h2>
+  <div class="shelfbox">
+    <div class="shelf" tabindex="0" aria-label="Our promise">
+      <article class="card"><p class="tag">01</p><h3>Honest guidance.</h3><p>Guidance that serves you, with no hidden agenda.</p></article>
+      <article class="card"><p class="tag">02</p><h3>Reasons you can see.</h3><p>Every idea comes with its evidence, so you decide with full understanding.</p></article>
+      <article class="card"><p class="tag">03</p><h3>A system, not shortcuts.</h3><p>Progress that lasts, not quick wins that fade.</p></article>
+      <article class="card"><p class="tag">04</p><h3>No hype, ever.</h3><p>Real growth, at a pace that fits your life.</p></article>
+      <article class="card quote"><p>Our goal is your independence: the confidence to invest well, on your own terms.</p></article>
+    </div>
+    <div class="nav"><button type="button" aria-label="Previous">&#8249;</button><button type="button" aria-label="Next">&#8250;</button></div>
+  </div>
+</div></section>
+
+<section class="gut" id="founder"><div class="wrap">
+  <h2 class="head">Behind Mudah Saham. <span>Guided by someone who has walked the path.</span></h2>
+  <div class="card founder">
+    <img class="face founder-photo" src="/rizwan-founder.jpg" alt="Rizwan Ramalan" width="880" height="1100" loading="lazy" decoding="async">
+    <div>
+      <p style="font-size:18px">Rizwan Ramalan has spent 16 years in markets and technology. He built Mudah Saham to help you learn from that experience and invest with a clear, repeatable system.</p>
+      <p class="fq">“I want every member to invest with the calm I wished I had when I started.”</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="gut" id="faq"><div class="wrap">
+  <h2 class="head">FAQ. <span>Answered simply.</span></h2>
+  <div class="card faq">
+    <details><summary class="tog">Who is Mudah Saham for?</summary><p>Anyone who wants to grow their wealth calmly, with a clear plan, even on a busy schedule.</p></details>
+    <details><summary class="tog">What does it cost?</summary><p>The Foundation is free. BAGOOSE Starter is $98 a month and includes the Starter trading course and community access. Intermediate ($1,000) and Advanced ($2,000) are optional, one-time courses.</p></details>
+    <details><summary class="tog">How much do I need to start investing?</summary><p>Nothing to learn and practise: the Foundation and paper portfolio are free. When you are ready for real money, our path suggests starting small, around $2,000, with one stock.</p></details>
+    <details><summary class="tog">Does BAGOOSE tell me which stocks to buy?</summary><p>No. You get clarity and context; the decision, and its reward, remain yours.</p></details>
+    <details><summary class="tog">Do I need a trading course?</summary><p>No. The Foundation covers investing, and BAGOOSE Starter already includes the Starter trading course. Intermediate and Advanced are for members with larger portfolios who want to go further. <a class="more" href="/courses.html">See the full curriculum</a></p></details>
+    <details><summary class="tog">I'm just starting out. Can I join?</summary><p>Yes. You will feel confident from your first lesson, and you can start free.</p></details>
+  </div>
+</div></section>
+
+<section class="gut" style="padding-block:clamp(56px,7vw,96px)"><div class="wrap">
+  <p class="head" style="margin-bottom:16px">Imagine investing without the worry.</p>
+  <div class="big3"><span>Invest calmly.</span><span>Grow steadily.</span><span>Live fully.</span></div>
+  <div class="quick"><a class="pill" href="#join">Join the free Foundation waitlist</a><a href="#bagoose">Try BAGOOSE</a><a href="#pricing">See pricing</a><a href="#sign-in">Sign in</a><a href="#contact">Contact Us</a></div>
+</div></section>
+
+<footer class="gut"><div class="wrap">
+  <p>Mudah Saham provides education and general market research. Nothing on this site is personal investment advice, a recommendation or a signal service. Investing carries risk and you may lose money. Past performance does not guarantee future results.</p>
+  <nav class="fl" aria-label="Footer links"><a href="#about">About Us</a><a href="mailto:aype.rizwan@gmail.com" id="contact">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="#terms">Terms of Service</a><a href="#risk">Risk Disclosure</a><a href="#youtube">YouTube</a><a href="#instagram">Instagram</a><a href="#tiktok">TikTok</a><a href="https://t.me/aipasarglobal" target="_blank" rel="noopener">Telegram</a></nav>
+  <p>© 2026 Mudah Saham · Cosmic Empire (JR0184936-T). All rights reserved.</p>
+</div></footer>
+
+<div class="sbar" id="sbar"><small>Free · No credit card</small><a class="pill" href="#join">Join the waitlist</a></div>
+<a class="wa-fab" href="https://www.wasap.my/60176668758/mudahsaham" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5A12.5 12.5 0 0 0 5.2 22.3L3.5 28.5l6.4-1.7A12.5 12.5 0 1 0 16 3.5z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.6 9.8c.4 0 .8 0 1 .6l1.2 2.8c.1.3 0 .6-.2.9l-.9 1c-.2.2-.2.5 0 .8a9.6 9.6 0 0 0 4.6 4c.3.1.6.1.8-.1l1.1-1.3c.3-.3.6-.3.9-.2l2.7 1.3c.4.2.5.5.4.9-.2 1.3-1.6 2.6-3 2.6-4.4 0-9.6-4.9-9.6-9.2 0-1.6 1.1-3.1 1.9-3.1z" fill="#fff"/></svg><span>WhatsApp for help</span></a>
+
+<dialog class="join" id="join" aria-labelledby="jt">
+<div class="jbox">
+  <button class="jx" type="button" id="jclose" aria-label="Close">&times;</button>
+  <div id="jstart">
+    <p class="tag">FREE FOUNDATION</p>
+    <h2 id="jt">Save your seat in the free Foundation.</h2>
+    <p class="jsub">The first class opens soon. Join the waitlist and we will send you the class link and start date as soon as they are set.</p>
+    <div class="jstep ms-roadmap-panel" id="road-start"><div class="ms-rm-heading"><h3>Road to 500 Members</h3><p class="road-total" aria-live="polite"></p></div><progress class="ms-roadmap-legacy" max="500" value="0" aria-label="Road to 500 Members" style="width:100%;height:12px;accent-color:#0e5f59" hidden></progress><p class="road-left ms-roadmap-legacy" style="margin:.5rem 0 0"></p><div class="ms-roadmap" data-ms-roadmap></div></div>
+    <form id="jform" novalidate>
+      <label for="j-name">Name</label>
+      <input id="j-name" name="name" autocomplete="name" maxlength="80" required>
+      <label for="j-email">Email</label>
+      <input id="j-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required>
+      <label for="j-wa">WhatsApp <span>(optional)</span></label>
+      <div class="wa"><span>+60</span><input id="j-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="14"></div>
+      <div class="hp" aria-hidden="true"><label for="j-web">Website</label><input id="j-web" name="website" tabindex="-1" autocomplete="off"></div>
+      <label class="cb" for="j-consent"><input type="checkbox" id="j-consent" name="consent" value="yes"><span>I agree to receive the class link and updates from Mudah Saham by email and WhatsApp, as set out in the <a href="/privacy.html" target="_blank" rel="noopener">privacy notice</a>.</span></label>
+      <p class="jerr" id="jerr" role="alert"></p>
+      <button class="pill" type="submit" id="jsend">Join the waitlist</button>
+      <p class="jfine">Free · No credit card · Leave the list any time</p>
+    </form>
+  </div>
+  <div id="jdone" hidden>
+    <p class="tag">YOU ARE ON THE LIST</p>
+    <p class="jbig" id="jnum">#1</p>
+    <h2 id="jnew">Your seat is saved.</h2>
+    <h2 id="jdup" hidden>You were already on the list.</h2>
+    <p class="jsub">We will email you the class link and start date. Look for your welcome email in Spam or Promotions if it isn’t in your inbox. If it’s in Spam, mark it as not spam.</p>
+    <div class="jstep">
+      <h3>Invite a friend (optional)</h3>
+      <p>Share your personal invitation. Friends who join through it are credited to you. Your free seat does not depend on sharing.</p>
+      <div class="inv"><input id="jlink" readonly aria-label="Your invite link"><button class="pill" type="button" id="jcopy"><span id="jc1">Copy</span><span id="jc2" hidden>Copied</span></button></div>
+      <div class="video-share" id="homevideo-share"><button class="pill" type="button" data-share-video hidden>Share video + personal link</button><button class="pill" type="button" data-copy-caption>Copy WhatsApp message</button><a class="tg" href="/invite-500.mp4" download="Mudah-Saham-Invitation.mp4" data-download-video>Download invitation video</a><p data-share-hint></p><p data-caption-status aria-live="polite"></p><textarea readonly hidden data-caption-manual aria-label="WhatsApp message" style="width:100%;font:inherit" rows="4"></textarea><a class="tg" id="jsharewa" data-share-text target="_blank" rel="noopener">Share link only on WhatsApp</a></div>
+    </div>
+    <div class="jstep ms-roadmap-panel" id="road500"><div class="ms-rm-heading"><h3>Road to 500 Members</h3><p class="road-total" aria-live="polite"></p></div><progress class="ms-roadmap-legacy" max="500" value="0" aria-label="Road to 500 Members" style="width:100%;height:12px;accent-color:#0e5f59" hidden></progress><p class="road-left ms-roadmap-legacy" style="margin:.5rem 0 0"></p><div class="ms-roadmap" data-ms-roadmap></div></div>
+    <details class="jstep jq">
+      <summary>Help us prepare your class: 3 quick questions</summary>
+      <form id="jdet">
+        <label for="j-port">Your portfolio today</label>
+        <select id="j-port" name="portfolio"><option value="">Choose one</option><option value="none">Not investing yet</option><option value="under-5k">Under $5,000</option><option value="5k-20k">$5,000 to $20,000</option><option value="over-20k">Above $20,000</option></select>
+        <label for="j-exp">Your experience</label>
+        <select id="j-exp" name="experience"><option value="">Choose one</option><option value="new">New to investing</option><option value="some">Some experience</option><option value="experienced">Experienced</option></select>
+        <label for="j-heard">How you heard about us</label>
+        <select id="j-heard" name="heard"><option value="">Choose one</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="youtube">YouTube</option><option value="telegram">Telegram</option><option value="friend">A friend</option><option value="other">Somewhere else</option></select>
+        <button class="pill" type="submit" id="jdsend">Send answers</button>
+        <p class="jok" id="jok" hidden>Thank you. Your answers are saved.</p>
+        <p class="jerr" id="jderr" role="alert" hidden></p>
+      </form>
+    </details>
+    <p class="jdemo" id="jdemo" hidden>Preview only: nothing was saved.</p>
+  </div>
+</div>
+</dialog>
+
+<script>
+{
+  let LANG = 'en';
+
+  /* videos: put a file path (videos/journey.mp4) or a YouTube link here and a play button appears */
+  const VIDEOS = { journey: '', demo: '' };
+
+  /* shelves: prev/next buttons and arrow keys */
+  document.querySelectorAll('.shelfbox').forEach(box => {
+    const shelf = box.querySelector('.shelf');
+    const [prev, next] = box.querySelectorAll('.nav button');
+    const by = dir => { const c = shelf.querySelector('.card'); shelf.scrollBy({left: dir * (c.offsetWidth + 20), behavior: 'smooth'}); };
+    const sync = () => { prev.disabled = shelf.scrollLeft < 8; next.disabled = shelf.scrollLeft + shelf.clientWidth >= shelf.scrollWidth - 8; };
+    prev.addEventListener('click', () => by(-1));
+    next.addEventListener('click', () => by(1));
+    shelf.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); by(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); by(-1); } });
+    shelf.addEventListener('scroll', sync, {passive: true});
+    const ros = new ResizeObserver(sync); ros.observe(shelf);
+  });
+
+  /* journey preview: steps light up in turn, like the video's chapters */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pli = [...document.querySelectorAll('#psteps li')];
+  const pbars = [...document.querySelectorAll('#journey .bars b')];
+  const pbig = document.getElementById('pbig');
+  let pstep = 0, ptimer = null;
+  const showStep = k => {
+    pstep = k;
+    pli.forEach((li, j) => li.classList.toggle('on', j === k));
+    pbars.forEach((b, j) => { b.style.transition = 'none'; b.style.transform = `scaleX(${j < k ? 1 : 0})`; });
+    const cur = pbars[k];
+    if (cur) { void cur.offsetWidth; cur.style.transition = reduce ? 'none' : 'transform 2.4s linear'; cur.style.transform = 'scaleX(1)'; }
+    pbig.textContent = pli[k].textContent;
+  };
+  showStep(0);
+  if (!reduce) ptimer = setInterval(() => showStep((pstep + 1) % pli.length), 2500);
+
+  /* video slots */
+  const ytId = u => { const m = String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); return m ? m[1] : ''; };
+  const mountVideo = (slot, src) => {
+    if (ptimer && slot.id === 'journey') { clearInterval(ptimer); ptimer = null; }
+    const id = ytId(src);
+    const el = document.createElement(id ? 'iframe' : 'video');
+    if (id) { el.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`; el.allow = 'autoplay; encrypted-media; picture-in-picture'; el.allowFullscreen = true; el.title = slot.getAttribute('aria-label') || 'Video'; }
+    else { el.src = src; el.controls = true; el.autoplay = true; el.playsInline = true; }
+    slot.appendChild(el);
+    slot.querySelector('.play')?.remove();
+  };
+  Object.entries(VIDEOS).forEach(([key, src]) => {
+    const slot = document.getElementById(key);
+    if (!src || !slot) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'play'; b.setAttribute('aria-label', 'Play video');
+    b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#0e6b63"/></svg>';
+    b.addEventListener('click', () => mountVideo(slot, src));
+    slot.appendChild(b);
+    if (key === 'journey') { const cap = document.getElementById('journeycap'); cap.textContent = 'Watch the 75-second journey'; }
+  });
+
+  /* sticky start bar on phones: shows after the hero, hides at pricing and the end */
+  const sbar = document.getElementById('sbar');
+  const vis = new Map();
+  const watch = [document.querySelector('.hero'), document.getElementById('pricing'), document.querySelector('footer')];
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => vis.set(e.target, e.isIntersecting));
+    sbar.classList.toggle('show', !watch.some(t => vis.get(t)));
+  });
+  watch.forEach(t => io.observe(t));
+
+  /* candlestick chart */
+  const fig = document.getElementById('fig');
+  const closes=[176.8,177.9,177.2,179.4,181.0,180.2,182.6,184.1,183.0,185.2,186.9,185.4,187.6,188.9,187.1,185.8,184.6,186.2,187.8,186.5,185.0,184.2,186.4];
+  const wig=[.6,.9,.5,1.1,.7,.8,1.0,.6,.9,.7,1.2,.6,.8,1.1,.9,.7,1.0,.6,.8,.9,.7,.5,.66];
+  const bars = closes.map((c,i)=>{const o=i?closes[i-1]+(i%3?-.2:.3):176.2;return {o,c,h:Math.min(Math.max(o,c)+wig[i],190.4),l:Math.min(o,c)-wig[(i+5)%wig.length]};});
+  const lo=171, hi=193;
+  const DP = {c: 1, r: 1, s: 1};
+  const draw = () => {
+    const W = fig.clientWidth, H = fig.clientHeight, padR = 98, padT = 14, padB = 14;
+    if (!W || !H) return;
+    const y = v => padT + (hi - v) / (hi - lo) * (H - padT - padB);
+    const n = bars.length;
+    const step = (W - padR - 12) / n, bw = Math.max(3, step*0.56);
+    const lvl = (v,col,t,k) => k <= 0 ? '' : `<line x1="0" x2="${(W-padR)*k}" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-dasharray="4 4" stroke-width="1.5"/><text x="${W-padR+8}" y="${y(v)+4}" font-size="12" font-weight="600" fill="${col}" opacity="${Math.max(0,(k-.6)/.4)}">${t}</text>`;
+    const shown = DP.c * n;
+    const candles = bars.map((b,i)=>{
+      const g = Math.max(0, Math.min(1, shown - i));
+      if (g <= 0) return '';
+      const x = 12 + i*step + step/2, col = b.c>=b.o ? 'var(--up)' : 'var(--down)';
+      const top = y(Math.max(b.o,b.c)), bh = Math.max(1.5, Math.abs(y(b.o)-y(b.c)));
+      return `<g opacity="${g}"><line x1="${x}" x2="${x}" y1="${y(b.h)}" y2="${y(b.l)}" stroke="${col}" stroke-width="1.5"/><rect x="${x-bw/2}" y="${top}" width="${bw}" height="${bh}" rx="1.5" fill="${col}"/></g>`;
+    }).join('');
+    const ms = LANG === 'ms';
+    fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${ms ? 'Carta harian dengan sokongan 175 dan rintangan 190' : 'Daily chart with support at 175 and resistance at 190'}">${lvl(190,'var(--down)',(ms ? 'Rintangan' : 'Resistance') + ' 190',DP.r)}${lvl(175,'var(--up)',(ms ? 'Sokongan' : 'Support') + ' 175',DP.s)}${candles}</svg>`;
+  };
+  const ro = new ResizeObserver(draw);
+  ro.observe(fig);
+
+  /* BAGOOSE demo: one timeline, drawn frame by frame (same code records the MP4s) */
+  const demo = document.getElementById('demo');
+  const dq = id => document.getElementById(id);
+  const dAsk = dq('dAsk'), dSrc = dq('dSrc'), dOut = dq('dOut'), dDots = dq('dDots'), dTx = dq('dTx'), dPh = dq('dPh'), dCaret = dq('dCaret');
+  const dChips = dq('dChips'), dFollow = dq('dFollow'), dToast = dq('dToast'), dCur = dq('dCur'), pxv = dq('pxv'), pxc = dq('pxc');
+  const chartCard = demo.querySelector('.chart'), chat = demo.querySelector('.chat'), ansImg = demo.querySelector('.ans img');
+  const T = 21.4, STILL = 15.6;
+  const cl = v => Math.max(0, Math.min(1, v));
+  const ease = v => { v = cl(v); return v < .5 ? 2*v*v : 1 - (-2*v + 2)**2 / 2; };
+  const span = (t, a, b) => cl((t - a) / (b - a));
+  let tokens = [], srcKey = '';
+  const buildTokens = () => {
+    srcKey = LANG + dSrc.textContent;
+    dOut.textContent = ''; tokens = [];
+    dSrc.childNodes.forEach(n => {
+      if (n.nodeType === 3) {
+        n.nodeValue.split(/(\s+)/).forEach(w => {
+          if (!w) return;
+          if (/^\s+$/.test(w)) { dOut.appendChild(document.createTextNode(w)); return; }
+          const s = document.createElement('span'); s.textContent = w; dOut.appendChild(s); tokens.push(s);
+        });
+      } else { const c = n.cloneNode(true); dOut.appendChild(c); tokens.push(c); }
+    });
+  };
+  let lastChart = '';
+  const demoAt = t => {
+    if (srcKey !== LANG + dSrc.textContent) buildTokens();
+    const q = dAsk.textContent.trim();
+    /* 1.4-3.9s: the question types into the box, then sends */
+    const typed = t < 4 ? Math.round(q.length * span(t, 1.4, 3.7)) : 0;
+    dTx.textContent = q.slice(0, typed);
+    dPh.style.display = typed ? 'none' : '';
+    dCaret.style.opacity = (t > .6 && t < 4 && (typed > 0 && typed < q.length || Math.floor(t * 2.2) % 2 === 0)) ? 1 : 0;
+    const a = ease(span(t, 4, 4.35));
+    dAsk.style.opacity = a; dAsk.style.transform = `translateY(${(1 - a) * 8}px)`;
+    /* 4.4-5.3s: thinking dots */
+    const thinking = t > 4.4 && t < 5.3;
+    ansImg.style.opacity = ease(span(t, 4.4, 4.7));
+    dDots.style.opacity = thinking ? 1 : 0;
+    [...dDots.children].forEach((d, i) => { d.style.opacity = thinking ? .35 + .65 * Math.abs(Math.sin((t - 4.4) * 5 - i * .6)) : 0; });
+    /* 5.3-9.2s: the answer streams in, word by word */
+    const n = tokens.length;
+    tokens.forEach((s, i) => { s.style.opacity = cl((t - 5.3 - i * (3.6 / n)) / .25); });
+    /* 9.2s: chart card rises; candles, then the two levels draw */
+    const c = ease(span(t, 9.2, 9.7));
+    chartCard.style.opacity = c; chartCard.style.transform = `translateY(${(1 - c) * 12}px)`;
+    DP.c = span(t, 9.5, 11.8); DP.r = ease(span(t, 11.9, 12.8)); DP.s = ease(span(t, 12.8, 13.7));
+    const key = [DP.c, DP.r, DP.s].map(v => v.toFixed(3)).join() + LANG;
+    if (key !== lastChart) { lastChart = key; draw(); }
+    /* price counts up */
+    const pk = ease(span(t, 13.7, 15));
+    pxv.textContent = (182.1 + 4.3 * pk).toFixed(2);
+    pxc.textContent = '+' + (1.2 * pk).toFixed(1) + '%';
+    /* buttons, cursor, click, toast */
+    const ch = ease(span(t, 15.1, 15.6));
+    dChips.style.opacity = ch;
+    const wr = demo.getBoundingClientRect(), fr = dFollow.getBoundingClientRect();
+    const tx = fr.left - wr.left + fr.width * .55, ty = fr.top - wr.top + fr.height * .55;
+    const sx = wr.width * .92, sy = wr.height * .97;
+    const m = ease(span(t, 15.8, 16.8));
+    dCur.style.opacity = t > 15.7 && t < 19.6 ? 1 : 0;
+    const press = t > 16.9 && t < 17.1;
+    dCur.style.transform = `translate(${sx + (tx - sx) * m}px, ${sy + (ty - sy) * m}px) scale(${press ? .85 : 1})`;
+    dFollow.classList.toggle('on', t >= 17);
+    dFollow.style.transform = press ? 'scale(.95)' : '';
+    const to = span(t, 17.2, 17.5) * (1 - span(t, 19.8, 20.1));
+    dToast.style.top = (fig.getBoundingClientRect().top - wr.top + 6) + 'px';
+    dToast.style.opacity = to; dToast.style.transform = `translate(-50%, ${(to - 1) * 10}px)`;
+    /* fade out, then loop */
+    chat.style.opacity = 1 - span(t, 20.5, 21.1);
+  };
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const recMode = new URLSearchParams(location.search).get('rec');
+  window.__demoAt = t => { demo.classList.add('anim'); demoAt(t); };
+  /* Present a complete, readable sample immediately. Animation is a replay,
+     never a blank window left behind when someone scrolls on a small screen. */
+  const demoReplay = dq('demo-replay');
+  let demoRaf = 0, demoTime = STILL;
+  const renderDemo = t => { demoTime = t; window.__demoAt(t); };
+  const resetDemo = () => {
+    if (demoRaf) cancelAnimationFrame(demoRaf);
+    demoRaf = 0;
+    renderDemo(STILL);
+    if (!reduceMotion && !recMode) demoReplay.hidden = false;
+  };
+  const playDemo = () => {
+    resetDemo();
+    demoReplay.hidden = true;
+    let start = null;
+    const tick = now => {
+      if (start === null) start = now;
+      const elapsed = (now - start) / 1000;
+      if (elapsed >= 20.1) { resetDemo(); return; }
+      renderDemo(elapsed);
+      demoRaf = requestAnimationFrame(tick);
+    };
+    demoRaf = requestAnimationFrame(tick);
+  };
+  if (!recMode) {
+    resetDemo();
+    if (!reduceMotion) {
+      demoReplay.addEventListener('click', playDemo);
+      if ('IntersectionObserver' in window) {
+        const dio = new IntersectionObserver(es => {
+          if (es.some(e => !e.isIntersecting) && demoRaf) resetDemo();
+        }, {threshold:0});
+        dio.observe(demo);
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && demoRaf) resetDemo();
+      });
+    }
+  }
+  if (recMode) {
+    /* recording layout: the window alone on a plain stage, sized for social video */
+    const st = document.createElement('div');
+    st.id = 'stage';
+    const tall = recMode === '916';
+    st.innerHTML = tall
+      ? '<div class="sg-top"><div class="sg-brand"><img src="/bagoose-logo.png" alt="">Mudah Saham <span>× BAGOOSE</span></div><p class="sg-h">Ask BAGOOSE about any stock.<em>Get a plan you understand.</em></p></div><div class="sg-win"></div><p class="sg-note">Sample view. Values for illustration only.</p>'
+      : '<div class="sg-win"></div><p class="sg-note">Sample view. Values for illustration only.</p>';
+    document.body.appendChild(st);
+    st.querySelector('.sg-win').appendChild(demo);
+    const css = document.createElement('style');
+    css.textContent = `body>*:not(#stage){display:none!important}#stage{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;justify-content:center;gap:${tall ? 36 : 14}px;padding:0 24px}#stage .sg-win{width:100%}#demo{background:var(--bg)}.sg-note{font-size:11px;color:var(--mute);text-align:center}.sg-top{display:grid;gap:18px;padding:0 6px}.sg-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}.sg-brand img{width:34px}.sg-brand span{color:var(--teal);font-weight:600}.sg-h{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.1}.sg-h em{display:block;font-style:normal;color:var(--teal)}`;
+    document.head.appendChild(css);
+    window.__demoAt(0);
+  }
+
+  /* waitlist: the form posts to a Google Apps Script web app that writes to the Google Sheet */
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxSfgYg4vDpF3Vq_hpAcOV8iHLWAVq-L036AfA2UHkcAPeFfYbVzF-wm_5pvs4io3FbLw/exec';
+  const JT = {
+    en: { name: 'Please enter your name.', email: 'Please enter a valid email address.', consent: 'Please tick the box so we can send you the class link.', busy: 'Many people are joining right now. Please try again in a moment.', net: 'We could not reach the waitlist. Please check your connection and try again.', sending: 'Saving your seat…', send: 'Join the waitlist' },
+    ms: { name: 'Sila masukkan nama anda.', email: 'Sila masukkan alamat e-mel yang sah.', consent: 'Sila tandakan kotak ini supaya kami boleh menghantar pautan kelas.', busy: 'Ramai yang sedang mendaftar. Sila cuba sebentar lagi.', net: 'Kami tidak dapat menghubungi senarai menunggu. Sila semak sambungan anda dan cuba lagi.', sending: 'Menyimpan tempat anda…', send: 'Sertai senarai menunggu' }
+  };
+  const jt = k => JT[LANG][k];
+  const dlg = document.getElementById('join');
+  const jform = document.getElementById('jform'), jerr = document.getElementById('jerr'), jsend = document.getElementById('jsend');
+  let joined = null;
+
+  /* remember where the visitor came from (invite code and ad tags) for this visit */
+  const track = (() => {
+    let t = {};
+    try { t = JSON.parse(sessionStorage.getItem('ms-track') || '{}'); } catch (e) {}
+    const q = new URLSearchParams(location.search);
+    ['ref', 'utm_source', 'utm_campaign'].forEach(k => { const v = q.get(k); if (v) t[k] = v.slice(0, 80); });
+    try { sessionStorage.setItem('ms-track', JSON.stringify(t)); } catch (e) {}
+    return t;
+  })();
+
+  let roadCount = null, roadLoading = false, roadRequest = 0;
+  const roadRender = () => {
+    const malay = LANG === 'ms';
+    ['road-start', 'road500'].forEach(id => {
+      const panel = document.getElementById(id);
+      const title = panel.querySelector('h3'), total = panel.querySelector('.road-total'), left = panel.querySelector('.road-left'), bar = panel.querySelector('progress');
+      title.textContent = malay ? 'Menuju 500 Ahli' : 'Road to 500 Members';
+      bar.setAttribute('aria-label', title.textContent);
+      if(window.MSRoadmap)window.MSRoadmap(panel.querySelector('[data-ms-roadmap]'),roadCount,LANG,roadLoading);
+      if (roadCount === null) {
+        total.textContent = window.MSRoadmap ? '—' : (roadLoading ? (malay ? 'Menyemak jumlah semasa…' : 'Checking current total…') : (malay ? 'Jumlah semasa belum tersedia.' : 'Current count unavailable.'));
+        left.textContent = ''; bar.hidden = true; return;
+      }
+      const remaining = Math.max(0, 500 - roadCount);
+      total.textContent = `${roadCount}/500`;
+      left.textContent = remaining === 0 ? (malay ? 'Sasaran tercapai!' : 'Goal reached!') : (malay ? `${remaining} lagi untuk mencapai sasaran.` : `${remaining} more to reach our goal.`);
+      bar.value = Math.min(500, roadCount); bar.hidden = false;
+    });
+  };
+  const roadLoad = async () => {
+    const request = ++roadRequest;
+    roadLoading = true; roadCount = null; roadRender();
+    try {
+      const r = await fetch(ENDPOINT, { cache: 'no-store', redirect: 'follow' });
+      const p = await r.json();
+      if (request === roadRequest && p && p.ok && Number.isInteger(p.total) && p.total >= 0) roadCount = p.total;
+    } catch (err) {}
+    if (request === roadRequest) { roadLoading = false; roadRender(); }
+  };
+
+  const openJoin = () => {
+    if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
+    if (!joined) setTimeout(() => document.getElementById('j-name').focus(), 50);
+    if (ENDPOINT) roadLoad(); else roadRender();
+  };
+  const closeJoin = () => {
+    if (dlg.open) dlg.close();
+    if (location.hash === '#join') history.replaceState(null, '', location.pathname + location.search);
+  };
+  document.querySelectorAll('a[href="#join"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openJoin(); }));
+  document.getElementById('jclose').addEventListener('click', closeJoin);
+  dlg.addEventListener('click', e => { if (e.target === dlg) closeJoin(); });
+  dlg.addEventListener('close', () => { if (location.hash === '#join') history.replaceState(null, '', location.pathname + location.search); });
+  if (location.hash === '#join') openJoin();
+  addEventListener('hashchange', () => { if (location.hash === '#join') openJoin(); });
+
+  const post = async data => {
+    const r = await fetch(ENDPOINT, { method: 'POST', body: new URLSearchParams(data) });
+    return r.json();
+  };
+
+  jform.addEventListener('submit', async e => {
+    e.preventDefault();
+    jerr.textContent = '';
+    const f = new FormData(jform);
+    const name = String(f.get('name') || '').trim();
+    const email = String(f.get('email') || '').trim();
+    let wa = String(f.get('whatsapp') || '').replace(/[^\d]/g, '').replace(/^60/, '').replace(/^0/, '');
+    if (!name) { jerr.textContent = jt('name'); document.getElementById('j-name').focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { jerr.textContent = jt('email'); document.getElementById('j-email').focus(); return; }
+    if (!document.getElementById('j-consent').checked) { jerr.textContent = jt('consent'); return; }
+    const data = {
+      action: 'join', name, email, whatsapp: wa ? '+60' + wa : '', consent: 'yes', lang: LANG,
+      website: String(f.get('website') || ''), page: location.pathname,
+      ref: track.ref || '', utm_source: track.utm_source || '', utm_campaign: track.utm_campaign || ''
+    };
+    jsend.disabled = true; jsend.textContent = jt('sending');
+    let res;
+    try {
+      res = ENDPOINT ? await post(data) : { ok: true, place: 1, code: 'DEMO26', demo: true };
+    } catch (err) { res = { ok: false, error: 'net' }; }
+    jsend.disabled = false; jsend.textContent = jt('send');
+    if (!res || !res.ok) { jerr.textContent = jt(JT.en[res && res.error] ? res.error : 'net'); return; }
+    joined = { email, code: res.code };
+    ++roadRequest; roadLoading = false;
+    roadCount = !res.demo && Number.isInteger(res.total) && res.total >= 0 ? res.total : null;
+    roadRender();
+    document.getElementById('jnum').textContent = '#' + res.place;
+    document.getElementById('jnew').hidden = !!res.dup;
+    document.getElementById('jdup').hidden = !res.dup;
+    inviteRender();
+    document.getElementById('jdemo').hidden = !res.demo;
+    document.getElementById('jstart').hidden = true;
+    document.getElementById('jdone').hidden = false;
+    dlg.scrollTop = 0;
+  });
+
+  let inviteVideoShare;
+  function inviteRender() {
+    const link = document.getElementById('jlink'), wa = document.getElementById('jsharewa');
+    wa.textContent = LANG === 'ms' ? 'Kongsi di WhatsApp' : 'Share on WhatsApp';
+    if (!joined || !joined.code) return;
+    const u = new URL('https://mudahsaham.com/invite/');
+    u.searchParams.set('ref', joined.code);
+    if (LANG === 'ms') u.searchParams.set('lang', 'ms');
+    link.value = u.href;
+    wa.href = 'https://wa.me/?text=' + encodeURIComponent((LANG === 'ms' ? 'Saya menyertai program Asas Mudah Saham percuma. Jom belajar pelaburan bersama: ' : "I'm joining the free Mudah Saham Foundation. Learn investing with me: ") + u.href);
+    if(!inviteVideoShare) inviteVideoShare=MSInviteShare(document.getElementById("homevideo-share"),()=>link.value,()=>LANG);
+    inviteVideoShare.render();inviteVideoShare.prepare();
+  }
+  document.getElementById('jcopy').addEventListener('click', async () => {
+    const link = document.getElementById('jlink');
+    try { await navigator.clipboard.writeText(link.value); }
+    catch (e) { link.select(); }
+    document.getElementById('jc1').hidden = true; document.getElementById('jc2').hidden = false;
+    setTimeout(() => { document.getElementById('jc1').hidden = false; document.getElementById('jc2').hidden = true; }, 2000);
+  });
+
+  document.getElementById('jdet').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!joined) return;
+    const f = new FormData(e.target);
+    const btn = document.getElementById('jdsend');
+    btn.disabled = true;
+    document.getElementById('jderr').hidden = true;
+    document.getElementById('jok').hidden = true;
+    try {
+      if (!ENDPOINT) throw new Error('No endpoint');
+      const result = await post({ action: 'details', email: joined.email, code: joined.code, portfolio: f.get('portfolio'), experience: f.get('experience'), heard: f.get('heard') });
+      if (!result || !result.ok) throw new Error('Save failed');
+      document.getElementById('jok').hidden = false;
+    } catch (err) { btn.disabled = false; const errEl = document.getElementById('jderr'); errEl.textContent = LANG === 'ms' ? 'Jawapan belum disimpan. Sila cuba lagi.' : 'Answers were not saved. Please try again.'; errEl.hidden = false; }
+  });
+
+  /* language switch: English by default, Bahasa Malaysia on request */
+  const MS = {"Sign In": "Log Masuk", "Systematic investing": "Pelaburan sistematik", "made easy with BAGOOSE.": "kini mudah bersama BAGOOSE.", "Start Free": "Mula Percuma", "See BAGOOSE in action": "Lihat BAGOOSE beraksi", "3M Pillars": "Tiang 3M", "Free Course": "Kursus Percuma", "Community": "Komuniti", "Our Promise": "Janji Kami", "FAQ": "Soalan Lazim", "Answers in seconds, not hours.": "Jawapan dalam saat, bukan berjam-jam.", "AI RESEARCH ASSISTANT": "PEMBANTU KAJIAN AI", "Ask. Understand. Decide calmly.": "Tanya. Faham. Putuskan dengan tenang.", "Ask about any stock and see the levels, risks and context you need, clearly. Spend your evenings with family, not with charts.": "Tanya tentang mana-mana saham dan lihat paras, risiko serta konteks yang anda perlukan, dengan jelas. Luangkan waktu petang bersama keluarga, bukan bersama carta.", "Try BAGOOSE Free": "Cuba BAGOOSE Percuma", "See features": "Lihat ciri-ciri", "Break down NVDA key levels and main risks": "Huraikan paras utama dan risiko NVDA", "NVDA is up this month as data-centre orders keep arriving.": "NVDA meningkat bulan ini apabila tempahan pusat data terus diterima.", "The price sits between support near 175 and resistance near 190.": "Harga kini antara sokongan sekitar 175 dan rintangan sekitar 190.", "NVIDIA · levels to watch": "NVIDIA · paras untuk dipantau", "Daily": "Harian", "Go deeper on this": "Kaji lebih mendalam", "Follow this thesis": "Ikuti tesis ini", "Sample view. Values for illustration only.": "Contoh paparan. Nilai sebagai ilustrasi sahaja.", "Why Mudah Saham.": "Kenapa Mudah Saham.", "Clear, confident and together.": "Jelas, yakin dan bersama.", "Clarity.": "Kejelasan.", "Know exactly when to buy, when to hold and when to step aside.": "Tahu dengan tepat bila membeli, bila menyimpan dan bila berundur.", "Confidence.": "Keyakinan.", "Make every decision calmly, guided by a plan you trust.": "Buat setiap keputusan dengan tenang, berpandukan pelan yang anda percayai.", "Company.": "Kebersamaan.", "Grow alongside investors who celebrate your progress and keep you steady.": "Berkembang bersama pelabur yang meraikan kemajuan anda dan memastikan anda kekal tenang.", "Less guesswork. Less stress. More time for the life you are building.": "Kurang meneka. Kurang tekanan. Lebih masa untuk kehidupan yang ingin anda bina.", "The 3M Pillars.": "Tiang 3M.", "Steady in any market.": "Teguh dalam apa jua pasaran.", "Calm in every decision.": "Tenang dalam setiap keputusan.", "Sleep well while your money works.": "Tidur lena sementara wang anda bekerja.", "Know your risk before you enter. Capital protected, portfolio balanced, growth steady.": "Ketahui risiko sebelum masuk. Modal terlindung, portfolio seimbang, pertumbuhan stabil.", "Results you can repeat.": "Hasil yang boleh diulang.", "A simple routine that fits a busy life. Every outcome becomes a lesson, and your confidence compounds with your portfolio.": "Rutin ringkas yang sesuai dengan kehidupan sibuk. Setiap hasil menjadi pengajaran, dan keyakinan anda berganda seiring portfolio.", "With a system, you never have to decide alone or in a panic.": "Dengan sistem, anda tidak perlu membuat keputusan seorang diri atau dalam keadaan panik.", "Build your system, free": "Bina sistem anda, percuma", "Free to start.": "Percuma untuk bermula.", "Your first confident investment starts here.": "Pelaburan pertama yang yakin bermula di sini.", "In a few weeks, you will read the market calmly, size every position with confidence, and know your next step before you take it.": "Dalam beberapa minggu, anda akan membaca pasaran dengan tenang, menentukan saiz setiap posisi dengan yakin, dan tahu langkah seterusnya sebelum anda mengambilnya.", "Understand every decision you make.": "Fahami setiap keputusan yang anda buat.", "Invest with a plan, not a hunch.": "Melabur dengan pelan, bukan firasat.", "Feel at home in the community from day one.": "Rasa diterima dalam komuniti sejak hari pertama.", "modules": "modul", "to start": "untuk bermula", "at your own pace": "ikut rentak anda", "Start Free Today": "Mula Percuma Hari Ini", "No payment, no pressure. Begin whenever you are ready.": "Tiada bayaran, tiada tekanan. Mulakan bila-bila anda bersedia.", "With BAGOOSE.": "Dengan BAGOOSE.", "Everything you need, at a glance.": "Semua yang anda perlukan, sekilas pandang.", "THESES": "TESIS", "Clear theses.": "Tesis yang jelas.", "Know the reason behind every idea before you invest.": "Tahu sebab di sebalik setiap idea, sebelum anda melabur.", "OPTIONS": "OPSYEN", "Smarter options.": "Opsyen lebih bijak.", "Plan entries and exits with confidence, with clear scenarios.": "Rancang masuk dan keluar dengan yakin, dengan senario yang jelas.", "CHARTS": "CARTA", "Levels at a glance.": "Paras sekilas pandang.", "Support and resistance marked right on the chart.": "Sokongan dan rintangan ditanda terus pada carta.", "ALERTS": "AMARAN", "Timely alerts.": "Amaran tepat masa.", "Notified when it truly matters, not every minute.": "Dimaklumkan apabila ia benar-benar penting, bukan setiap minit.", "Every decision stays in your hands.": "Setiap keputusan kekal di tangan anda.", "Community.": "Komuniti.", "You will never invest alone again.": "Anda tidak akan melabur seorang diri lagi.", "FREE": "PERCUMA", "Foundation.": "Asas.", "A confident start, at no cost.": "Permulaan yang yakin, tanpa kos.", "SMALL GROUP": "KUMPULAN KECIL", "Friendship and accountability in a group of up to 8.": "Persahabatan dan akauntabiliti dalam kumpulan sehingga 8 orang.", "Join a Circle": "Sertai Circle", "WEEKLY": "MINGGUAN", "Market Desk.": "Meja Pasaran.", "Walk into every week knowing what matters.": "Masuki setiap minggu dengan mengetahui apa yang penting.", "Reserve a Seat": "Tempah Tempat", "ONE-TO-ONE": "SATU-SAMA-SATU", "Mentorship.": "Mentor.", "A plan shaped around your goals and your life.": "Pelan yang dibentuk mengikut matlamat dan kehidupan anda.", "Apply Now": "Mohon Sekarang", "Come for the clarity. Stay for the people.": "Datang kerana kejelasan. Kekal kerana kebersamaan.", "Our promise.": "Janji kami.", "Your trust matters more than any sale.": "Kepercayaan anda lebih bernilai daripada sebarang jualan.", "Honest guidance.": "Bimbingan yang jujur.", "Guidance that serves you, with no hidden agenda.": "Nasihat yang berpihak kepada anda, tanpa agenda tersembunyi.", "Reasons you can see.": "Alasan yang jelas.", "Every idea comes with its evidence, so you decide with full understanding.": "Setiap idea disertakan bukti, supaya anda membuat keputusan dengan pemahaman penuh.", "A system, not shortcuts.": "Sistem, bukan jalan pintas.", "Progress that lasts, not quick wins that fade.": "Kemajuan yang kekal, bukan kemenangan segera yang pudar.", "No hype, ever.": "Tanpa gembar-gembur.", "Real growth, at a pace that fits your life.": "Pertumbuhan sebenar, pada rentak yang sesuai dengan kehidupan anda.", "Our goal is your independence: the confidence to invest well, on your own terms.": "Matlamat kami ialah kebebasan anda: keyakinan untuk melabur dengan baik, mengikut cara anda sendiri.", "Behind Mudah Saham.": "Di sebalik Mudah Saham.", "Guided by someone who has walked the path.": "Dibimbing oleh insan yang pernah melalui jalan ini.", "Photo": "Foto", "Rizwan Ramalan has spent 16 years in markets and technology. He built Mudah Saham to help you learn from that experience and invest with a clear, repeatable system.": "Rizwan Ramalan mempunyai pengalaman 16 tahun dalam pasaran dan teknologi. Beliau membina Mudah Saham untuk membantu anda belajar daripada pengalaman itu dan melabur dengan sistem yang jelas dan boleh diulang.", "“I want every member to invest with the calm I wished I had when I started.”": "“Saya mahu setiap ahli melabur dengan ketenangan yang saya harapkan ketika saya mula dahulu.”", "Common questions.": "Soalan lazim.", "Answered simply.": "Dijawab dengan mudah.", "Who is Mudah Saham for?": "Untuk siapa Mudah Saham?", "Anyone who wants to grow their wealth calmly, with a clear plan, even on a busy schedule.": "Sesiapa sahaja yang ingin mengembangkan kekayaan dengan tenang, berpandukan pelan yang jelas, walaupun dengan jadual yang sibuk.", "I'm just starting out. Can I join?": "Saya baru bermula. Bolehkah saya sertai?", "Yes. You will feel confident from your first lesson, and you can start free.": "Boleh. Anda akan berasa yakin sejak pelajaran pertama, dan anda boleh bermula secara percuma.", "How does BAGOOSE help me?": "Bagaimana BAGOOSE membantu saya?", "It gives you back hours of research. Ask a question, get a clear answer, and decide quickly and calmly.": "Ia menjimatkan berjam-jam masa membuat kajian. Tanya soalan, dapatkan jawapan yang jelas, dan buat keputusan dengan cepat serta tenang.", "Does BAGOOSE tell me which stocks to buy?": "Adakah BAGOOSE memberitahu saham apa yang perlu dibeli?", "No. You get clarity and context; the decision, and its reward, remain yours.": "Tidak. Anda mendapat kejelasan dan konteks; keputusan, dan hasilnya, kekal milik anda.", "Can I use BAGOOSE on its own?": "Bolehkah saya menggunakan BAGOOSE sahaja?", "Yes. You benefit from day one, whether or not you join the community.": "Boleh. Anda mendapat manfaat sejak hari pertama, sama ada anda menyertai komuniti atau tidak.", "Is it free to start?": "Adakah percuma untuk bermula?", "Yes. Begin free with no credit card, and choose a programme only when you are ready.": "Ya. Mulakan secara percuma tanpa kad kredit, dan pilih program hanya apabila anda bersedia.", "Imagine investing without the worry.": "Bayangkan melabur tanpa kerisauan.", "Invest calmly.": "Melabur dengan tenang.", "Grow steadily.": "Berkembang dengan mantap.", "Live fully.": "Hidup sepenuhnya.", "Try BAGOOSE": "Cuba BAGOOSE", "Contact Us": "Hubungi Kami", "Mudah Saham provides education and general market research. Nothing on this site is personal investment advice, a recommendation or a signal service. Investing carries risk and you may lose money. Past performance does not guarantee future results.": "Mudah Saham menyediakan pendidikan dan kajian pasaran umum. Tiada kandungan di laman ini merupakan nasihat pelaburan peribadi, cadangan atau perkhidmatan isyarat. Pelaburan mengandungi risiko dan anda mungkin kehilangan wang. Prestasi lalu tidak menjamin hasil masa hadapan.", "About Us": "Tentang Kami", "Contact": "Hubungi", "Privacy Policy": "Dasar Privasi", "Terms of Service": "Terma Perkhidmatan", "Risk Disclosure": "Pendedahan Risiko", "© 2026 Mudah Saham · Cosmic Empire (JR0184936-T). All rights reserved.": "© 2026 Mudah Saham · Cosmic Empire (JR0184936-T). Hak cipta terpelihara.", "Explore": "Terokai", "Sample BAGOOSE answer": "Contoh jawapan BAGOOSE", "Benefits": "Manfaat", "Previous": "Sebelumnya", "Next": "Seterusnya", "BAGOOSE features": "Ciri BAGOOSE", "Community programmes": "Program komuniti", "Our promise": "Janji kami", "Footer links": "Pautan kaki laman", "BAGOOSE logo": "Logo BAGOOSE", "Think in probabilities, as in": "Fikir dalam kebarangkalian, seperti dalam", ". Accept risk without fear, and let the system decide.": ". Terima risiko tanpa takut, dan biar sistem yang memutuskan.", "Sign in": "Log Masuk", "Learn the method free. Research every idea with BAGOOSE. Invest with a plan you understand.": "Belajar kaedahnya secara percuma. Kaji setiap idea bersama BAGOOSE. Melabur dengan pelan yang anda fahami.", "Start the free Foundation": "Mula Asas Percuma", "Free to start · No credit card · Education, not signals": "Percuma untuk bermula · Tanpa kad kredit · Pendidikan, bukan isyarat", "Your path": "Laluan anda", "Pricing": "Harga", "Your path.": "Laluan anda.", "From first lesson to first stock, in six steps.": "Dari pelajaran pertama ke saham pertama, dalam enam langkah.", "Join Mudah Saham": "Sertai Mudah Saham", "Free": "Percuma", "Start the Foundation and meet the community.": "Mulakan Asas dan kenali komuniti.", "Create your free account and begin the self-paced Foundation, alongside people on the same path.": "Cipta akaun percuma dan mulakan Asas mengikut rentak anda, bersama mereka yang melalui jalan yang sama.", "See what is free": "Lihat apa yang percuma", "Meet BAGOOSE": "Kenali BAGOOSE", "AI research": "Kajian AI", "Your research assistant for every idea.": "Pembantu kajian anda untuk setiap idea.", "See how BAGOOSE turns a question into a thesis, a risk level and a plan.": "Lihat bagaimana BAGOOSE menukar satu soalan kepada tesis, paras risiko dan pelan.", "See BAGOOSE": "Lihat BAGOOSE", "Learn the 3M": "Belajar 3M", "Mindset, Management and Method.": "Mindset, Management dan Method.", "Build the habits that keep investors steady: think in probabilities, size every position, follow a routine.": "Bina tabiat yang memastikan pelabur kekal teguh: berfikir dalam kebarangkalian, tentukan saiz setiap posisi, ikut satu rutin.", "Explore the 3M": "Terokai 3M", "Design a paper portfolio": "Reka portfolio kertas", "Practise with no money at risk.": "Berlatih tanpa wang dipertaruhkan.", "Build a portfolio on paper, test your plan and review the results before any real money is involved.": "Bina portfolio di atas kertas, uji pelan anda dan semak hasilnya sebelum melibatkan wang sebenar.", "Open a real account": "Buka akaun sebenar", "Your money": "Wang anda", "Start small: around $2,000 and one stock.": "Mula kecil: sekitar $2,000 dan satu saham.", "When you are ready, open a brokerage account and buy your first stock with a thesis, a risk level and an exit plan.": "Apabila bersedia, buka akaun broker dan beli saham pertama anda dengan tesis, paras risiko dan pelan keluar.", "Keep the loop going": "Teruskan kitaran", "Ongoing": "Berterusan", "Review, adjust, repeat.": "Semak, laras, ulang.", "BAGOOSE watches your theses and alerts you when something changes. Your Circle helps you review honestly.": "BAGOOSE memantau tesis anda dan memaklumkan apabila sesuatu berubah. Circle anda membantu anda menyemak dengan jujur.", "Meet the community": "Kenali komuniti", "The Foundation is free and covers investing. Trading courses are optional.": "Asas adalah percuma dan merangkumi pelaburan. Kursus trading adalah pilihan.", "Journey video": "Video perjalanan", "Your path in 75 seconds": "Laluan anda dalam 75 saat", "Paper portfolio": "Portfolio kertas", "Real account": "Akaun sebenar", "Keep the loop": "Teruskan kitaran", "Your path, step by step.": "Laluan anda, langkah demi langkah.", "Watch the 75-second journey": "Tonton perjalanan 75 saat", "Play video": "Main video", "Research that ends in a plan, not a tip.": "Kajian yang berakhir dengan pelan, bukan tip.", "Ask about any stock. BAGOOSE searches financial-market sources only and answers with a thesis you can follow, test and act on.": "Tanya tentang mana-mana saham. BAGOOSE hanya mencari dari sumber pasaran kewangan dan menjawab dengan tesis yang boleh anda ikuti, uji dan laksanakan.", "Try BAGOOSE · $18/month": "Cuba BAGOOSE · $18/bulan", "See what every answer includes": "Lihat isi setiap jawapan", "Every answer includes.": "Setiap jawapan merangkumi.", "Four things you can act on.": "Empat perkara yang boleh anda laksanakan.", "A thesis": "Tesis", "Why the idea could work, and whether it is still intact.": "Mengapa idea itu boleh berjaya, dan sama ada ia masih kukuh.", "An invalidation level": "Paras pembatalan", "The price that tells you the idea is wrong.": "Harga yang memberitahu idea itu salah.", "An entry indicator": "Penunjuk kemasukan", "Timing help for your entry, shown on the chart.": "Bantuan masa untuk kemasukan anda, ditunjukkan pada carta.", "An exit target": "Sasaran keluar", "The options oracle estimates where to take profit.": "Oracle opsyen menganggar di mana untuk mengambil untung.", "Is BAGOOSE a buy or sell signal?": "Adakah BAGOOSE isyarat beli atau jual?", "No. BAGOOSE gives research and context. Every decision, and its reward, stays yours.": "Tidak. BAGOOSE memberi kajian dan konteks. Setiap keputusan, dan hasilnya, kekal milik anda.", "How is it different from ChatGPT?": "Apa bezanya dengan ChatGPT?", "General chatbots search the whole web, including blogs and forums. BAGOOSE searches only financial-market sources, so answers stay focused and easy to check.": "Chatbot umum mencari di seluruh web, termasuk blog dan forum. BAGOOSE hanya mencari dari sumber pasaran kewangan, jadi jawapannya kekal fokus dan mudah disemak.", "Think in probabilities. Accept risk before you enter, and let the system decide.": "Fikir dalam kebarangkalian. Terima risiko sebelum masuk, dan biar sistem yang memutuskan.", "How we teach it": "Cara kami mengajarnya", "Inspired by": "Berinspirasikan", ", we practise accepting risk upfront, letting go of needing to be right, and judging results across many decisions, not one.": ", kami berlatih menerima risiko lebih awal, melepaskan keperluan untuk sentiasa betul, dan menilai hasil merentasi banyak keputusan, bukan satu.", "Know your risk before you enter. Capital protected, portfolio balanced.": "Ketahui risiko sebelum masuk. Modal terlindung, portfolio seimbang.", "Every position is sized by rule, every trade has a risk limit, and no single idea can do lasting harm.": "Setiap posisi ditentukan saiznya mengikut peraturan, setiap dagangan ada had risiko, dan tiada satu idea pun boleh membawa kerugian besar.", "A simple routine that fits a busy life.": "Rutin ringkas yang sesuai dengan kehidupan sibuk.", "Thesis, evidence, entry and exit plan, then an honest review. You practise it on paper first, then with real money.": "Tesis, bukti, pelan masuk dan keluar, kemudian semakan yang jujur. Anda berlatih di atas kertas dahulu, kemudian dengan wang sebenar.", "Pricing.": "Harga.", "Start free. Go further when you are ready.": "Mula percuma. Pergi lebih jauh apabila anda bersedia.", "FOUNDATION": "ASAS", "Learn to invest with the 3M Pillars.": "Belajar melabur dengan Tiang 3M.", "Self-paced investing lessons": "Pelajaran pelaburan mengikut rentak anda", "Paper portfolio practice": "Latihan portfolio kertas", "Your step-by-step path": "Laluan langkah demi langkah", "BAGOOSE STARTER": "BAGOOSE STARTER", "/month": "/bulan", "Research every idea and join the community.": "Kaji setiap idea dan sertai komuniti.", "AI research assistant": "Pembantu kajian AI", "Theses, levels and alerts": "Tesis, paras dan amaran", "Community access: Circles and Market Desk": "Akses komuniti: Circle dan Meja Pasaran", "TRADING COURSES · OPTIONAL": "KURSUS TRADING · PILIHAN", "From $500": "Dari $500", "one-time": "sekali bayar", "Do it your way, do it better.": "Buat cara anda, buat dengan lebih baik.", "See the three levels": "Lihat tiga tahap", "Starter": "Starter", "After the Foundation.": "Selepas Asas.", "Intermediate": "Pertengahan", "After Starter, with trading experience.": "Selepas Starter, dengan pengalaman trading.", "Advanced": "Lanjutan", "After Intermediate, with a proven track record.": "Selepas Pertengahan, dengan rekod prestasi yang terbukti.", "Ask about the courses": "Tanya tentang kursus", "The Foundation covers investing. Trading courses cover trading and advanced strategy, paid once. Community access comes with a BAGOOSE subscription.": "Asas merangkumi pelaburan. Kursus trading merangkumi trading dan strategi lanjutan, dibayar sekali. Akses komuniti datang bersama langganan BAGOOSE.", "Included with your BAGOOSE subscription.": "Termasuk dalam langganan BAGOOSE anda.", "Circles.": "Circle.", "By application": "Melalui permohonan", "FAQ.": "Soalan lazim.", "What does it cost?": "Berapakah kosnya?", "The Foundation is free. BAGOOSE Starter is $18 a month and includes community access. Trading courses are optional, one-time payments from $500.": "Asas adalah percuma. BAGOOSE Starter ialah $18 sebulan dan termasuk akses komuniti. Kursus trading adalah pilihan, dengan bayaran sekali dari $500.", "How much do I need to start investing?": "Berapa banyak yang saya perlukan untuk mula melabur?", "Nothing to learn and practise: the Foundation and paper portfolio are free. When you are ready for real money, our path suggests starting small, around $2,000, with one stock.": "Tiada apa untuk belajar dan berlatih: Asas dan portfolio kertas adalah percuma. Apabila bersedia dengan wang sebenar, laluan kami mencadangkan mula kecil, sekitar $2,000, dengan satu saham.", "Do I need a trading course?": "Adakah saya perlukan kursus trading?", "No. The Foundation covers investing. Trading courses are for members who also want to trade, and each level has entry requirements.": "Tidak. Asas merangkumi pelaburan. Kursus trading adalah untuk ahli yang juga mahu berdagang, dan setiap tahap ada syarat kemasukan.", "See pricing": "Lihat harga", "Free · No credit card": "Percuma · Tanpa kad kredit", "Try BAGOOSE · $98/month": "Cuba BAGOOSE · $98/bulan", "The Foundation is free and covers investing. BAGOOSE Starter adds trading and the community.": "Asas adalah percuma dan merangkumi pelaburan. BAGOOSE Starter menambah trading dan komuniti.", "Research every idea, learn to trade and join the community.": "Kaji setiap idea, belajar trading dan sertai komuniti.", "Starter trading course included": "Termasuk kursus trading Starter", "For a portfolio above $5,000, or to start one.": "Untuk portfolio melebihi $5,000, atau untuk mula membinanya.", "ADVANCED COURSES · OPTIONAL": "KURSUS LANJUTAN · PILIHAN", "From $1,000": "Dari $1,000", "See both levels": "Lihat kedua-dua tahap", "Portfolio above $10,000. Broad market moves and performance stats: Sharpe, Sortino, Calmar, Kelly.": "Portfolio melebihi $10,000. Pergerakan pasaran menyeluruh dan statistik prestasi: Sharpe, Sortino, Calmar, Kelly.", "Portfolio above $20,000. Complex options strategies and position management.": "Portfolio melebihi $20,000. Strategi opsyen kompleks dan pengurusan posisi.", "The Foundation covers investing. BAGOOSE Starter adds the Starter trading course and the community. Intermediate and Advanced are optional, one-time courses.": "Asas merangkumi pelaburan. BAGOOSE Starter menambah kursus trading Starter dan komuniti. Pertengahan dan Lanjutan ialah kursus pilihan, dibayar sekali.", "The Foundation is free. BAGOOSE Starter is $98 a month and includes the Starter trading course and community access. Intermediate ($1,000) and Advanced ($2,000) are optional, one-time courses.": "Asas adalah percuma. BAGOOSE Starter ialah $98 sebulan dan termasuk kursus trading Starter serta akses komuniti. Pertengahan ($1,000) dan Lanjutan ($2,000) ialah kursus pilihan, dibayar sekali.", "No. The Foundation covers investing, and BAGOOSE Starter already includes the Starter trading course. Intermediate and Advanced are for members with larger portfolios who want to go further.": "Tidak. Asas merangkumi pelaburan, dan BAGOOSE Starter sudah termasuk kursus trading Starter. Pertengahan dan Lanjutan adalah untuk ahli dengan portfolio lebih besar yang mahu pergi lebih jauh.", "Portfolio above $10,000. Read the market and judge any strategy by its numbers.": "Portfolio melebihi $10,000. Baca pasaran dan nilai mana-mana strategi berdasarkan angkanya.", "Portfolio above $20,000. Shape risk and reward with options strategies.": "Portfolio melebihi $20,000. Bentuk risiko dan pulangan dengan strategi opsyen.", "See the full curriculum": "Lihat kurikulum penuh", "Join the free Foundation waitlist": "Sertai senarai menunggu Asas percuma", "Join the waitlist": "Sertai senarai menunggu", "FREE FOUNDATION": "ASAS PERCUMA", "Save your seat in the free Foundation.": "Simpan tempat anda dalam Asas percuma.", "The first class opens soon. Join the waitlist and we will send you the class link and start date as soon as they are set.": "Kelas pertama akan dibuka tidak lama lagi. Sertai senarai menunggu dan kami akan menghantar pautan kelas serta tarikh mula sebaik sahaja ia ditetapkan.", "Name": "Nama", "Email": "E-mel", "WhatsApp": "WhatsApp", "(optional)": "(pilihan)", "Website": "Laman web", "I agree to receive the class link and updates from Mudah Saham by email and WhatsApp, as set out in the": "Saya bersetuju menerima pautan kelas dan berita terkini daripada Mudah Saham melalui e-mel dan WhatsApp, seperti yang dinyatakan dalam", "privacy notice": "notis privasi", "Free · No credit card · Leave the list any time": "Percuma · Tiada kad kredit · Keluar dari senarai bila-bila masa", "YOU ARE ON THE LIST": "ANDA DALAM SENARAI", "Your seat is saved.": "Tempat anda telah disimpan.", "You were already on the list.": "Anda sudah pun berada dalam senarai.", "We will email you the class link and start date. Look for your welcome email in Spam or Promotions if it isn’t in your inbox. If it’s in Spam, mark it as not spam.": "Kami akan menghantar pautan kelas dan tarikh mula melalui e-mel. Jika e-mel alu-aluan tiada dalam peti masuk, semak folder Spam atau Promosi. Jika berada dalam Spam, tandakan sebagai bukan spam.", "Invite a friend (optional)": "Jemput rakan (pilihan)", "Share your personal invitation. Friends who join through it are credited to you. Your free seat does not depend on sharing.": "Kongsi jemputan peribadi anda. Rakan yang mendaftar melaluinya dikira di bawah nama anda. Tempat percuma anda tidak bergantung pada perkongsian.", "Copy": "Salin", "Copied": "Disalin", "Meet the community early": "Kenali komuniti lebih awal", "Market notes and class news are posted on our Telegram channel.": "Nota pasaran dan berita kelas dikongsi di saluran Telegram kami.", "Join the Telegram channel": "Sertai saluran Telegram", "Help us prepare your class: 3 quick questions": "Bantu kami menyediakan kelas anda: 3 soalan ringkas", "Your portfolio today": "Portfolio anda sekarang", "Choose one": "Pilih satu", "Not investing yet": "Belum melabur", "Under $5,000": "Bawah $5,000", "$5,000 to $20,000": "$5,000 hingga $20,000", "Above $20,000": "Melebihi $20,000", "Your experience": "Pengalaman anda", "New to investing": "Baru dalam pelaburan", "Some experience": "Ada sedikit pengalaman", "Experienced": "Berpengalaman", "How you heard about us": "Dari mana anda tahu tentang kami", "A friend": "Rakan", "Somewhere else": "Tempat lain", "Send answers": "Hantar jawapan", "Thank you. Your answers are saved.": "Terima kasih. Jawapan anda telah disimpan.", "Preview only: nothing was saved.": "Pratonton sahaja: tiada apa yang disimpan.", "Close": "Tutup", "Your invite link": "Pautan jemputan anda", "WhatsApp for help": "Bantuan WhatsApp", "Chat with us on WhatsApp": "Hubungi kami melalui WhatsApp", "Main risks: a weaker earnings outlook or new limits on chip exports.": "Risiko utama: unjuran pendapatan yang lebih lemah atau sekatan baharu ke atas eksport cip.", "Ask BAGOOSE about any stock": "Tanya BAGOOSE tentang mana-mana saham", "Alerts set at 175 and 190": "Amaran ditetapkan pada 175 dan 190"};
+  const norm = s => s.replace(/\s+/g, ' ').trim();
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: n => n.parentElement && n.parentElement.closest('script,style,svg') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+  });
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    const k = norm(n.nodeValue);
+    if (MS[k] !== undefined) texts.push([n, n.nodeValue, k]);
+  }
+  const attrs = [];
+  document.querySelectorAll('[aria-label],[alt]').forEach(el => ['aria-label', 'alt'].forEach(a => {
+    const v = el.getAttribute(a);
+    if (v && MS[v] !== undefined) attrs.push([el, a, v]);
+  }));
+  const meta = document.querySelector('meta[name="description"]');
+  const metaEn = meta ? meta.content : '';
+  const langBtns = document.querySelectorAll('.lang button');
+  const setLang = l => {
+    LANG = l === 'ms' ? 'ms' : 'en';
+    const ms = LANG === 'ms';
+    texts.forEach(([n, orig, k]) => {
+      n.nodeValue = ms ? orig.match(/^\s*/)[0] + MS[k] + orig.match(/\s*$/)[0] : orig;
+    });
+    attrs.forEach(([el, a, orig]) => el.setAttribute(a, ms ? MS[orig] : orig));
+    if (meta) meta.content = ms ? 'Pelaburan sistematik kini mudah bersama BAGOOSE.' : metaEn;
+    document.documentElement.lang = LANG;
+    langBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === LANG)));
+    showStep(pstep);
+    draw();
+    demoReplay.textContent = ms ? 'Ulang demo' : 'Replay demo';
+    if (!recMode) renderDemo(demoTime);
+    jerr.textContent = '';
+    if (!jsend.disabled) jsend.textContent = jt('send');
+    roadRender();
+    inviteRender();
+    const detailsError = document.getElementById('jderr');
+    if (!detailsError.hidden) detailsError.textContent = ms ? 'Jawapan belum disimpan. Sila cuba lagi.' : 'Answers were not saved. Please try again.';
+  };
+  langBtns.forEach(b => b.addEventListener('click', () => {
+    setLang(b.dataset.l);
+    try { localStorage.setItem('ms-lang', LANG); } catch (e) {}
+    try {
+      const u = new URL(location.href);
+      if (LANG === 'ms') u.searchParams.set('lang', 'ms'); else u.searchParams.delete('lang');
+      history.replaceState(null, '', u);
+    } catch (e) {}
+  }));
+  let startLang = new URLSearchParams(location.search).get('lang');
+  if (!startLang) { try { startLang = localStorage.getItem('ms-lang'); } catch (e) {} }
+  if (startLang === 'ms') setLang('ms');
+}
+</script>
+
+</body>
+</html>
